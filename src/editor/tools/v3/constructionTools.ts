@@ -814,6 +814,10 @@ const layPath: ToolDefinition = {
     const worldmapAuto = worldmapMaterialGroup(tileset, args.material)?.id === group.id;
     const allowFourWayPath = group.id.startsWith("worldmap-brush-road-")
       || group.id === "worldmap-brush-wm_v2_highway_network-any"
+      || group.id === "worldmap-brush-wm_v2_dirt_trail-any"
+      || group.id === "worldmap-brush-wm_v2_royal_cobble_road-any"
+      || group.id === "worldmap-brush-wm_v2_steam_railway-any"
+      || group.id === "worldmap-brush-wm_v2_azure_river-any"
       || group.id.includes(":at-track-");
     if (!autotile || (autotile.neighborhood ?? 4) !== 8 && !allowFourWayPath) {
       throw new ToolError(

@@ -5,17 +5,21 @@ import { createWorldmapAuthoringTileset } from "../src/project/defaults/worldmap
 import { worldmapMaterialGroup } from "../src/project/worldmapAutoBrush";
 import {
   WORLDMAP_TERRAIN_V2_BRUSHES,
+  WORLDMAP_V2_BRIDGES,
   WORLDMAP_V2_LANDMARKS,
+  WORLDMAP_V2_PROPS,
   resolveWorldmapTerrainV2,
+  resolveWorldmapV2Bridge,
   resolveWorldmapV2Landmark,
+  resolveWorldmapV2Prop,
   worldmapV2BrushesForTheme,
 } from "../src/project/worldmapTerrainV2";
 
-describe("worldmap-terrain-v2 Astra v3 overworld brushes", () => {
-  it("appends all 16 overworld brushes to worldmapAuthoringSheet while preserving legacy 0..3822 slots", () => {
-    expect(WORLDMAP_TERRAIN_V2_BRUSHES).toHaveLength(16);
+describe("worldmap-terrain-v2 full overhaul (29 brushes, 6 bridges, 24 landmarks, 6 props)", () => {
+  it("appends all 29 overworld brushes to worldmapAuthoringSheet while preserving legacy 0..3822 slot indices", () => {
+    expect(WORLDMAP_TERRAIN_V2_BRUSHES).toHaveLength(29);
     expect(worldmapAuthoringSheet.count).toBe(bundledSheetCounts.tex_worldmap_authoring.count);
-    expect(worldmapAuthoringSheet.count).toBeGreaterThanOrEqual(3823 + 721);
+    expect(worldmapAuthoringSheet.count).toBeGreaterThanOrEqual(3823 + 1200);
 
     const brushesById = new Map(worldmapAuthoringSheet.brushes.map((b) => [b.id, b]));
     for (const def of WORLDMAP_TERRAIN_V2_BRUSHES) {
@@ -28,7 +32,7 @@ describe("worldmap-terrain-v2 Astra v3 overworld brushes", () => {
     }
   });
 
-  it("wires all 16 v2 brushes into createWorldmapAuthoringTileset autotileGroups and tileGroups", () => {
+  it("wires all 29 v2 brushes into createWorldmapAuthoringTileset with cross-biome land blending", () => {
     const ts = createWorldmapAuthoringTileset();
     const ats = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
     const tgs = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
@@ -48,51 +52,81 @@ describe("worldmap-terrain-v2 Astra v3 overworld brushes", () => {
         right: def.walkable,
       });
     }
+
+    // Verify v2 land biomes connect cleanly to each other (no fake sand shore between plains & dunes!)
+    const plainsAt = ats.get("worldmap-brush-wm_v2_emerald_plains-any")!;
+    const dunesSample = ats.get("worldmap-brush-wm_v2_golden_dunes-any")!.variantMap["255"]!;
+    const tundraSample = ats.get("worldmap-brush-wm_v2_frost_tundra-any")!.variantMap["255"]!;
+    expect(plainsAt.connectTileIds).toContain(dunesSample);
+    expect(plainsAt.connectTileIds).toContain(tundraSample);
   });
 
-  it("resolves Korean and English overworld aliases and maps themes to families", () => {
+  it("resolves Korean and English overworld aliases across all 29 brushes", () => {
     expect(resolveWorldmapTerrainV2("구름바다")?.slug).toBe("wm-v2-cloud-sea");
     expect(resolveWorldmapTerrainV2("기암산맥")?.slug).toBe("wm-v2-karst-peaks");
     expect(resolveWorldmapTerrainV2("고속도로")?.slug).toBe("wm-v2-highway-network");
-    expect(resolveWorldmapTerrainV2("메가시티")?.slug).toBe("wm-v2-megacity-sprawl");
-    expect(resolveWorldmapTerrainV2("산호초해역")?.slug).toBe("wm-v2-coral-atoll");
-    expect(worldmapV2BrushesForTheme("modern-sf").some((b) => b.slug === "wm-v2-megacity-sprawl")).toBe(true);
+    expect(resolveWorldmapTerrainV2("청류강")?.slug).toBe("wm-v2-azure-river");
+    expect(resolveWorldmapTerrainV2("용암바다")?.slug).toBe("wm-v2-volcanic-lava");
+    expect(resolveWorldmapTerrainV2("만년설원")?.slug).toBe("wm-v2-frost-tundra");
+    expect(resolveWorldmapTerrainV2("열대우림")?.slug).toBe("wm-v2-jungle-canopy");
+    expect(resolveWorldmapTerrainV2("화산산맥")?.slug).toBe("wm-v2-volcano-peaks");
+    expect(resolveWorldmapTerrainV2("왕도")?.slug).toBe("wm-v2-royal-cobble-road");
+    expect(resolveWorldmapTerrainV2("증기철도")?.slug).toBe("wm-v2-steam-railway");
+    expect(resolveWorldmapTerrainV2("타이가")?.slug).toBe("wm-v2-pine-taiga");
+    expect(worldmapV2BrushesForTheme("modern-sf").some((b) => b.slug === "wm-v2-steam-railway")).toBe(true);
     expect(worldmapV2BrushesForTheme("joseon").some((b) => b.slug === "wm-v2-karst-peaks")).toBe(true);
 
     const ts = createWorldmapAuthoringTileset();
     expect(worldmapMaterialGroup(ts, "벚꽃숲")?.id).toBe("worldmap-brush-wm_v2_sakura_grove-any");
-    expect(worldmapMaterialGroup(ts, "고속도로망")?.id).toBe("worldmap-brush-wm_v2_highway_network-any");
-    expect(worldmapMaterialGroup(ts, "운해")?.id).toBe("worldmap-brush-wm_v2_cloud_sea-any");
-    expect(worldmapMaterialGroup(ts, "메가시티")?.id).toBe("worldmap-brush-wm_v2_megacity_sprawl-any");
-    expect(worldmapMaterialGroup(ts, "alpine-peaks")?.id).toBe("worldmap-brush-wm_v2_alpine_peaks-any");
+    expect(worldmapMaterialGroup(ts, "청류강")?.id).toBe("worldmap-brush-wm_v2_azure_river-any");
+    expect(worldmapMaterialGroup(ts, "증기철도")?.id).toBe("worldmap-brush-wm_v2_steam_railway-any");
+    expect(worldmapMaterialGroup(ts, "왕도")?.id).toBe("worldmap-brush-wm_v2_royal_cobble_road-any");
     const deepOceanTid = ts.autotileGroups!.find((g) => g.id === "worldmap-brush-wm_v2_deep_ocean-any")!.variantMap["255"]!;
     expect(ts.tileMeta?.[deepOceanTid]?.tags).toContain("water");
-    const highwayAt = ts.autotileGroups!.find((g) => g.id === "worldmap-brush-wm_v2_highway_network-any");
-    expect(highwayAt?.layer).toBe("upper");
+    expect(ts.autotileGroups!.find((g) => g.id === "worldmap-brush-wm_v2_highway_network-any")?.layer).toBe("upper");
+    expect(ts.autotileGroups!.find((g) => g.id === "worldmap-brush-wm_v2_dirt_trail-any")?.layer).toBe("upper");
   });
 
-  it("bakes and attaches all 6 worldmap-v2 32x32 (2x2) genre landmarks into createWorldmapAuthoringTileset", () => {
-    expect(WORLDMAP_V2_LANDMARKS).toHaveLength(6);
+  it("bakes and attaches all 24 landmarks (2x2 & 3x3), 6 walkable bridges, and 6 maritime props", () => {
+    expect(WORLDMAP_V2_LANDMARKS).toHaveLength(24);
+    expect(WORLDMAP_V2_BRIDGES).toHaveLength(6);
+    expect(WORLDMAP_V2_PROPS).toHaveLength(6);
+
     const ts = createWorldmapAuthoringTileset();
     const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
 
     for (const lm of WORLDMAP_V2_LANDMARKS) {
       const kit = kitsById.get(lm.kitId);
       expect(kit, `missing landmark kit ${lm.kitId}`).toBeDefined();
-      expect(kit!.width).toBe(2);
-      expect(kit!.height).toBe(2);
-      expect(kit!.rows).toHaveLength(2);
+      expect(kit!.width).toBe(lm.width);
+      expect(kit!.height).toBe(lm.height);
       const topRow = kit!.rows[0]!.upperTiles!;
-      const botRow = kit!.rows[1]!.upperTiles!;
+      const botRow = kit!.rows[lm.height - 1]!.upperTiles!;
+      const entCol = Math.floor(lm.width / 2);
       expect(ts.tileMeta?.[topRow[0]!]?.passage).toBe("star");
-      expect(ts.tileMeta?.[topRow[1]!]?.passage).toBe("star");
+      expect(ts.tileMeta?.[botRow[entCol]!]?.passage).toBe("passable");
+      expect(ts.tileMeta?.[botRow[entCol]!]?.tags).toContain("입구");
       expect(ts.tileMeta?.[botRow[0]!]?.passage).toBe("solid");
-      expect(ts.tileMeta?.[botRow[1]!]?.passage).toBe("passable");
-      expect(ts.tileMeta?.[botRow[1]!]?.tags).toContain("입구");
     }
 
-    expect(resolveWorldmapV2Landmark("오층탑")?.kitId).toBe("wmi-v2-v2-pagoda-citadel");
-    expect(resolveWorldmapV2Landmark("메가코프")?.kitId).toBe("wmi-v2-v2-cyber-spire");
-    expect(resolveWorldmapV2Landmark("고딕성채")?.kitId).toBe("wmi-v2-v2-gothic-castle");
+    for (const br of WORLDMAP_V2_BRIDGES) {
+      const kit = kitsById.get(br.kitId);
+      expect(kit, `missing bridge kit ${br.kitId}`).toBeDefined();
+      const tid = kit!.rows[0]!.upperTiles![0]!;
+      expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+      expect(ts.priority[tid]).toBe("lower");
+      expect(ts.tileMeta?.[tid]?.defaultLayer).toBe("upper");
+    }
+
+    for (const pr of WORLDMAP_V2_PROPS) {
+      const kit = kitsById.get(pr.kitId);
+      expect(kit, `missing prop kit ${pr.kitId}`).toBeDefined();
+    }
+
+    expect(resolveWorldmapV2Landmark("왕국성")?.kitId).toBe("wmi-v2-v2-royal-castle");
+    expect(resolveWorldmapV2Landmark("천수각")?.kitId).toBe("wmi-v2-v2-edo-tenshu");
+    expect(resolveWorldmapV2Landmark("우주항")?.kitId).toBe("wmi-v2-v2-spaceport");
+    expect(resolveWorldmapV2Bridge("석조다리 가로")?.kitId).toBe("wmi-v2-v2-bridge-stone-h");
+    expect(resolveWorldmapV2Prop("비공정")?.kitId).toBe("wmi-v2-v2-prop-sky-airship");
   });
 });

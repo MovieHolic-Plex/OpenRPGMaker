@@ -9,12 +9,15 @@
     "fieldWorlds": 19,
     "modernCityPacks": 64,
     "expandedWorldPacks": 98,
-    "worldmapV2Brushes": 16,
-    "totalTerrainPacks": 190,
+    "worldmapV2Brushes": 29,
+    "totalTerrainPacks": 233,
     "totalPngFiles": 6248,
-    "uniqueSha256": 6090,
+    "uniqueSha256": 6811,
     "multiGenreBridges": 6,
-    "worldmapV2Landmarks": 6
+    "worldmapV2Landmarks": 24,
+    "worldmapV2Bridges": 6,
+    "worldmapV2Props": 6,
+    "worldmapLegacyReskinnedTiles": 3823
   },
   "hashes": {
     "cbbab44ecf6cf55880ec8998be464790f0c8bc938fba10272e75d0d19fa3bde4": {
@@ -9738,7 +9741,7 @@
       "generator": "object-gen-v5/astra-6.3-medium-v3"
     },
     "48397f96c3d43cb2eb52b2cf68da398c4039cf59a8ef5890be77704d179c5f57": {
-      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-deep-ocean/m_255.png",
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/outer.png",
       "kind": "tileset",
       "generator": "object-gen-v5/astra-6.3-medium-v3"
     },
@@ -30464,6 +30467,3611 @@
     },
     "dbaa24ab801d53cbd7d7ad5124556b367bae8aea0228c3f8be0abe30a676c0be": {
       "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-steam-clocktower/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "711b9571016b603cc2cb1161161d24c7378c5557c79d38859773ea3202650bf5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_00.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "838a33b61acf4470a87d5802d94991463c0e71e32653b990a02f6481bed39625": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_01.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "44a4acfeff229844134601550d8f5d97ccaf5c1d9282280be6c199b9ed6a7328": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_02.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "97c88974fe0b8d0e80a6bb9c52863b14df8be98adf13879abcf74866a930d3ae": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_03.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5afbeb65a7b4379df42092ba053278fad65ac18bfda184252253901289ec348b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_04.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cf7c9a42b1df01368c92cbcd07ec616a56ebae61219589a8ab626b02abeb4d54": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_05.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0a80a183a1f972dcf20953b302bf40ffb843830a3f2f14fb2326dc09fffbe770": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_06.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "773c2ed656f908a1ea1bcda211c37d6a4057c5057b2be8bb665dd2e99eb5a8ef": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_07.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5760cd6a2094e2874a972b35296244ff1199a8fa7f7eda7f57c621213c2b9cea": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_08.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7fa71459bd61bdea049e20bf9180046489994046c137e4a9f46f9f0178003cec": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_09.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c3b15bb3ad165d7b18d8d8bc16655a2f5fb4813c76b9332447eeb10d86593064": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_10.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a245eed4068b455e60957c7f65d7cec5d1d63be760f0ad16090e9ef5b3146a37": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_11.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f354a26f2954ac484ba61518f45a33cefe6d1a60bdb258defa30c9bec973eb5f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_12.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "958c92703083bd8a0309e12094ccad5b06b77dad83c0b5e5e1bf30cd5428a5e5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_13.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c8e320f938aba997afbafd1000b29f1b10ee022255db4a7982331007a7cf86f3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_14.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c23998ada7aa960a80dc5dfc4d97d096f3ca148aa81785ed0bf2e7ec84c7f8b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-azure-river/m_15.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c45fe9fd6525b83e0cff49debf66c5d87ca5051d77a959f1de687e7150918c3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b45508eda7297c8bcb7b3cb18ad037da62b0163b4ec26cb86e0ed56f4fd1ec70": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6a2858f701e818c8988ee82f090ed39c55c5dd88519fb658eaa4ec7f0a0cf129": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "76fb045bf83b1304c58614968e2d7f14c80cd3e47b5aa338fa9e43b3e98a192d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b561c082447a82503148c4aca085109630ee3e89a65bebdc0662b0cacc5b40de": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "85ed141571cecf8ea0318945f12841cc9bddbf83ac33350155d0de878052ab72": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "004d50cb1eee1f13455a70b6fea14c78617ee2de7aaa865e3f11c8bbd8595541": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "586d5b8789e4873b3393df3ab70b8a55947fbc4c3ad6241375ac857793210b69": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b3a1a7ea8fc029e32e82148379e7f05530dd12da731b145628960c78af37ac2f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3798db9c82cc5c21bc01498781a21f5627bedd8e076b2a3a46a72584b4c6c81b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "68453d99f04271580fb255be1abd7fe524934979ec8014b50b2102426629feea": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "620d3df3c605c91948107d39aba108b3f511b9dd9f1cb6d7dd70bd410e07cdc8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5a1e7fea0309a0af356f2fdbce42ccb45c898a978fd8797805026e81e7546102": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e96b8e1d4fa870c603a9b0c2515c250740ee371a4051b9543cf43cc84c8ed58d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d869ada5b4aa8cdf07ad2092d580ae8a8a36d9ddbbf268446d49ee97e04f603c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "84f88c2571cc5a3b76af80ff043398482a342aa14aad9f81a8cb868273111db4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "daf9ca59a54d4361bcdc9f2634ae3ca95e25ed229bbd3045f81794cfa88c498d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1c14388147d1354132935648247a116880ccaba181406ba55c0dd958bbf1cb72": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "96cdd6000ab7e07c3e3dbcd22863c3fb79a6cc1aa5941906cf69a48924295979": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "adeaa42e0015adcddc4dbe38b30cb6d816a6a4adc3e29c08f0bdc6bc5885f66f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9b59a9ed7662811000f10b42c7f9e4edfb54d651f462a9621a6d7117fdea0685": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b9cc18fc8e44d1af66261551089220c4443200106151aa702313594eb9c1a143": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e5bb5e26175361f27ef63029270dce90dbc659df81c8e2aa37b88068f5abda24": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e25001adf80dfd302dd15f5e03135bc5f9f97ec1eea37d513e8a37d56eef6f5c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "db664eeb2c3ddfe38c7544717d63d16e84b1416505d62a0adb82874bf3b7a690": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5704f9d7ece8ef1ff3ef2c1ff21c3de1848412eebc648d61928e211594ae918c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1ac1d02a7662ae5da46177d07279085ff9637a1cc8b0e0c18c3b33566d520c3e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fc1a55e667df97ba4cd7f9e28153809c08ba6623223a7470307cd1204e8ecdc5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e0a9fd29f12d295a146b68fda24ee13b6397a525e71a0f62abd615afb57c5542": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "74748e4ba4fb3f548f2ede10293e5a9b11538e93674cf022a55cbed3c7937e9a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cb3cfcf87c3da603170c75822645b19d414c06c81113e172274ab6c4cff989ed": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "62accc90f0476d55701ea631b7731e34ed08511cc87ad339ec970075231cae1d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5b0f321a66d45dbe4f9a23a40ebf0d25c1300d7ac0535b13c73719c979546fad": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fb32843b6366b9635a080b0fd2656115d6feab631199888678a5b9eb72d82479": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3cc5fe025f44105f0289190c1ee2c62f3ad27a65e5058d508fa44c52df50a040": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2e4959d0a70d1ee8736d5f3eb011f2ace75152da98bb24181b021113ae989cd0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8e55a164c501f4be4f5b0bd8faef860ecafc0b2f351784df1ca77b769de1a624": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4aaca7123e81d3975e3dad657006b927ce48a6de2d3c8e7dbf0d8650e380c468": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9be63df296e06b8da18d958e982a69149512651218a1cb5a07dda5bba519b8d2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bd244493d7144432f85eb55ba99ea6e4968ae81570ffba2d77b4d8dbdcaa1139": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0378a97870e55f0be507d10463dabebb2151e716616b648140860f76a2287875": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "388c02b18008e2584668561e46d0b0bb3ce6429461f02b672917da9f88d404a5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d2d0ba525716531aff438ecb1bec41fb114f9e25afe78e86a82bb60b55b1639e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "96b5fc1740173c5460bbaa1041df8e466c056d5376e1288f479b5bc03e4e8f99": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6a1f967bf0c52a78f4ef2ec989876221a78bd2a7f2513c390854ea9918d2fee6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5d707cc6739b3b4b8be7acc9842eb907e59c275f7af9f3a2a2e7a76d26705e35": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f8d8d5253747e2c4a9e1f48b90c0fbfe6d26af0b72934f4836d01f0fa325eda3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/v_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5c2ae6ef458c9c5bd6c068d450185fc1eaf5980bd13c2689be77e8a16005574e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/outer.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c959602714fe12f33e167e6c696d92f2563265dc67bddb7500f6baba5feafac4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/v_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ae68507aaaba4ba6b19140b018155908944655971df9c84cb2b09d0979af0814": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/v_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a07c6f23ebd5eed1ddc40b1f310671c76871711b62a89cfb00836f850411517d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/v_3.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1f1bdad962d44f62d9120f83651582d6c27f59477681749e46aa1395dec0e388": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-badlands-mesa/v_4.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b2af7825b9b78feca1ff32d1a170bd7679bb7282b72e37a42e89d4d9b329ca10": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "080642ab7ad77d8a9cd1b7e9afdfff671f92fb171a71a390e26b249fe4a7dea2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "935ef57d19411edfab5c843cd5b6a6ac1ad466c953aa46193ee46db35f917c88": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3bf75a4d353992ba54ba2733841d2d57d68385f789b514e5bf78a94aa1a25cd4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7b75aa1fb6bb24cda4b8b3bc75ee814a4d42d604b5d7b428e9ef5cba62f92c18": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9bb73a945be175687ff118813ab470c6e705cc2829cc7de254f97b8dab0d6840": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "305aee84fd6c891520796758f753fe3d66653b6fb1e5e8d6f6cabc8ce7eed5c6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1c45fde1f5fb1f516bc8e2555422618d047424b3f6808d0121bdbc05e053c4cd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4b3240d3d295173640926a7295c6eed68c5e988c27bea4b8a5eab57c2bd8e7a4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b4319882969376dc948896feaee0d8217871bb9a08bc3f9f9353b15242ea7ea1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "000dfc108f883b5e019cfccd5a7e004ab6dbdd1cfc790407b2ea5c40bc8fa6b5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9e505473fea7daa8fb97e4c06ba19328f1ec7402c8643b76da53315bf9ac3e22": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0f38c57d10f05baa9ea94311dc87736439bbe4cf314e458967401fa23f464f18": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f3f9051661db61254af7d10008902ee5d3bad3d003463a32e550beaca5975eaf": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a4047792f20ffaec11ef0408cb0634a60d309453b90cb559321ae7620c636ddd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fa9904d98c8dc0c10db181ef71ef808f0f96f83723eb91c179f7d7e512f194ab": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4fee1289b9956b3a0b90b8263bfe69310599c41ec74bf613087232f5fe8ca82e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2001018066bf1644220b9dd008fde285614004da25bb796490ebd2c6fa5407b3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "621459fb2f308107d2e26cdbfccfd7745d140d568a809dc4830fba5a395469f2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4d8ef546b0982c9b659de0bae8b05381ba13c55e593379454f8958e0b3965004": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5a8c58c6cb044d1ee545bcfd0ca643754b8ff1c3ada273d8359785e1439a169f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "745f87331b3e0359bafd6b4811225edbbd37fc723f90aac70e1b02ad3bedfeb0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "52bfb143b8173c9bc2d542942a07243f09e9a09fb7dcc55972c235dff18eaa1a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "486879cf29bfc603b377ef92ae944022739a492b7f23e17ae709521e71155865": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7fb3f34223722f41142c32b1a42d4630a3d322df0082e714d41583dcbac27d59": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c32c0a263e87687c7c3175159a8787a829339599425da965fd08efdec8e2eb61": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7a808bfc419b153edaa93db2b919ef70a335e306e9b76cedb797aedb2b8f601b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3230de3d0ce1f780bf047f1ed885effb53690500775f475bd40a9307bf7e4902": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "35db79ae46b741908e4ce48fed30e926291d0bf4bdfc31c517c217119e547a74": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a78f512dd657472c77f263911f0f5de515e087f2dacf3627d3cad5019fb4b0ba": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d97ff822efc6213f6fdbba7c8dd61a2f98b07a74f47524786d73bc16ab6886a1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9b57aa9ab337febb5d71232925aaa09f800f0e91e67e889f4377b950d74dca00": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7606008498c7e0a13272adebad1a976eefe5b6a4cbace0db018abbee919f9ea0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8dd11fc56a1c3d4468cbc2bbd6350263972ad9bb9bdcbe766e1f8f50528f88ca": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1c992a204f487ddfe008bd25eeb95c0d3f078fe8b08ce77f9f6302c5cd6cdb49": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ae7dfbd8e2f955775a3f6e7c8390df051a28b6c32de9322fdf29d47356269f67": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "04f59fb8e2123b01f8a166a0af3979faf6a7068a4377acb31e6c257825af8cdd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b47bea45368ca1e2a672c90aa713ce994fab6cb01d3a373afee166d1b13b9eb8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8d221aa8e4753f38d6a5face557055152b3141c9288e7794abbfa20398789381": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0e33edb7d90242b3effcc8f56273884e7470dd51772c8f68fa0ca61e619e74de": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "df413741bc4643ac58fb96648ca5bb03ec393dfb78d3e5d7111f430cd9ed86af": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4b6df11bbb4228b29c4f93d9b54ad56dcec43a5bb0a1fe7e87fd182538a0cc64": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e508461c9f6ce56bd71ee2e4dd669c10f5ee067aa378aa2cd76e717f67bd67c6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f9bf19eb38ff9832e31f9e967cf41655751345f985e9195f4447d094268af760": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c27b7bf00ade2471263a0bdd9da17c4ba176f017367d80c8c6681330367b522c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6dca5d437a26377b3b89c93ca7dde84c444a98f6d05da652fbc15069617d4580": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b820291b27a84ec2ab417a8d38f9a01a84622a429b987930f05b85e22dd472ad": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-blighted-mire/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "634e6face3799bdd1942a089abc792e3b6a9813bffdc96c6f9c3e4b6eb82288a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_00.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c691fa90e1bffbab32d8d362acd0f9fef79c57e57600c37f8c9590e801f12fad": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_01.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a7da1541f16de16042de02f62a3f1346b4431287a5eb87a165f792e521e05a68": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_02.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "db7bd5294b7b0b3d3ae34b72dcd759f8eaf1bd5191c980ad7f8f3a3aa60c3aa0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_03.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2b84d26050d1894a16b56e78188b345739d6568de975495c2eebcbe80a61b191": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_04.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "add3e3956860aa2cd9216d065627f75bf2584e32ae7745d0456394a9eb857ae2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_05.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a31f97be8bc925f5b55b273a733a5205e9ed53e785ccd8fea802cf606743741e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_06.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0653f920c2951b16a6ea7108a9203354b36ef619deaa733b3e248b83b892551e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_07.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4d219fae70eee7208815449f04cd0c828d1d6d6ba2fe8e075604d87f4817825f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_08.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0ef9f2c96f8a7a10b0c253caccd4459dee80848824de1af75cdbabfdc6547c5c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_09.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1516d2a04af674b26f6458194a7e8385366224e875a187df3f401fbdf609c518": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_10.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ea45322040c8cf3a82e446561b1ea8db93eca775964c6dde517dd7d4f81b9a2f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_11.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3fb3067acceac1737a05d5536b5e76d411ee6a64cfec7d6e2eed8fc675808d3c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_12.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "064fa829c36103b6b389576b2e3267c8d6ae8f82dd3e3bb2b8977920cc5076b1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_13.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d30ba3cf1771e46c9d03ebf2ba5eab9005574b1624eb3a532040523e0f46101e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_14.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d43e427989934398e6bcf87a1962ab7af834c6757563b198c1d4b3ef00a3032d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-dirt-trail/m_15.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "910a0d564e92c5e4087edc8432783c900eaa5ea6cf530a57a65b0d754fb93ca2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e5918b894b7d714ab5287cc4e422df430bd733aa494ddbb5aa1519f4b0c46c5d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5deb7136c556dd5a7a9eca6de98b9ca6762e83a69e48248c0c9726649ccecb7c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ae7d62c72024a1dd36343d2a1f717b6b36090ab6a83c4f2aa1ad8653c069ace1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ed62bae25a755135903d2a7403d52be16b84af637d260e43959cc852adb14d34": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "738111697fd59e1417a4023b342b1d084d91cafe8c1db876fdbf688840f316ed": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f3bf4e0a853adc9b3c5b2209894d80d664cf6f7944e648f9ce52b0aa06ce3ca0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6f55818f29884e92984009c676319db6d1dc838bef01130ae85efa0204cbfe3a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "10843d08f328d2d90d50b31f802a890ac096850f9b3538ec85b28e34e3e32cce": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2cc4ebcab88e0ca5ee04bc6428e82ce237edf01be5705bad6a2a06061c68c5a4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f235301ed95e7af5ed2a8a92ed61358e564400f3186a19685b9b3238c34493cb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6d7fa3da70eedd0596b4d4337630bd575b6a7920f6bfa8ee9ec92f687908895f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "aa450c2ee9f75fab6055cb407410e077f50eab1d1337b4e7a137009522dee8e2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "925933a6ba2a5421d805ee8c3aeabd4b9a03a3523efd6ea3dfc792d4bb31e798": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f23c52d9482e049ec719bbbc495873f2b599a37e5ffe329218f4ca53356ad4e1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "64f85b80a062cb1031dc0661629d6c3cb2531041eabea2712ccba969716ce8a4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d953d06350dcb9b6f23d8971574d2077dd44ad8a1f9da6878aa8a1076cc5ed2a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3ac641f07fa68ed2b58730858a7fa288d03bd125319fc25d590a235ccac2ee9b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2fb5b5bca9969739e94fb65c8803f60e1887955fec35f0615301b1576b84e255": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f90f1656c190e2eb95e8ab28ac351e86450a60446bebd268128b4d1a8dea2db0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "38b43be026a115d243af29abfcc899cec9a2d5701ec858d7ca86bdb23c369cbc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "97f18a0eeff56a9417680e024a92d76b863cce56641bd5087673a41ee40ef3b5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "217d228dc40f9ac8dc456c3b71614e1be8cc096fad7e98960c5a4a8759e132aa": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "02f44e9f51136fd8ccbdb1f53be4e09666abf1a266482e647fef1f52d9fb633c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "46dccca66240ceb3c33a12264568434a31f43626214990ea7a9be8d6821e0f8d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2802ff979d1ff077dd3c52776a8a8db4cef2292b4e43053f789e14021b9cd51b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "be2a1faef14ca857600c9c0e3a6c444c8237d6e4f71d62aae8d9a66060608fa7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e42250f673076d932f0a059b239d1756d18a1a233620c107a30415c2a5cf06ce": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d14ab3b2e03c340fe8a3ab35c7951c9c2e32171a15e24c8661dfd5ea50884094": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2c03ad3086ccd8d6e1d4106b035d3cf70bda0f263d6257f9837f4e8007888c34": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "be95fb559a80fc4364c9634f43281cb989a8d25dd008bb4cdd28116ca58eb6be": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "823ed93bb2ab9c212a5a169c186fe352a3946bf230393a94d125bca69c53ca4b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5c61d6da0008be1d3fd245044c2ea2a12227741b61c40f48102163085c180252": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d8f95b26dfd60aeed33deb0dfddfc865664f8972be067fcb794218483220f064": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "307a7feb2a261df4740f6aa353a4badd014c420ea392b4ed86683bf03153f739": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "395b12754e46d8a32621c4d471494a7660d02d5f8ba58642f317cfd79fc2cbe6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9cfd39538823ec5427ba01be20b9cd5aa3e95f72f5d05fa2f22977a5d1e203b1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a25743ca7a46d50655963c3dd3160fc5b96958719cd2aa7d57814c9f56d65326": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6470aadf4f584ec6fbacd647823ef193eeb6dfea5392a29b206808bdb22a8bb6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6b1337e1e8b4bfe41127035558cfc7e2ba7245a24da688142ae950416f9ed3a1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3bbf2fd148f9caf5730915d4676e79617d4d6b207a613b14dd8d3b6421bbe555": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "99de27c3754e10c012ec9dabc6cfe84c3a996b9c077f57ec7f4c73179628cbef": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "74c87a8ccd100c7644fb50946a6447093a6cebfca03929dd2ce1a07276da18fb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "22757eecc95776b556924437f11e132bcc4c3c39e0fdf9262689429092008de1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2cd77ae258b74f6c69a4279a94caeab3d59a9f4f6cfe5eca60fe1a7ac88e9f50": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a53addd2988f8179ccc2faa5b962ae341eb85e754c630c471ad0af8f1e4a2a32": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "be6c4f1cd675471ef1275d9389a98baae0a44e135b5bf1b8e84a62db5c0b7ddb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/v_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0086f674be1037bd4b2ade9d3d5e509d5a35368e36fd8e9257e03b1a267d0d0d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/v_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6edbf6f3653d2e27d1ecde157f2012115d57ab8cb7caec6d0d67770cfc0e628f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/v_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "645477d6358434be346117a35c0c71a1fecfad04671c5907d1dd6adcc873e5b3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/v_3.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1dc8c0ff83c55d15f8de82e6e85f2a3c6d2cc95fac0a8c8795af19225db2cf7b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frost-tundra/v_4.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f0a8776486f18edadbbded5f5268708cc1dc739026072a99d4d5c414e8794585": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5ba127fb9e00083ef15ecb5b5b0734329dbfe01e4a9ea9683ffb51b84b9fe945": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c147a84f76a45d28688513247b7ed3e6b4cfe75272a98270538e5399a1ecace0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0f45c88a78446ef6a9a05117794c0e1ef1151e73434e3f69fec37c16d128cab7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9d1fba73b402338101b2f6ad0e7e32d525d0eb1e0e6f521a7ff2e5b467f46a7a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8e798534e5d0650c797f8e0d07f6b8c0f0b208db88868c661682aa048370e93c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "71023bcfddc455fe05019a1bfd7114171274ab3532acd130ea050c1de1399686": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b5ea7fbaf2092f49d50e7bd3a07a452a34eb0030a7979e5883579eeb6a574820": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "17ae8ecd542626a09ff0f4bd38f3ad48e9e6cc2baf30150c73e93750581a1edf": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8fa2c96b78a9657439fade909192953906554264dbcd82abce14752f01ce901f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e19789877c7fbbfd3e01787de1f4760ba12bd96cb203e3ef87554908a9bd2adc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "60568163f5e09db57ee581b2dc0cd053517be79960c8c07eb4c146bcca39a67e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6229481c625cbb88dd9889ca90f922d10066c10b0cad21bacea58fac50d38b8f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "39b40254c675ce0623c7d149877015906b8fe87616a3e983537b924acb072d0c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "89889aef6c8c11c58fce5d3fad651b27095b4e52c857b855fa646bf1bb84da1a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a0f24664ba30fcf5b13da4fd7def98577029cf7f77aab99436623dd5e6b9c6ed": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e79c67b5fcd790cf424a03074044e8772bb58a3fef3db5636b62dbef6883834d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e94fbef7d74b9da740d7aa0d229c3d693031531ca721d13fb0fd68bfdb0e8c90": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6643ec91aa52608c727cccd459576615a4bdc927f98613fdd9506d1ab789ca06": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "237462c37d9ac5cc535300572ff3d72e54a5c0a49ad77727c2303d9bf6d7cfcc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "80da473a21e366e764c3647f97469bedfb849f70aeb884c46421dee09a9607ef": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0512b5cda883ac97290e4ba3e7e7517ab0e1f5c7e6d1381254343bb75f9710fe": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "967bc8bb0af1e639d088243ef77ba9a41da2dc2a9de907d58a443c23bca47353": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d4a15ca3e8cc9d93fcea6d60d5cb5d85487be489bf3d4b09ea4b982a682ee41a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "26924ca3220ded55a7d9915db416146efa6e23f0ceb94a7cac25a404541295a5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2730d48bed39b23daab1c5038772efe6ccba3119f77385f77011952a01adfdfe": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0e2418e647ad029dde8f0ebf93d8df78530c92f23cd3d7fa357b53e87d87b00d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "59da628df1f2c7da584d8f7aaa852347fd43f98d98c1e63ee19050bf7acc2376": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9dfb59cee2a005ba2471099deae9c49018842209eb6062ebbdd2965d978fdd2b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "67f4420655499ddafdaa05db02bde85630f9bb99a6cfc043020cdbd7a849cfb7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "42972c7f7f2f16e22a9ce2cf255e604af715548c4205e64c091125d805e09cad": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e127b2f85fc6c4233d322b012cc6e5320aa8beadb59627e78305514397192c4b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e0822876df64998f9442e42207720ecb63675eb2bca177eabe5ca92845cad3eb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c766ea24751fc9eed4ff8f05364a62ba7b4801d92ef18decbe5b98249539c0bc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "eb58373195b09cbe818991c44e1abf7797d7ae212f828aff8755055cf83c1eb2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "633a79610254f39c69382857c5ee055d2eafc8f292f5d8af1f6fab9ea315f6b5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d0be87e6e4dc3f842ae03999e220b3c4d42eb4a226b6e00ee7ea4df46f2c8764": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "42e45a3fefc7ce45d8754e28d00b2746f205f36cef0e1272e2badfd2027017fd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cc628311ee52fd6413a570ad3ff91ae78491b7172cf7c5a0f72b22079505e0d1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d8d218be88b636cf031f6d9ed814fbe03da7c109b20c1eb41c1ae39cda016b55": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7b1bf8743a04c29449e3addb9b69b244b503b489f527cd8473b65670bb6b7a4e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3c159b37e8a9c83c73f9fe436f2ec048121cf893e060b5d82c1018c3c4b73727": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "10d163a8c3918107cde612c935642d6ee4b799937a6a3f8d5182a2a4ce039f33": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3ecd4dcf04940c0828781e3725a3d0d93eeef4f8414069015b8178ed16d9fb18": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ac2e90e6f1953cab12d786e7a36e864136c45c376b50f3c1a7045d4bd8825546": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "94c3bce8eae0f46bee51c709b3bcdd618fd19d19f5984c3fb8ffeeee515475fd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5bb6e04cb1f6770093f1bd43c55ab677d10c2aac440a3fcdcc83e2baa4bc1e5b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "56a0d1a2144874ced27c50f0804bc3b44b295062dcc176065103df04fdd463ab": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/outer.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d460636284b77fb87cd8874e210ea111bee569ebb8a0099e7085e1442e9cb08a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/v_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c50eeb4213c400207f3da6b42a9d8a46e37d0af3b6bcaf8b6979780118d35a18": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/v_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "58679aa1dadc073702384fd6662638c50267d85d345a8541d4a52b94a3d0e361": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/v_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "129a03dd5087d48ee30c64b7a9661d118af4a02b2caf5dc6a9182c331448ac65": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/v_3.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9b07bfe9f88d82084d05055f097445caec2cb2971e9e6bb7edc94f16edc21be5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-frozen-sea/v_4.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0603758b6110cc4c60ce481582d4c55f82de2ef5ef1258e1dc77029617afe2ef": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e412f3c8f8a73de5da2687e714cee2b1a616d2346a37a22ee766f90035238b0a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "43a6a667f326bd5de05cfb8877ac96bf6d62ad0ce2ae6022b1b4ae1b0d1dd2fb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f5ffa5b09384b0fdb552b9bcc449b5d10aa25765f2670a0fc6e0c2bf78c699a3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1701afa3a847cb349438aab2db47de30d1f1410ee0fab3133e0838bdcf159e34": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "51e02cf35fdfa78e0c68db282d845d987dfd109735fd5acd1d0af1e7b2128803": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d35faed1c8928744492cfe882c588669384b649b1d1ada7011faf2aabc0ca91b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b009b4f3a6ea7054e6dc65d28a403ea9ab9221798c672dc910aedeb68dbd9538": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fa729d58b252e104758f7cba3943799ac89545ff9b5fe7c6288a426a9120d56b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "98e862f62a458608465235f0578d44bfeb36e8dc5f401de850054d848eb6d1d2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9d206539d01b3ffce30a43fcd89d0b5f263ef8b38d1cddf57e39848481bc9fd6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e67a004a1cefb4db1128ae139c893cfbc3ceb4c5a6dfd4d54fb06b1155f09908": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6d8437e0ccd861fed79c5e93e915fee5b644c45ce1024564ca389d2c01c85d7d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fa3beab21136050eba7265705419272d0831c88991786cbb9a45c6d13dd4f089": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e373a2ec23da6a0c01199ecb32383edc0e46726537cb8b9d75bfbe4a18f68276": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6593ec0eb317988f242fc2ee3c0d07b9508ee452539ecd75ad10c8e6686566de": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c43f5b07701ad5c06366f3118694debf9f962ff538a7093a129d82f8514bea0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ec92a278af0b67a439ec46ee9e54169c10247977f4e965c08dade537261c04b8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "26591991c0578b77613567d3cfb8d1d986defeb571bcadfd2139c7acd734ef64": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bc0c0c45ee621c045bf16a96d08ddf89db572bde717062732b40d3da68dba9a2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a359cd0ad85b13cdadf8ab7066b27cbf5cda3841a6e34a5641e00da2365aa88c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bf46545144153cb8ca04f7ccaf492f8c82e9d599adbb66a7280eab272c821f6d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1f34a96f933241aed55921a46054214055d4283b80ab725e4fc2c05282a4ad69": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c9294ffd7f087a21308f002c7f08dbaa5438662de0366dcacc80143a45f9418a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c1ce218a40b71d5538682b24cfd8d37df025109d4d43f5e2e7fabdc997ea2780": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "671b3819170f9bb095a319ca236f13262e1d36bde858618de331fb054afb0572": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0897be89a8cee743d7a2e1b92de22216471c129e04484e8a12d5044a53936a8d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2f29706e35a288affe6049ffcaf8444c0bf11c5454e8f4770b4a43699178a8e0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8a22d32d3c30e09e8ae0c1aed2c635def9ebd51e7fd9eddeb29b2f626c996121": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0aa0ea319e9efa6208fa50bd3c6db43e4a75f9b9ba95cfe0333940f7aca321ac": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7fbc93aa4d7f24f4bf82df7c8da9525f75056af509bd94ac9e53af996863e23e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b55f21205f6943acee80ddc5c6666a9858d1829eeb47357800f40a0ddc8ab208": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9f558debaf16d9156d736255fb34ccdae6ba78b6d0cab6726d1cfeed11e7edad": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e011f1879860e8efcdce6ee040ca9a3a028af161db1919b98c792462bd74b9d9": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "895f431f99c07e16e0c5ea2dae2e5f2828bf45980c17d7e3ce7cea904ea436a5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "707b67cf80e77927c6736733d21ec9efbfc9ecded8b024893877e67094452bfd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f483e734580196f8de3080edfbecdb9c068690147afdfdebab369b9e6429c2e3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "11ec184985c394b6eaaa90824ac03f2f144e716413020c7da56995ee7c712543": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e34141e205fb4e43fbf3e170df66bfc3434e28bfa9e29a7d5c2037419c274431": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "25ca125bc503a0bef7618ab10399a738fc802845bdae0d5da155619c0c281d51": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "26b835ccba2acd9f94cdf073077b694f4c2ce9c57c51baa306de52073d47898d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ef330ba73dffdb89184b3a1ec24e86098315f95e601ee96e543e030cab2019ad": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "02170b2d621015f6125449bad2f1164c27cd68cb05f521d037940e5a398541d2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9cf8e9d5e3500b336dbeff9f6aeb78e81fd0d9ddcd2850fc41be4ff9f978449f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "86d3c0959ba5df90763bde198fd08deed630b6841af83f3db2dcec8ff040d4de": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "adbecd99edd7741d65ee460617aeb966c61b2e42dec889a1f16504a52c60b1cf": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8c317658576c75d8b73e4d6afd4ee734332e99694af31ab33a6407b74f026bb2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a236d8a7bd5b600a129e51c7b45e5e7d09d20ede13c0d3098a82d81e498130af": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/outer.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9455e1396ee7790c7019500f65eefd476af20db6483dd84127e2797c149320ea": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/v_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0142fed853a602152d4c16edaaf51f9ec988deb2e9ecec3114805b5e54ea8803": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/v_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4e7bf4939e3cfc6b1d462e4b08ade9b2caba1446f2a9f9aed1dc3e5a44640b5f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/v_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f8a7823e7105642599a3dd9b860b0858191ab6e2c30e259e151c9fb0fbc69b24": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/v_3.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dfe15a71710d1da464fcc7462a259914f37911aaba7244c683c13370dec24adc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-golden-farmland/v_4.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7a06949fb0f97c641edec2602ecc12a373cfe2f986db0da8a2ed786d3c8dba4c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1fa19634143377d49d5ab859d6d8f90d60fa2b08cc7665b3bd213d9c9b6fe5e9": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8fd269ad8c4c538ce451c22138b03c97d0ff7bba771e7c0ce3dc56e433eceeec": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bedd8a87b9aab070bbe7903dab955eefa558cba5e070fcc534498d56f49a093d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3d4123844eef90d3c4b2fdb3c2b33a423a1c4ff0756f6e2d53ae13e3ebbe72b2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "251981c31fa00d482bbea30c1dabef4ab72a40cf58a69f7fa69076f9fe90902e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "df4f98309cf400be150fce46af8b00b6ef0d1d692ffd864c63bcc0f9768fd5a2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f1859e7965f336aa5df77057badb1f08c2f37be3d9bd6cac96a72c006a11876c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d22369b107647095509dfd444d6ab10bbafdb915e4d69b913f3eeb3f6fa71437": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "93e6eb1beccb50bd682b51191c3eaa4ce692a845c406150fe3ad38df367fd274": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "004decf56df177eed277ead5bf3810834c38a9118ec4886a62085e3b6492fb6c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4a87951b4773399591c4559433d59030b7af784f7c39b8b5489700cf9cf7c59f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "62b313e7cef687a5f8e48a84e81fc9bbdf0c5ff56e44ce13f98037abdff21f78": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "09d341986cb1c5b7ce7c53068a1345c9904c00e22c4ca4442ba48f0801f24485": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7bb240d74f6ad5f879a6b46c7b761cd82f39aa4421fea2bc21fcd8e919624b2c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c735a0f87c07860c3548805036439105c33a881e021a2cf0629462f6fd5fbb43": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "130c092118fbc900bddcf7c9b3f0c2b58918fc505d0c281a786b07892f0c221e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d32a4a0db4361fc5072ae80212b6b7f1d64cd7dee8b615604735656f690e00ee": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e5418c5c79b547e19c2b2986aa514b9f2405d096409d24c495af6d136095b4d7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "81f97fce8531ee87ca8d214c5e0ba1c4ae6ccb7c61708855c9f66a87be78f624": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "568162e52e8876571ae3778e2770ba05905a433ec6b67afc74983e975e96bbb1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "733f0db80aad71452fbe073dc7a2987022ecdb000a1a646f22c7db9c7fd91378": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8b8ced3fb3793d5dba61b8dff3822e76cd4aaa0f2412293678349364ee98f1d6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4a970ab6b160fd98575e5f215fdfdc5d44170bfa84be8d757b7207f7243d8fd6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "09d807c8ed85a85259821697361018c4e23de45428115d00df663aad904632e2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5b1a5f0e2a407dfd12a2f6c92086e2a998b97b9080cbeb2bb125a5b0c0cf1fa8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2eedbf233025f275ee2c8e70100c64461efd2069dde9aed104a41a8c5e8366dd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7ff27de2396e7f676de2d2c287736f084cda550ae6f658580ebe3d4e4902d856": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3d52d7131382788191d78fddc2e4b0a5898f864aec342a83941dd537794b7c52": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2451ffe24db05976f7c440f81ae711ab984aa18e063354d24cff0938f9ef8a7e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "be3545aaf4251a158b38c0c8471bae54260bd14e91e2bb8577b13594a6f6b6ae": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d44ef726739dad7103a5bac6ece90d46eac27d3517cd7d13a24490a616ecabc5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "37fcaa0c6ace668b53a3de5013d47cdd05c13d6e381c54b3f8ab98de6c3e4733": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8437abe80a1e80de8ca692a9e9594b46e149cdc9d91aafd9f1e8963315b4de53": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7db54cfa94de77dd536f52d20f971a6837a8f2b272ea0118500d034eb2b8debd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e563aa76c099d1ad2ffeeeae361f6cb560f64e5362f0c5bc7f7dd7089244451b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "56aab5c3f431a8fedb3ef8080a54dae7ad9599e022f3ef697e500be270eda1b2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9e775371296472cfb46c9a55037aae7ba59d7dc2cac235b46118d1e28832b879": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4f8c137b4739e4633cc3da8e1dcc96d84de2960a862c09c3ca28d4c732335cf9": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f830ddfa4487f3e5ed1a296843acaa73491433526f1ff7169ff00044b515b39c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5153baa34ac14aab68c5c202f4d67425d2bb776aba8e358f75b031447ab87c2d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "51916495d29898754b6410771cf26032561d019eca8a790803a6e7c3a7f66409": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ecb64dbdf7534976d92e7378906e3c67171353ad84ac0d0de35630ac7a9d42ee": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6994f309f9dfd1fccb231494849d01b5c517aa2ccaeb3c81729a5b5afe570499": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b78a84eceb06a2eb728666f2a488fe4ab5a160cb6c1ff70168013a4961cb69a5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5c404351c504a95305f2c9727eb2c96ac01b7a62308549837620d628f25bce9c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c903fc5794bd16859f5a633ee6bc1c0cff2151f9f7e2c33b968186c2bb9325f0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-jungle-canopy/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "53afe1f45f7eca0eefe8156ae390f06da6dc633fe1dd49fced95ca824b47b5cc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-overworld-bridges/steel_h.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0dea54354a7a0cecdbe7e99f3b053b4934c13880f34eca387344d9aa899c7be4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-overworld-bridges/steel_v.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f7f387a5baf84898c004d9ee2d7403da8c70e6aa5cbef3700819dbb8ad41cdff": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-overworld-bridges/stone_h.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6c17d8d6229781511fd25bcbdf887ac6cc75ff50ec23abd6bf604c796b32e4f0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-overworld-bridges/stone_v.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9504e448e2c69021f9e9c225aee85d05efd7d068b24d8313fc7e3e7e6dca060c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-overworld-bridges/wood_h.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4160a521a4f818c0f524e0c4b15d1dc923501631f6e241d2b2441c238a01627b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-overworld-bridges/wood_v.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c77561e304a9e41e93a0c1aac34243ebd294a30c2e11005034113f9bd7ab2055": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2ed8e080fcfe06dd93ea2446221ee68d8b80bb4b48f3752f4400a5ebf02cef49": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6280173737811e04469d5f2f0669c04bb4ef4549d7c15c03d98fd097e60eee9a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9fb9e59320fc0a3dd35036d1cf5026ac4849c17fdba26171a2deb6053b40faf6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "11582070db3d310a71d555562907678fb0734f975562573b79da1d029bc644a0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7867a5c3bc37da9e7fa4f21a84223e57b275a1d3f6a768f3c92c0c5d71192693": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "adcf45fe0e556ce71d904a248c2c75f9cfa29f26fb3fec3e5e1c6860c0f62b40": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b378dcb7f3db800484c584d5bbcbdf2f1bb4482a5099b9dfe8bd55c3fa63cb1e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d6bcfc2ebe78af75c103b0130a6b9daebfeee5d4e0503fd28f0836474761cc20": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a352967fe82f740dc72eef7e9236d1e061f3cfb752625060f89e310aa1210888": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a0c041bedb001a987e363b2f07099edfc0d17ce7665b9c2c9b87d95f49d6d3a0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "178453ca1db7f2e53c6cfe42013201fe5623c1f0430634001a352d93b1121278": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4b5ee9e1d06789ebee50306606e8341010c4319a8155ed55bc2703694c9d9023": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "04a3d22a89ba0bad14049ea3a569f07e81ed1e5372fbded48e6375330b53ceb9": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bcbbad798ddee2ad7c4a65c6a31dcb833ffabd3bd784a3ca7659ea60977a5a64": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "901301dec5a5437ea135bdc2cc479eff6aa418cdb418b7894d9f8a451ce507f1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4a53bbd424d05f462e1a208351513ec955081154cedc4482e91a7201da6aac70": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ed154a5c5c91324492792f010931dbc864e16249ec73c9457618331d7bb2aa84": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "64bdccb483f63349f4f1d7551d9037cde2a62d2575ae080268fbee4736307b8c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "79fba16dd0fe582c8135ea4ada9ad0bd2d0ab28ae86f0f9113d533621d93ab6c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6aca0494efc1a93762ccce47af28e594e4e2ab8e4134f3c1290b409ccdce94c5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dc54941fa3aa9bd21e4f0776c127f553443eb8bc3d44e0fd293a9833bab2ff34": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "33929da89218f696eff67a04bc187debf666ea4beddde2e12dbd03670d9b8a73": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "abc4abed60f77884190ba6455ab71502707902c57e3886027b8512dc2839e061": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cea50e191db24028f8b00376b8aa4af387b085c2f2a421c759ac5690d2ed7db2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8a20b38c8fcb255cbdc5de4f44107fda10b6e088d37956c3a67992a30c8c0945": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9ae765930793f26f96093be2eecfcfcdb07dd424e77c93e3daee76f6e7f7b00b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ba9f03d708a632f4a117e28dd1b1b04e6e42964204e3474c9ad556467ad88d92": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "479485015a432e1d45ceddd0bd8a98878f6b00fbef1bd36fb7c5027a32ed88d4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ca2adc586195e2498f450b5657f2bc0a8b436bc03f2d8deea12c507e83a06cd5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "690b3f2e29ac0dc06acc5fc0965c768aec533a76df701ded599d2b8bd7f5cb13": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f5e4bf239b6b1fa05d57ed626e1705f8259be846be0a64b7ed02121012a3ab00": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f278bd8262569291b6440bb295c5a6f4559586875746a68e4ea4b2387666276f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a4e5e599180756b76050df96178892b736bc2df412e37c296fbaa1f9a0e44085": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c8645218753004946690e2106b16489fffefec91f3108585aba84f2dbb29f05c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "864e953a97318d7e18d677c2fb1f52363fddd0b3b318e8ea330edba5421bc5b3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9236f0ffeba3ca41854633f34ee8a9933f51406b92cfb232065868ba83cd3582": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c3d886c078771a2e95999c62ba63383ace37cfe3c986aafa277200ba7de74831": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bc426a94d59606b98d6839ad076fda1632eaebf48eb21737066d022ff6546d83": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ce84126b0bc592d3684a8ce82f3c1cf59614bc3ed40742be7e01cbd58b4cdc30": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "44b4ab5071a9f2604b19a9d5e27e36059431229d3bd415b7a2fe1b5e558331ed": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "430cba868c3fccc7e76f39400d2b0fcffba2455339198b7075f23352168d08ab": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0935edb86027b0be9b5b41ac88f8194ca4e8c3eac45b2111153bae4b4611c74d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a9c313b24330d51099b9c831ef19c8d192adcb14975def338386cfa19b1065b1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4b57e2bd33772ef1950a12e567483f5765285d2e46c4b5f04e09a90a41a1ba69": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f16ba0bce919ff85d5915fecd40cb539e75026d5d61c4d05dee4d4e9dbe1edce": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "519cee5bebb5bc5dc4a7093fabfca6e5497905983b3ca64e611d7f2bc15b5f60": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-pine-taiga/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0b261d2e2399af635f99542d28d9355d1f975c2fa49c36da60c8e91274fbb524": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_00.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5127d5af2995d3191e864abc96651bf031dacb4631f71f0055fc12e51672dc4f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_01.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b1a20028a15ec1270ccccb205ee6ed1c9279632f15376ccbb3523704a4020d72": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_02.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "15b17d7b53bdc2645e43abc90c371c85ef7f5d55db70a475edddb5b4ff96030b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_03.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e3b8cdad7513b1751a7e1e922114e6553dc1fa4aa79140b8f56b25adb72e1512": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_04.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0d668aa342954f1230a4191cb884d517cbc0759f06899de78fa93cd8cc44fcca": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_05.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7caa30f0c2a8fe2bd88e66125e999eddde06934b5a1e587af67d8814df0e5b77": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_06.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a3aca9a2fb78a51e38a886fd86b6926e7c9b3bfe5d178b4376abd4e5868d13f3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_07.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "06c2f9ca7571fb58f1c6430f1ad83ad3c002366e720cc208b726f02e43e2a2a1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_08.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "74b77288f9e418489122d37c2d7896baad95b6956138094652dc75594ebc70ff": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_09.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "827bcd624e1eb66d645729e4edbb89a02d4e490bb793e06d4bc71571e3b8b8c8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_10.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b836aa793d60281a224c5743b61daf1514c7de4266ead0c57ef56718d84e38da": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_11.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f23964d3432574df322bb4b0262ec21a97ec7b90c4b98482da4f2ebc89fb8d91": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_12.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "152fc4a396ac3bd901ae5ad070ea8a8f42022e8842a4b8ccaa84c38b09e54ebb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_13.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "70c32dbf55b6e07d49bec1f87eb6049179e6f400e0ab33b41197f0bf984ad85d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_14.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b19dff1f3d20377648679cafaf69a4c603a3e474c8fc3e219d08d57d4790e85e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-royal-cobble-road/m_15.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4cafaba713d2ecf076e039f61c5ec3c4c5c365e4bbd638fe0a60b5a6f292f60f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a4a3f77196c1fa8b35b4cc48ead58fdce6bffece23825a54572a7c69a55416ed": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2ae419603246f636b696ecf1e8e2e7510f842531a61ec745804fcf46dc8b54b7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "958754859b5ec39b2a375d7e39b8bf5e9b4d0d8370df465cb46264bd270faf96": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "aca6dc6e52abeda08f2a25b142ce11b94b69c0fdb9cec06a238369f1a7b45bbc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "59947bc53a46280a2640584b9cab3381afebb8fbe1eef64858f05ae10b06fb59": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cf22fb54d0d4004f5c10d41cb76f7c06247c6448b6e67b40bcdfc5ae66a426fb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2b23c317cbe47e5c11d8823bea13d382e0251c266f057c7d25c97385a7135e6e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ede2ac696106be9c06cfb9f2412ee45d331d585ac97d0567c548349ab758b20f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1fdc0191ff14ded0e9115ac500c2b86daf697d12d2d654d8723a5c20c112b281": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a3188fa54acfc8575e1594122521fbf72e3348c06b937c529e9c28fe7cefc032": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "14948ead3ed8911e506b6292246fbfb62ae6b6aef446f7b78764d62aa266c3f6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "933936d0e0718060d08909d6d7060d19242250d5b13b8228284b33f843f30b47": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "404b544115a63fb1c681c8ad3bad940be7840e7a503bb4c3982f9715387edc9c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5924d333d9da4a27e1a760e25608c3acf8c4e1ad87c35b25fa906e319414f617": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "af01a5882d048e52354184a18b4f332a623a4252c87c9f1b509e2bf039a6e37d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "33096a2078de083552e70ff5584c582fabf71aab7ccd71f8415813064e0d1008": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "185fae32e93a6dd6cad2ff32db94d1dc517a40230791899c6923be285a49e713": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "198c58b5dc5a4f4ac1bc727349caf5962c8872ec25d2ba6024e06e4794725938": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cb579dfc20ef2949b12800894308108568c9b9a86bce5394ef7a146f965a109f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "219794167bf4ed02f981a19142ac96750718885da33a17a7bcf44d880fc48b4a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "db8f5abf6ad63dbc2690d8c3f7ea4423e076047f5c8720fcef8a7af075a4c07e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "66d1ebeda7100fed26c338cb2e7feb81675615a130d4183f569d4ce5149395e7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fc8414041ad9b2f15b49b4f4651090224b46817cb4239bafd08b7f785948c358": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "df80c8b427217c96f2c2e0f9dc0ef530e544ae3f62c22bf8b74dbb3ff48017f1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "86087aecc746b59f3e6829f89ed6bd080a3a8acf95bdee760b8d359fefe7cc69": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "51065e6a7d79fbaf0fabdd0af1c50f7a0c2aabdb17ee52ff5be702ac9a6c548f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "55f6d2606227c1a2430a70b912f99c96c26cf43c8d7633069816a961c0e50f28": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "31717a536633bf4c8dc6fc889fd1662c18ceb431d8c025596f73237a11be591f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "caf809e7d9bc4fc5632d9078060deefe6c2c580b2622ae6f2c2ea5cc287fb3bd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "79237d5262a860e5e22074338ec38c84de77a44ad4a41c74ceecdbe277eeb471": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4f0edc779d9cf7cb060745ee95c027df310e5c88a7187365a90f207920d629a2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2f7cab3004a611167b29a65da6258faa6bdbbfcbf8d61345658e4410ae1323dc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c9105c8011a0e0f7aa1d4cf4b5b364c786d5af3c0833a4782675fc3cac17a06f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "84738a5e05e8aec742a03d5c62466a195f7b4fa803623988ee0e18387c38bb6b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c54114e3f29973d3e457072ef320ef4dfba674f3ecb7a308dca3c9e592f78206": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f3450efe1266c5bf2189f1a88139d6bdbd5b0e5c815b6fbdb283ba92b0e515cb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a7d7ce8297d3bc2138740dfd4b56948b18427d3dd69a5da901637b675aaf30d4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e70d7df04e36c4723a57e63418735cdf71d367a13fb12b59a3e4a1ebac21a71a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3cb1a572ab374220e2d752e13957b425acef262020ff20186cefe1f398d06709": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7321c0fdfcbaa6d72d06fecc0d31b46b9a013b4bd7a6439d6918ed381a0e3f7e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4c2fe435cff1c8900a768c1fd83de04f25c7ef4d425199c4d97ab8282b89dbb4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ead51aad6c409d4c8610e05dd912af974579f35f35b9df970ddea808e8e02c50": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8e540631c393e3c22e6de2cc494fb919f473e23146621b33562305ed6f94c985": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1a49ddbed5c2fef6f7016758da66e67fe92e443751ba5675afc4264b2b02a60b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f891489f82a3a2f69a43151e88a43cb80589c920da7be94808081534a2c2190e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b2ed53f02d298c8e147133e6e9f71848d632d52fcadcba68dfe50eab1f5a6e7e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-sakura-grove/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dcf0ed285aea7350115d1616d8260a05c30ce2828258b20a401cf9030932004d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_00.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "53e4c82f6469073962f93fa433bd1bd1a634c0e7b019b492fec696e39031e5ef": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_01.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "317797c4062084e95b49bffd06032b5f7687e22c9d5e765b526dfdab217af8a6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_02.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "926fa93a4b710b620fc2487bde7e9c2c82d5de287e8d347cd7de0edb20395b83": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_03.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fd9e87946a0d8fc237727f6cdc73476d4a62349f02a17c7912b48935a2462989": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_04.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "905a56a0572f04a10265f207e7c4fa231bc2fe1db3b6674c1bce49e85625f9a3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_05.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "91c918e0ec149504c490446491ee2f90ffd1536fc8fcc9f2f2b6f87eb6b134d1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_06.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1b7f5083651fa545dc585f8324a1d1eb46991752a1e749fa235f46137d7b6420": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_07.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "20de2f8334fdac1efce0f02efaa75f0cbf2b88a9b64e90e484f3cb15ea61fac2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_08.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f143c6b6d465996787b72f25f5241c7150a068588f32732a3d8ec0565cba431d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_09.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "da45b6f71e8b61af047cb21ce35d07bf83c4bfa321cbdb935df30f20fa4c83bc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_10.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f2d1b31149728db68ca1e0e8d88abee420fb591aa9926fb3fc336c6571dffcfd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_11.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "82601db91f262032a1ee751e73fc0573658a02fc868495b7e3f3e8a25bc8cab9": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_12.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1ba1b2b1a33c98269b7248ae34d613a7e448e960048436c344fd79c566d0202e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_13.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "531059edfd2468f66fd31554b5d1dc5bb5621f6dd326b70a18c81d257ca841eb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_14.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8447fd8065288429ab45f4a10e13b4e5704df293611900deefbaab921e81751a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-steam-railway/m_15.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "661a0360a96cbe3f621cd3ee54c0c75f5d0f31692784b686c95adc32af991966": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7edc55aa392681bb4bb89c425f7fbca18f3dbe1758c5f786a4f9969c1faab312": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9e0f9af3ac38abdc4a1f127227e09156e57f76fe644077f0a6c85cdf145a295d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d0e21ae18964ca71eff5f449fef00e5e5fb10cc3a799a6e2f67af622f6fb6e20": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6e1dd4c9158f2e7fe2a81049ad2ea36b32aea9c4334ecd03f4aaccade0d49623": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "163a6b0352226c4b29ace5024b005df43183ad4ba35953d3652a506eb7fe069c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "06c4ccefd231e83bde4ab02c22df9b208d2f8c5df64e2a3367d8112a4c1c6525": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3a0da147438717a43e3f0346042071e6ab7f6e277d55b1e0e9ef5564c66a5a88": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6566caa4faab781178a0a97b291bed2de3304be39bbac2504b84542da940a7ab": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6e7b8e64982a7b34c1dd0acc36312a8a9b2aa798913eee9eaa56cacc05b761b8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e0adc597f6461f1233d54202ac33bab48f2aec5ad13326a051a3078937cc97ea": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bc20cff9f25ec604a072f0825b8ce6c3ae2f663090287f373fb6e6ea9f04606f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "02c0e390e7a46ea17ef7577496e166916cfb0d36003fe2d5f6bb0ba88d6e4030": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "474d2daf6e445b7811f80d22451a3f798f3ce8430ac52489e1e6672b8ac30aec": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fa7febfd4aef78a8ac8acdc504509c7f83cbb68aedb50e633d720eb1f83e5156": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "493428c74ea7813241eac329944a0f8968bd94d24ab77360ab1d14f1d8431354": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "84f2179f500bd3c448766089378e5dcafeca2b64e439a158fb869b48e5e4a202": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "167e6bb03d5479978846e3299e6c622a01336145f12fad485996e9dc95fea3cd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5973904d167bafe3338d3eee5034e3247ea1e03e51fb0b9164558b42ae62b63e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ed913239f04fe77101e075657e6cae19a0d91d496c040c06ea16db30c359d687": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "75d46c983f15e9adb02ad93e6fa720b54fc1421c33ae808dfa8ec5111be97b9e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "eb1a00ea8cd28dfd99c6e34a4fd137c575467438680753a512fad4e33e0fc4f8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cbcbe4ab2ba9ad1c57838614012f80c43fb0558df5996ff7ac554433977e079e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f236352eac12a654bc6f969b58a79f97e53ee906fd4ef70628a90031035af1d8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "326088bd65780a57ea0e7f54d2fcf437c5ed2c92025ad092064f83ef077f0d68": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7e679a8e4a61774e14e312f2726acf236906071e62d04227c8bc519392c6b1b6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b44a76d4e86e3113dbebf6c9bb1cb9cefd0fa8966301af26ca4951603f6e068b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9e038b709dcf5690055101de69d851819cef4adc74a7db6997761f1e9e15a238": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "02cac2cdcf122a0b6f769ff61f9382da86cc3c81ee025927b825fbe57543b81a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1f5f24b7dd2ee0ea6171b061d3e45bbc040d4c07d5aa173402f34ad2802ca56b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0de1d6fcb1390786838deab6fc5ec42d5c797861202181c214d338003eee17e0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8b94b9339a6dcb4ad9016b4db7d2fe250361fad7db8c400e767394e0f5f354f8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c83328695a22340d67fb0a5994a996328527d346ffde6669e3f9cf177382040": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "522a3cf2515295a1b4421808765c884118cfc5c4500adcecb681fd4b88823c9e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b31a0c0ab81d707876c9b9e828ece0fb46f96c226bd77c29b194b5b7b11dfc39": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6523a6096096203cb961c9a86823ab88ca13b3f185caf19750569611b12a5fb2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "32b592f2f64b83de26e4532a33df93c59202f3a06a575ad0f1bfcde439a18e90": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "23ac6c3ce4403c24fa8de87191c2ae1a14de834cf17d302a427cbcff7b9a370e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0a4d2f8a4864d311703729b3d5e40ae47c7df8be378d612521e182d02493d1e2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8b7fb9c9154f24df545b71e70759def2fcab29d67aa985cc5483ed276f0c08b7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "612d2a751816ecbc64f24d2ff82d3083514ed4f453d6fde4c83d83506eb1c712": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "99b071acc1f0b1087b0d98fab0b335ac7403a3fcb310d56ee6dcc6a8388b4612": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "729f55e8745cad7141e86d029cbe2bcfda2294e9dc95ac2446ba55e29a917621": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5f7a9787fe3ea91de2c308fccaa7875c4d43bc4e3988488676f8742e23a328f4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "51faaf93cd7bf14221b9f815742a693d9f7982f4d6b7cb3e6e5cc11406e4d4bc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "aea2dfacbc13c47748f0d7e0b9c99f0d0000ba58c2b0e92664cdeefc853f9faf": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "df67babdd7747b3cd4bfc5a43c1ed650d8d72e993fbfd21a4d49e2ed02df87e7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f1c2a7eef488365409d3b29f3d5f458a6ee4d85ab9fc7b6fb9abf103c747cb15": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/outer.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1e6ba1e09ce2f14fb988d98969ee69d4f8f8a238d8a58c432804cf0e10291aa7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/v_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "af195d43b5256c45d64054a4f17d1d6e1a8ec9594975172cbc02b63c642f490d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/v_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "abcf05de7c980ddee8f7b50306231bbe74a72b1ef57de08a4bbdc461ea00a673": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/v_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6c7af91ddf2503550150041f2bbf7c2b08d2f2552e77c60c89aadb7b9b597bb7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/v_3.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5545f52953a08acaf8ae9350c67815d9c3479b542dd29dd0dfc117528d7e3ee0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-toxic-bog/v_4.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ea9058cdcce2b97eb8996871a411eddd5cf99aafb739abb270fbeb4764413d3b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "241e01ac48b34e74e64c48931393d3010f3174506680e7c5bc9c411075886ae7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9a33dcaa05eb20154d9c3b3a7e30a3b2ad63c11749084bf888f7d7d626c0df52": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "69e91b1abd612bf15c72ee2978966fc43e8fe56b932e17457408fe7c307b8ec2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4cbb732dbf0077ff87a48cc90ae0bd24bad5805cafad5f0b72426067dda0bfbe": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ba37fd9dabb3d6a7d8f215b48f723d6e10ee02f162e303bb4beb0b741ae957f3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2fa71292ce6bf0b841f3db298238a84b41445aed762001e15c6790d2e372d9b9": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "09f45b51c1bbdae7a666c6d5e2006c352b9c85cd960d4f1b9f172029085e7ba2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "02328102864c7517cccf4e68b3b2abdec347d097815eaa636254b6c99b8f2257": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d7ed24b03b9e86fd85f10dafbbecb40b702321780cdaff5666ceb6f68b18edbf": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "be8f1e805c467fd3b1ec4825d04f6f94b163c46212d92f79c65a216433750942": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cbd9eb95f559d2eae84ff12afa4bd471c380ea128e67682c4bd0467060cadfca": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c6a1edfd826094b29969e99cb2ceb6b51f0c4aa423a5d29be528c6663f83fc49": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ea1e6d2884e0d2f2cab6853a4b2b834ea96313e41908c349ef6b8882ef378c35": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8543d4aa541348e455ef4ec38a6dc1e98003597a1c54090c218aab303ac24e7f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "430a5a9e4afe4629a96f639c4307ff243c1f885941b4d727ddf31421b193f739": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b91064d3e3c482020ff3027175b34e320ae253bed628b1d389ab2bd16b910f6a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "021c627f99ee054564e307b8c67f876250987a83856817edd5efc10938b1d6bd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e65d39eb54ac868bed75b582f80762b71a306b176422d96c73d5c6cdaf6b42d4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "130f912e2cdfc700d2f6cfb1b937e0b7a1ff19a902c088e92f14127b6d1da7f4": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "981839cc2f119524654b06cfe76a847fa66538116bb325abdfdeda4e35d864b6": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8671bca1a92350a189783d18756c73d8e0a848eb9932ba56a7d5758cca366d60": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f81f14a3525a326d97c5ebe22e4e294dcea7b55a833c892f5ab638cb3425bcc7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "130225448e728238148c592ca81b773e69a80c2ce87b5974bf896cabcc0d9886": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b1b4557ad94c13d4722741b167ccd7e2cc0e4605543380e755381e8c670830d8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dd8a58ef238bd02f82be51826df9c76695d8c6edb3a3647f0a09ffe4176c7ba7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0777f257a50c706dd8d1c2581528c4e898987b937bd83f56c4dac6764e2470ab": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "64052f48e2703959652b85bf85dd08f76a1c18dc7aa5bd351c8f87c96aa4c416": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f9c3d020c6ca293c46ee3aa5dc65ab0ddf3b43dc5751e45c1c47dc5d1fbe4dad": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ef8d573324bb0f1a2d4c7d72ac19321c106e966ad5760a7fd4c27634dbcb8f9f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e639ab93548c3acfee323122162d936966960ab3519818966562b9722f20ad44": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b773bdc8f028b619d1df7ef3c993c838e119da665c19b1d414e092875d48b6ab": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "44b774f1ed2b328200b45506a3f28d28ca8a7e521f856fdef6a4e26a85db74fb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1e52b5cec16bd6096d1bc247da524d9815797a30453d258073e02ce64fccf0ec": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "36679d7fe76e22f6b9f7018b88758e6a75d439355ef09bd373363af612ea7104": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "163ed4fcb461d0cbb2bb718a5fd3b0720f8c1407b148c42a7df723a82fe53814": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a780110ba49889ee655a7288321441725c75d9025366f1f18222c00dfacc09d0": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d37508270a124b42d9b577dc6fd4708d98b52b62ec898148a717b85789977086": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "84a06173f3b7b407705355d7f999e12b07c74aaff68dc5aad7b8a2d6a68462c1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7bb71139b1dfe3bb832826690f881b76995217a2c7db36dda125f8bf537112ef": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cabd635a72268d0e1af9f6e24c5096c8f2960028d3bc2a0cc40f85b4ac762706": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "829dc2c4d896bc63f6b04be7925e9db88db174480fa84e15f2cf31f76ef9117d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "22b60ee9230c6cd307d5487cac62a96700a097ba5b7211d23a45692fe80491dc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0eb1e51e9d8515cf00ded2995e69eb0f7aa16e3b46ca983796b90c5f65a461a5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ce2b0f28c1aa7efe3e570960154c4ae48faed059022f9a2ba4d349a6d9e8cb90": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0706f3d1c8bde6d29ee3b8f58678af09ece20fcb7d1d9d4353199f18963dd4f8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "abb43e0d1ac433eea4b34b5ca86ca3ac5c4ff59426362e25de2a93516389fbbc": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4ed60d5ba001c6227ca1a0c05aef3fcb12c6c168dcccac8f2431198fee095a63": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/outer.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bdb7e06ff93ea58018bd23c82fa7a54414728c6ac8cb78b803d55f732aacee57": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/v_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3e9f6c435d39d09ce6379d2aabc5edc112002642dc7993722878347a869923ac": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/v_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "57c3c37670cfc8cde1baa47d09ea96041c7d5526879a1656241aabf04b4b7af8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/v_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7eadfb5d97dfb942a054c284b72777c4c343f70aea4777aa23aa58dd987e205c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/v_3.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4cf178718af1631837e573de515881bb2d2d8f620871c63a4345bc71b7895410": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcanic-lava/v_4.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c80bac499d13ef0007cdef38aa163e17693bf497306fcaaa09f5d1e9fed3d9cf": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_000.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "24b3bd430ba5bdffdc7f1546d774e44069cf644f48cdc26384dc7018af3dc3c3": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_001.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f5dc05b91190cca2acb7726c3668c451463a9a528c4b0398887f75eeb255f6f1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_002.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2d30121372c11c966148ab6dadb8309fd704020b4fe8822ace0219850de9d905": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_003.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "435c6386a4951927ee99aa4678b404d3bb2a7b9e35d5cfc3f680d88304c86933": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_004.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "90fd27458913db8ba19d47da91cf67de59d74ab9ddd3d8cb39df5f2b321c9bce": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_005.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f0901f506d42f3b572853083ab5f31d02aa859ce93492d5a27472bb6d7c0b1bd": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_006.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2696ff5ec656505fc6662819918ebef5f34011961ac5e4bb07d2521b747c531d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_007.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "660fd560d534cabbad37a3184fe22fec3395ec11b0e092918c84beee23d1d7c8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_008.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6518a40bfb3f68a7774a4e72f0b2e8197f4a024d88c7927c9d563ab93dde5711": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_009.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3e1e0c217415b9a9159541b198a947a20f1397f5cf94d749c6356a417645ce01": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_010.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d6d9d76fdfcbe13ef83e9b089009c95d928cb691179fe0de12752687bad39b3f": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_011.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "34a82c5e3343339b7ffdafe1a92ca016e0f1d52def9459d0c5c175ee40208f0d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_012.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7bd832a90d7026defa44e86c5d478e5d980947c5fc90099c43243922a3727d83": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_013.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e1d691b1e18ce5ef6f51bf14e3b1c71f856d7a4a663cb7968b5315ce6aa6260c": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_014.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "de21cb8706ba40bd426567a292460a82e5f7a66782f85439efdf3783155bb4ab": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_015.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f4bd80bbae1677e4e739e190c3a79b08152da6faa3853be4ae581b343e0db2f8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_019.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4bbe6c31e818398096c6d7ecd6cab3474a1dbd7450b325d33faca014bdcfa372": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_023.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "163f17ab2c4dfb51ab88841bbd1cac6c1a80cad456c7041160b8b08bdcea3b1a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_027.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "156f8e1c1facb6696c5b5222392b15d8cf2e014fae22cb0cbd1bc9bb8c469c53": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_031.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "50c52eca7bf21482d3739fa9d66546845182e7d3249be6d75bf26ac0af8691e2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_038.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c336c536af9ea592af941a0c91e0d5f9cab3ced52bc19555feaa3269d2cf38a1": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_039.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "692bd99b4d4b6b703531ca711bc9db70cf9a08973cf188e145bce9fc389296a7": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_046.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "280e152c7836bb430f4302db7c3f2e78b9dd31f6a3a260778ca2fba851c3e885": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_047.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "da08bd8bbc3a4a4e7e11b835aee2508fcbf370236568a0baa7fde33ffd99de10": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_055.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b8b9af82b72d496e5c62779921c35c8c46179a38e19d6b8a8e90074ecdf81c33": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_063.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c5bb7e23dfda7a9c881c351ca4afa9403d981b783e87bca7d51c89e709da4b6a": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_076.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8cd78c153c439ad6c211885c957dc8a462bc7d2438b9448ec7a2a8554cbb226d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_077.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0ee49840ca80354e1b1069ba69fa057bbac19f0f10c030f5cafcaa429b5a13f9": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_078.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0058422aba4551ef586a4e1f91f04fd1f8cd5cc7943164a3815a4ae88fe0ca13": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_079.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e3de9ed832ea2a4b2819471960e9bfea01f368930db2e807943d585c426bfcdb": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_095.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a9e07e62148ac41daa09c807fbb5aa2fb68ab71e26ff8cb8ce31ff1f06834267": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_110.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5ef1a05b8f8ccd846b29fc36c159091226a4250917e2e3c4219ccfce7d8b8507": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_111.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "34c40d1223d13dc0564dac2f60a7b982b55c09424e7ca81dcb13e85b9a7f60ca": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_127.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "660533186dd50eb3ff1a9f64b9e017b087df220596b7a7f6b96e2e540965355b": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_137.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4aaad81d559a21dec10c91ea57f4a7cdd7b99efb71e17436cd552b7206cbb349": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_139.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1889fea439458379357c264db2571f016f9c9f6c7cf34561849b15dfbe467631": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_141.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9f1716537a200611aeae43e9be9f4ab03e00e5b5c182ccb5207ce72b7d0dd1c8": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_143.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2be54c445051ce3ee52fe387496da2175427baf82cb34638ac6d40cffedeeb9e": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_155.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9b6035187ed318825ce4224759d0af4627dbe0d5083745b577cd8320e8055b3d": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_159.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "413eb2311dcaffb4e01a81c152c3ec15b3a4ffd6f7641705bc7c2a66ff1faaee": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_175.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7e45ce6e464e8f236b6a7f6e244d5c9274d96a7bbe2714217e0c12f370471ac5": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_191.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "674aee87ee518d42ff1ed53a582aca5d740a8f371925c41149ec6ba96fa05d70": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_205.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0cd7fb7168e37d7d36f405c1061163e20fff643c4192d07662d29566cec82f34": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_207.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "65becbfd254f8867ff1f88e5432872e2c1b8f9f2b6f2986705c0007ee19192ac": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_223.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ac27a8d676a76aabec2934fa2e0c0cc7be41d4cf93619cf2b36f13eea814d2d2": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_239.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a8e27bdc45c08eda8865435f19b0ec1ff4a6c8a01b92c65ea909055b31fb3eec": {
+      "path": "tiledata/worldmap-editor/terrain_v2/wm-v2-volcano-peaks/m_255.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e4cd3f0d54cbf7513c7625abe593104b878cc550ed70d3532c3e974d21fa4217": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-coral-lighthouse/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "121056a47ec048bf192e4b8984f46a8adf5e2ab80e7dc2bafaf9c2351f7e41b1": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-coral-lighthouse/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "28528def130e559d0cabefffb668771f4cb6dfb95f1005a95301f1c713288128": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-coral-lighthouse/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e0d1982bf7f189051acf85955ca5836a31c0fc3397f3c52d11fee1603cbb55a5": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-coral-lighthouse/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ab0d153e87682ab1ce5ffc58d0fb1283f6a2987b3645a3f093b8e3aecc8506f2": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-coral-lighthouse/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "32c4f4e8193005ecce5dcbd04f18a88d1914fd74027212f6505192bc276e8abd": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-dungeon-cave/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5c477d2970f98138a7a0f2d716a02f08b332d590b0ab73461aa547bd2671ab08": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-dungeon-cave/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cfc140cbddffcb1dd6cfc44a5578163949ac3b93afe1885dea4f32f958cb0007": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-dungeon-cave/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6ddb9ff49f7d94b99b98197571e507989cad6a6acc92ed8b4515b117d09eda88": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-dungeon-cave/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d282bba5f70ae30bf56ad7f51eee141aacc06af7e53d83b3652e61ff93d9cde0": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-dungeon-cave/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "56dd19b32c3b73ded993e5d2d70e77ee9fd8489479afc6d4a731e60a73672420": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-edo-tenshu/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "28992a6a6717701887c08c676ff76f988c4bac8c7e3a33fb927ba2f6ee421b49": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-edo-tenshu/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9ac8dcb736b62a25f59056daa4cca8d80619c8f1dc5a26ccc989a21848862140": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-edo-tenshu/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "70ffd4c7a37101deb60addbb9d189d7401f76b82f499ea7c1603afc7dee11866": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-edo-tenshu/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f1a32319b1343caaebce5126e9a6f9f16e0e9ece02f0c6e1b478b43f1075ff35": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-edo-tenshu/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "56706fc88ac9db9d9711d921bda8a1b9d0fd8239e006a0312667f1af6950be6c": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-grand-station/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "19656c72772ff5c54a6a6f6a513a8758f40a504fe47c3f79d8890b2f2cc82de9": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-grand-station/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "eee1b3a771849cb5eaca447368bbbc75a1a2fd616e56f6ddf02060fdf189468c": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-grand-station/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "425d2a7c617719d6b417f0a50a9d7b5030f24a93db6fe81c68e83a0ef3be6a75": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-grand-station/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c534b2d157aa6d4adb7e669b8ab661eac180841635007328553d0460f9d139e3": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-grand-station/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "40db54eee2374f88e665807bffdcd15e81ceb4340f0c9ac62c799068e392cd63": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-harbor-port/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a0f1693fdb44fdc2d1708a1b29997e5b7c348d77df48e350d877df7217fbb92a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-harbor-port/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ea069f887d4d1b01e91a386d033c5b9ec6f8ad0a0c27f01ae6f251a4b0a6f908": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-harbor-port/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "438da2d30e009ed60272244dd82c8b454bb4d0ddf50d9f329660a0f3e1033ed8": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-harbor-port/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "956f74eff09ec8443f96df057fda3fe36e95b650180e1596e7a0883623771088": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-harbor-port/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "81e08cc494b65052eceebbe205d07ef8954943f7c34bda43894f0155e7df7066": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-meadow-village/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fca201f7590f7fc0b112c1efd6aa949a5772908e8a8284d2f44d413a496df34f": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-meadow-village/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a1f0b79f212f61e602c2ccb8d5de0c550c278d5381896a08a1db59c755fd37c6": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-meadow-village/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7c829eea7b8e11ab345d5a1e7cf6b31b822687e607d6bb33f19a9feb9b3598a2": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-meadow-village/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fd57a4d8d6d05232245fe009450edef1f6ee13b8b010daf5eccf1278127b8396": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-meadow-village/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7e49baec12bf6700866234cd2c8725f8d69e1652a258fcb1c0b3016723ba977a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-megalith-altar/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "aaa8742fba04b4683dd4676ad04ca47ed18674fc41a18f2e6d8cfdd087b0bfe3": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-megalith-altar/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d319ef644a681b34197937421b26b6418e26e5076fed68021031ab166ed3da3f": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-megalith-altar/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "118d0870437bd3c1e934d68f8e4834f776b901d41539457e9e44d31166ef4a84": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-megalith-altar/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8420411af4324f721de1c41ea1bd7cf811526cf4b2eb343619ec7e064ac560d1": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-megalith-altar/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "139532116a53fd05f9585b858a7fa056d899bf7a51139745483c9b258b18a878": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-mountain-shrine/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a58a94002816534cb13ab4d9a74d00e82b137825026528d1d73aee9c0938c78a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-mountain-shrine/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "104d2ff9f5a792d1e60a3ae82e1f9210b3723bc2a167222e1c29c307a9bdd472": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-mountain-shrine/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "072e4dede22d4cf4dddeeff70a5c2e7d7fc3d73162cd72912d9682af5fad37e9": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-mountain-shrine/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1786244ca4eaed30c49dc6eebfff4cc5877ff31fae53e5cd8fe442600b689e22": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-mountain-shrine/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d2d4d986e0f30522a6f1363208b94b1a99852439ba9b5d348b3361815faf6962": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-nordic-fort/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "efa8fe3926effbda100847cb5b8a25368d11c488497abbfcedfc02b7f4d73b5a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-nordic-fort/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a55c4789a174cd40ee3c9488e1401ac83ed4f2f32f99501f2af3de7994ff878c": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-nordic-fort/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ac84775fef3b31b1cd340a1f18b1485e28a8e0d736eb6e2c4c37a647459c7d16": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-nordic-fort/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8d121cc3845a62526dbcae89c4830f877a8adee6f5fc33633b1c04756c639c8e": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-nordic-fort/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "53739fcaed61bedadc0bc508d637ae9ecf270487317b28df08630d5a002a73f1": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pirate-cove/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3be24e7a6d8b4ca24271c15471f6f895d00259964599e1192896dc5696b4cd31": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pirate-cove/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8b7144345941a33d9402f90b7507a5b5963e4029dec49edc4597e12151096080": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pirate-cove/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e8cd42c8d7e70933e4c3277e59573912f0d23a784101bf45012546a68ca5bb33": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pirate-cove/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0ac996938f3cb070cfb4cbe26a1215315854e8b5c5270c8f8efd251447a5ec48": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pirate-cove/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b6c40309a771dfbff686fd38f04107f34560daf914bbfc60df65050d895aec68": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pyramid-ruins/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0598cb797619236ae18cdfc1383c5fe0c7b72856277defd7b40c9c863042b742": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pyramid-ruins/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8a6f297d6f8d90ce3e2657f101d9ebe1de4cd28b514a4cb7e5e1f7ea5fd1d6db": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pyramid-ruins/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "16e19704bffd38a9a3d8f770b84de6f3a7af3e9432dc5f5dcfac30b2150cdaed": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pyramid-ruins/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "025487e1806a2fd167bf689b4a4bea8cb7b4587ec28a5507332b5c4694e892da": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pyramid-ruins/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ee322ce6591e0a91121d576fa036228cfc7c70de783b9765b7ffcdd971e564c1": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-river-ferry/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "225e1029774d0ebdacdf61eb5910ba600dbc627525eacb80da43688174f74eb5": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-river-ferry/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2c3b40e655c6017551992e717c1f00ee7244ce909e31b0b80ae2e165660b5100": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-river-ferry/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6a12ceab01ba16ca6f1d8a28d9e25a739b963da9d9c70f3ec651bcf474dfc0a3": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-river-ferry/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3f0b7027d1d707afd8a4ce4052d459a6dca6e3b0ab9659a120cf7e80bbc72355": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-river-ferry/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dab73f15b08eea233c88a3d29a9abd5ff3efc4ee48c4bf182257dbf5cf06368a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ea212ee140ed095d3b9ea65a237e52e8c1fd1eeb4494529bb248cbf496d36b1c": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "09b1edf9d24a57751e7719a018f4278fbf91c59110aa17134666445b4e769e60": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3a61980e6bc7181528097841cdf2d72cd3b64b46f20f03e2cebc2bf39e566623": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2e0f73cef770706100c14514d837141ddb3d15753cfbb18437d6903ab1d1e792": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a22d4c131b9cd66022268110a910f9f41ae3a465947a22976cbd419a40b65af4": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d2fa4e6391ba5379fe4448d6467c5a97abc53ff1b7d0bf11983f95302e271e7e": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7668b4eb5aacf878ae053a345ce024f22a2a63360bef0a6b1d106fd4d21801b0": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_2_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5241d7c19fcb3d14388f04ae9be46a30bddf96dfa88524ebb366849bf1bc3146": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_2_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fd0ae3a30de005c2798ab361b596ece66e47cef9c92a25e459f113a608424fed": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-royal-castle/t_2_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3a64bfbb580887376f9e2232a7cb19009c13e76d94659ff75c1209518bb01d1c": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-spaceport/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3adb309ab2f42010d836da5654a546b7e58a7f175815e5d97212d93b2e0d476a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-spaceport/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fb1f4820d1ece0dd3302e28706610e9c0b368c34eca2f23c7a4bed7efbea01ed": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-spaceport/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d957d98c616a855c432317825f52857be55d69c8771e9da9828886841223d179": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-spaceport/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6759341e438df4c21768e90e1c588f499ec45edf1fe3c68ff23a22a7178414af": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-spaceport/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "057eef5d86f8e0a27bc8fa3779e02f61f216222ce3d4322b182bf96a6aaa0001": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-swamp-ruins/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "30787aa294b0cbe92f7187c5cec1e8498094e3efde57a50ad5627eae382a61ff": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-swamp-ruins/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "69bf3e7aedd530d19edad215dfdf67e23d8c8308979f3e4bf046a8bc516e0a5e": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-swamp-ruins/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d4fd856fefd05d285b5756912ae7ec52aa1502e41c76a3b49298d8f43b5fe16a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-swamp-ruins/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f1b0c9bf9a205458e1c372a46cbe86b548c532fa2accbd1ee78ca60b2d66bff5": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-swamp-ruins/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9091e38c058685b7279b6bb30510d1a63dd0f27a24c64a381d025d89b9897baa": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-volcano-citadel/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "54084450d5b1c6f92d545252780598d8446fdde8836d6774ef066273bed602f6": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-volcano-citadel/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "96eccaceba1f8fae0150a95949e57fc3ba68ea416d760a2979b626ccb1cf4df1": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-volcano-citadel/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f75cdcee3cce7b674ab27de0f5e3e440326598822f607fc9d91d9afb75c4025b": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-volcano-citadel/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5826c9d1d53837bb1779a239e1b6aaa2a1b956e37b02ac82a7546b987a18cb02": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-volcano-citadel/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6c08755eee0ac0754139e4e8adf93dff8b9a03f771d3a1f6649aec742655deeb": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wasteland-bunker/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8e8523732215049f533365e274513b3ae522763c6bc23873c93c4b6b8a4de867": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wasteland-bunker/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0ea0aeae51e92577d0f0306ed93ffae7abeae95442fb578278a9d9f4688ca09a": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wasteland-bunker/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dde56fe90421e80c307ab257c4cca89cf4307e26e1cf9ec7ea042018f05e674d": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wasteland-bunker/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c0922e82d0735db6b971f33a935c588b9c7f288a15ce535cb8d0a81c93b36167": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wasteland-bunker/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "738911210788de82509f338f8f3fe8acc8abc484b14293107ccfb8b791b6df0e": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wizard-tower/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d25f94defd71af0d08d23ce67b8a1e052da2e72d33425e7fb1550227355e71fb": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wizard-tower/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a03223574a44f95c424edba152464ffa4d2f57421454619a9bcd6a44079f8964": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wizard-tower/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "648fbfb7ec1b0fcdccc1251702db775cb787322c5bbfb97d1f5e4f7ebb642415": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wizard-tower/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "587c661bb60af38fd1bfc135c8eb962405ca80f37660d16d7eab436a1ffc9367": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-wizard-tower/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7475117245e4a6c74ccb21e3e269e6836a271e2615b3f4bd661a9f360809ce41": {
+      "path": "tiledata/worldmap-editor/props_v2/ancient-obelisk.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1508e0aed31299819b8fa278ff4bf198759dfc9058bd8ff48b6edfbc6f6ae52a": {
+      "path": "tiledata/worldmap-editor/props_v2/galleon-ship.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "559ebf1a1741bee82bb6c7f0285cc501d4e72aea5119d0fcaa7172c0e4b86678": {
+      "path": "tiledata/worldmap-editor/props_v2/sea-reefs.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dbff7e856a756b236eb30beb38ff35b343e99f689c1c0a392bc9688b8945cff8": {
+      "path": "tiledata/worldmap-editor/props_v2/sea-whirlpool.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2ed8b097a46f98e7ae117899b3eed5420f9ba25533d20a23aac27a559a6388a0": {
+      "path": "tiledata/worldmap-editor/props_v2/sky-airship.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "88094d6df1c847700660da63b918005aff955b2af4c92cf598852b2b24ba956a": {
+      "path": "tiledata/worldmap-editor/props_v2/wooden-pier.png",
       "kind": "tileset",
       "generator": "object-gen-v5/astra-6.3-medium-v3"
     }
