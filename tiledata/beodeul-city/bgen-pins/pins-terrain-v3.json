@@ -1034,7 +1034,25 @@
     "bd:portal:portal-sewer-sluice:t_2_0": 95072,
     "bd:portal:portal-sewer-sluice:t_0_1": 95073,
     "bd:portal:portal-sewer-sluice:t_1_1": 95074,
-    "bd:portal:portal-sewer-sluice:t_2_1": 95075
+    "bd:portal:portal-sewer-sluice:t_2_1": 95075,
+    "bd:cliff:meadow-limestone:face_mid_l": 95076,
+    "bd:cliff:meadow-limestone:face_mid_m0": 95077,
+    "bd:cliff:meadow-limestone:face_mid_m1": 95078,
+    "bd:cliff:meadow-limestone:face_mid_m2": 95079,
+    "bd:cliff:meadow-limestone:face_mid_r": 95080,
+    "bd:cliff:meadow-limestone:stair_mid": 95081,
+    "bd:cliff:castle-rampart:face_mid_l": 95082,
+    "bd:cliff:castle-rampart:face_mid_m0": 95083,
+    "bd:cliff:castle-rampart:face_mid_m1": 95084,
+    "bd:cliff:castle-rampart:face_mid_m2": 95085,
+    "bd:cliff:castle-rampart:face_mid_r": 95086,
+    "bd:cliff:castle-rampart:stair_mid": 95087,
+    "bd:cliff:alpine-frost-cliff:face_mid_l": 95088,
+    "bd:cliff:alpine-frost-cliff:face_mid_m0": 95089,
+    "bd:cliff:alpine-frost-cliff:face_mid_m1": 95090,
+    "bd:cliff:alpine-frost-cliff:face_mid_m2": 95091,
+    "bd:cliff:alpine-frost-cliff:face_mid_r": 95092,
+    "bd:cliff:alpine-frost-cliff:stair_mid": 95093
   },
   "baseCount": 94043
 }

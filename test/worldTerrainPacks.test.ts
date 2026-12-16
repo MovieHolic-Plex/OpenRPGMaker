@@ -26,16 +26,19 @@ import {
   WORLD_BRIDGE_SETS,
   WORLD_CLIFF_SETS,
   WORLD_FENCE_AUTOTILES,
+  WORLD_PILLAR_SETS,
   WORLD_PORTAL_SETS,
   WORLD_ROAD_AUTOTILES,
   WORLD_TRACK_AUTOTILES,
   WORLD_WATER_AUTOTILES,
   WORLD_WATERFALL_SETS,
   preferredWorldCliffFacadeKitId,
+  preferredWorldPillarKitId,
   resolveWorldBiomeAutotile,
   resolveWorldBridgeSet,
   resolveWorldCliffSet,
   resolveWorldFenceAutotile,
+  resolveWorldPillarSet,
   resolveWorldPortalSet,
   resolveWorldRoadAutotile,
   resolveWorldTrackAutotile,
@@ -290,5 +293,47 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
     expect(resolveWorldWaterAutotile("심연구멍")?.slug).toBe("dungeon-abyss-chasm");
     expect(resolveWorldBiomeAutotile("다다미")?.slug).toBe("int-tatami-mat");
     expect(resolveWorldBiomeAutotile("마왕성바닥")?.slug).toBe("boss-obsidian-rift");
+  });
+
+  it("bakes 20 variable-height (3-tile & 4-tile) cliffs/walls and 12 freestanding walk-behind pillars", () => {
+    const extCliffs = WORLD_CLIFF_SETS.filter((c) => c.extensibleHeight);
+    expect(extCliffs).toHaveLength(20);
+    for (const def of extCliffs) {
+      const ts = TILESETS[def.world];
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+      expect(groupsById.get(def.midGroupId!)?.tileIds).toHaveLength(6);
+      expect(kitsById.get(def.tall3WideFacadeKitId!)?.height).toBe(3);
+      expect(kitsById.get(def.tall4WideFacadeKitId!)?.height).toBe(4);
+      expect(kitsById.get(def.tall3StairKitId!)?.height).toBe(3);
+      expect(kitsById.get(def.tall4StairKitId!)?.height).toBe(4);
+      expect(preferredWorldCliffFacadeKitId(def, 5, 3)).toBe(def.tall3WideFacadeKitId);
+      expect(preferredWorldCliffFacadeKitId(def, 5, 4)).toBe(def.tall4WideFacadeKitId);
+    }
+
+    expect(WORLD_PILLAR_SETS).toHaveLength(12);
+    for (const def of WORLD_PILLAR_SETS) {
+      const ts = TILESETS[def.world];
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+      const h3 = kitsById.get(def.h3KitId);
+      const h4 = kitsById.get(def.h4KitId);
+      const broken = kitsById.get(def.brokenKitId);
+      expect(h3?.width).toBe(def.width);
+      expect(h3?.height).toBe(3);
+      expect(h4?.height).toBe(4);
+      expect(broken?.height).toBe(2);
+      expect(preferredWorldPillarKitId(def, 4)).toBe(def.h4KitId);
+      // Base blocks feet (priority=lower), upper shaft & cap allow walk-behind (priority=upper)
+      for (const tid of h3!.rows[2]!.upperTiles!) {
+        expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+        expect(ts.priority[tid]).toBe("lower");
+      }
+      for (const tid of [...h3!.rows[0]!.upperTiles!, ...h3!.rows[1]!.upperTiles!]) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(ts.priority[tid]).toBe("upper");
+      }
+    }
+    expect(resolveWorldPillarSet("대리석기둥")?.slug).toBe("pillar-palace-marble");
+    expect(resolveWorldPillarSet("거대기둥")?.slug).toBe("pillar-grand-temple-2w");
   });
 });

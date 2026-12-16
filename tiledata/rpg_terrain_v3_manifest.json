@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 128,
+  "count": 140,
   "packs": [
     {
       "pillar": "P0-dungeon",
@@ -17,7 +17,8 @@
         "지하감옥벽",
         "석조던전"
       ],
-      "prompt": "Weathered medieval grey-slate dungeon ashlar wall with mossy mortar joints, iron torch sconce brackets, damp stone rim & worn stone dungeon stairs"
+      "prompt": "Weathered medieval grey-slate dungeon ashlar wall with mossy mortar joints, iron torch sconce brackets, damp stone rim & worn stone dungeon stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -34,7 +35,8 @@
         "자연동굴",
         "암벽"
       ],
-      "prompt": "Organic sculpted rocky cavern wall with layered limestone strata, mineral ledges, subtle stalactite crevices & carved rock cave stairs"
+      "prompt": "Organic sculpted rocky cavern wall with layered limestone strata, mineral ledges, subtle stalactite crevices & carved rock cave stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -51,7 +53,8 @@
         "빙벽",
         "빙하동굴"
       ],
-      "prompt": "Crystalline faceted pale-blue glacial ice wall with snow-dusted ledge rim, frozen icicle facets & carved ice cavern steps"
+      "prompt": "Crystalline faceted pale-blue glacial ice wall with snow-dusted ledge rim, frozen icicle facets & carved ice cavern steps",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -68,7 +71,8 @@
         "용암동굴",
         "현무암벽"
       ],
-      "prompt": "Jagged dark volcanic basalt cavern rock face laced with glowing orange magma hairline fissures & dark carved basalt steps"
+      "prompt": "Jagged dark volcanic basalt cavern rock face laced with glowing orange magma hairline fissures & dark carved basalt steps",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -85,7 +89,8 @@
         "사막던전",
         "유적석실"
       ],
-      "prompt": "Sun-baked sandstone temple block wall with carved desert frieze relief bands, weathered golden cornice rim & sandstone steps"
+      "prompt": "Sun-baked sandstone temple block wall with carved desert frieze relief bands, weathered golden cornice rim & sandstone steps",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -1529,7 +1534,8 @@
         "반목벽",
         "민가벽"
       ],
-      "prompt": "Warm cozy medieval inn interior 3/4 wall: dark oak ceiling-cut rim, cream-plaster upper wall with vertical oak timber studs, warm wood wainscot dado & baseboard, plus matching wooden interior staircase"
+      "prompt": "Warm cozy medieval inn interior 3/4 wall: dark oak ceiling-cut rim, cream-plaster upper wall with vertical oak timber studs, warm wood wainscot dado & baseboard, plus matching wooden interior staircase",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1548,7 +1554,8 @@
         "웨인스코팅",
         "실내벽"
       ],
-      "prompt": "Refined noble manor interior 3/4 wall: mahogany ceiling trim rim, muted sage/burgundy damask vertical-stripe wallpaper upper half, carved walnut wainscot lower paneling, plus carpeted manor staircase"
+      "prompt": "Refined noble manor interior 3/4 wall: mahogany ceiling trim rim, muted sage/burgundy damask vertical-stripe wallpaper upper half, carved walnut wainscot lower paneling, plus carpeted manor staircase",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1567,7 +1574,8 @@
         "신전내부벽",
         "실내벽"
       ],
-      "prompt": "Grand royal palace interior 3/4 wall: pale ivory marble top cornice rim, fluted marble pilasters with subtle gold-leaf trim molding and recessed alabaster panels, plus ceremonial marble interior stairs"
+      "prompt": "Grand royal palace interior 3/4 wall: pale ivory marble top cornice rim, fluted marble pilasters with subtle gold-leaf trim molding and recessed alabaster panels, plus ceremonial marble interior stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1586,7 +1594,8 @@
         "한옥내벽",
         "회벽"
       ],
-      "prompt": "Traditional Eastern inn & dojo interior 3/4 wall: dark cedar top beam rim, warm white lime-plaster panels framed by dark hinoki timber posts and subtle lattice transom, plus polished cedar staircase"
+      "prompt": "Traditional Eastern inn & dojo interior 3/4 wall: dark cedar top beam rim, warm white lime-plaster panels framed by dark hinoki timber posts and subtle lattice transom, plus polished cedar staircase",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1604,7 +1613,8 @@
         "사막궁전벽",
         "오아시스내벽"
       ],
-      "prompt": "Ornate desert palace interior 3/4 wall: warm ochre sandstone top cornice rim, sunlit plastered adobe wall with shallow pointed-arch alcoves and turquoise mosaic dado band, plus sandstone stairs"
+      "prompt": "Ornate desert palace interior 3/4 wall: warm ochre sandstone top cornice rim, sunlit plastered adobe wall with shallow pointed-arch alcoves and turquoise mosaic dado band, plus sandstone stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1622,7 +1632,8 @@
         "교실벽",
         "현대실내벽"
       ],
-      "prompt": "Clean modern hospital & school interior 3/4 wall: slate-grey wall-cap rim, crisp off-white painted drywall upper half with soft mint/blue-grey hygienic wainscot rail & trim baseboard, plus modern tiled stairs"
+      "prompt": "Clean modern hospital & school interior 3/4 wall: slate-grey wall-cap rim, crisp off-white painted drywall upper half with soft mint/blue-grey hygienic wainscot rail & trim baseboard, plus modern tiled stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1641,7 +1652,8 @@
         "카페벽",
         "현대실내벽"
       ],
-      "prompt": "Modern retail shop & cafe interior 3/4 wall: dark charcoal ceiling-cut rim, warm cream panel wall with horizontal accent stripe and brick/tile lower kickplate, plus clean modern shop stairs"
+      "prompt": "Modern retail shop & cafe interior 3/4 wall: dark charcoal ceiling-cut rim, warm cream panel wall with horizontal accent stripe and brick/tile lower kickplate, plus clean modern shop stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1659,7 +1671,8 @@
         "네온벽",
         "아케이드벽"
       ],
-      "prompt": "Cyberpunk nightclub & arcade interior 3/4 wall: dark steel ceiling-cut rim, ribbed dark concrete wall panels with slim horizontal cyan/magenta neon accent light tube and riveted kickplate, plus metal grid stairs"
+      "prompt": "Cyberpunk nightclub & arcade interior 3/4 wall: dark steel ceiling-cut rim, ribbed dark concrete wall panels with slim horizontal cyan/magenta neon accent light tube and riveted kickplate, plus metal grid stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1677,7 +1690,8 @@
         "우주선복도벽",
         "격벽"
       ],
-      "prompt": "Sleek sci-fi starship corridor interior 3/4 wall: dark hull-frame top rim, brushed cool-steel beveled bulkhead plates with recessed cyan status-light strips and hazard kickplate, plus alloy corridor stairs"
+      "prompt": "Sleek sci-fi starship corridor interior 3/4 wall: dark hull-frame top rim, brushed cool-steel beveled bulkhead plates with recessed cyan status-light strips and hazard kickplate, plus alloy corridor stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1695,7 +1709,8 @@
         "다크우드벽",
         "고딕벽"
       ],
-      "prompt": "Atmospheric gothic manor interior 3/4 wall: deep slate-ebony cornice rim, moody plum/violet damask wallpaper upper half with carved dark-oak gothic arch wainscoting below, plus dark wood manor stairs"
+      "prompt": "Atmospheric gothic manor interior 3/4 wall: deep slate-ebony cornice rim, moody plum/violet damask wallpaper upper half with carved dark-oak gothic arch wainscoting below, plus dark wood manor stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1713,7 +1728,8 @@
         "신전벽",
         "석조실내벽"
       ],
-      "prompt": "Grand medieval cathedral interior 3/4 wall: pale limestone cornice rim, finely dressed warm-grey ashlar stonework with pointed blind-arch bays and slender carved stone pilasters, plus dressed limestone stairs"
+      "prompt": "Grand medieval cathedral interior 3/4 wall: pale limestone cornice rim, finely dressed warm-grey ashlar stonework with pointed blind-arch bays and slender carved stone pilasters, plus dressed limestone stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-walls",
@@ -1731,7 +1747,8 @@
         "도서관벽",
         "원목벽"
       ],
-      "prompt": "Classic RPG guild hall & library interior 3/4 wall: deep walnut cornice rim, full-height coffered dark-oak wood paneling with brass sconce trim and warm ochre frieze band, plus polished oak guild stairs"
+      "prompt": "Classic RPG guild hall & library interior 3/4 wall: deep walnut cornice rim, full-height coffered dark-oak wood paneling with brass sconce trim and warm ochre frieze band, plus polished oak guild stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "S1-int-fences",
@@ -2200,6 +2217,235 @@
         "양탄자길"
       ],
       "prompt": "Ornate crimson-red velvet carpet runner road (47-blob) with woven gold-brocade border trim lying over pale ivory marble floor outer border; regal calm woven interior"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-palace-marble",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-palace-marble",
+      "name": "왕궁 백대리석·금장 원주 기둥",
+      "en": "Royal Palace Fluted Marble Pillar",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "대리석기둥",
+        "왕궁기둥",
+        "신전기둥",
+        "원주",
+        "기둥"
+      ],
+      "prompt": "1xN variable-height royal fluted ivory marble column with gold-leaf capital, seamless fluted shaft, stepped marble plinth base, and weathered broken top variant"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-cathedral-stone",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-cathedral-stone",
+      "name": "성당 고딕 석조 다발 기둥",
+      "en": "Cathedral Gothic Clustered Stone Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당기둥",
+        "석조기둥",
+        "고딕석주",
+        "기둥"
+      ],
+      "prompt": "1xN variable-height medieval cathedral dressed-limestone clustered stone column with carved capital, ribbed vertical stone shaft, beveled plinth base, and broken ruin top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-dungeon-ashlar",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-dungeon-ashlar",
+      "name": "던전 이끼 석조 사각 기둥",
+      "en": "Mossy Dungeon Ashlar Square Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전기둥",
+        "석주",
+        "이끼기둥",
+        "지하기둥"
+      ],
+      "prompt": "1xN variable-height weathered dungeon ashlar square stone pillar with iron ring bracket, mossy mortar joints, heavy square stone base, and crumbled broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-inn-oak-beam",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-inn-oak-beam",
+      "name": "여관·길드 원목 대들보 기둥",
+      "en": "Inn & Guild Hewn Oak Support Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "목조기둥",
+        "나무기둥",
+        "여관기둥",
+        "대들보"
+      ],
+      "prompt": "1xN variable-height sturdy medieval tavern & guild hewn oak timber column with iron banding & bracketed top capital, wood grain shaft, stone-footed base, and snapped timber top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-eastern-vermilion",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-eastern-vermilion",
+      "name": "동양 주칠·금장 사원 기둥",
+      "en": "Eastern Vermilion Lacquer Temple Pillar",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "동양기둥",
+        "주칠기둥",
+        "사원기둥",
+        "궁궐기둥"
+      ],
+      "prompt": "1xN variable-height traditional Eastern vermilion-lacquered cylindrical temple pillar with carved dark-wood bracket capital, glossy red lacquer shaft, carved granite base, and broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-desert-sandstone",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-desert-sandstone",
+      "name": "사막 사암 연꽃 주두 기둥",
+      "en": "Desert Sandstone Lotus-Capital Pillar",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막기둥",
+        "사암기둥",
+        "피라미드기둥",
+        "오아시스기둥"
+      ],
+      "prompt": "1xN variable-height ancient desert palace sandstone column with turquoise-inlaid lotus capital, hieroglyph-etched golden shaft, battered stone base, and weathered broken ruin top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-gothic-obsidian",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-gothic-obsidian",
+      "name": "고딕 다크스톤 첨탑 기둥",
+      "en": "Gothic Dark-Slate Carved Spire Pillar",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "고딕기둥",
+        "암흑기둥",
+        "저택기둥",
+        "마왕성기둥"
+      ],
+      "prompt": "1xN variable-height atmospheric gothic manor dark-slate stone pillar with pointed arch molding capital, plum-accented ribbed shaft, heavy gothic plinth base, and fractured top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-sf-alloy",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-sf-alloy",
+      "name": "SF 함선 티타늄·시안 LED 지주",
+      "en": "Sci-Fi Titanium Conduit Support Pillar",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "SF기둥",
+        "함선기둥",
+        "티타늄지주",
+        "에너지기둥"
+      ],
+      "prompt": "1xN variable-height sleek sci-fi starship titanium structural column with ceiling flange capital, vertical cyan LED energy conduit shaft, bolted steel deck base, and sheared-off damaged top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-temple-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w",
+      "name": "대신전 2칸 백대리석 거대 원주",
+      "en": "Grand Temple 2-Wide Monumental Marble Column",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "거대기둥",
+        "대신전기둥",
+        "2칸기둥",
+        "대리석거대원주"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height monumental ivory marble temple column with ornate gilded Corinthian capital, deeply fluted cylindrical shaft, stepped marble plinth, and ruined broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-dungeon-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w",
+      "name": "지하 대궁전 2칸 흑석 거대 기둥",
+      "en": "Grand Cavern 2-Wide Ancient Stone Colossal Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전거대기둥",
+        "흑석기둥",
+        "2칸기둥",
+        "보스방기둥"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height colossal ancient subterranean palace stone pillar with carved relief bands, iron chain ring, mossy ashlar blocks, massive base, and crumbled broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-crystal-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w",
+      "name": "수정 궁전 2칸 에테르 크리스탈 기둥",
+      "en": "Crystal Palace 2-Wide Aether Crystal Column",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "수정기둥",
+        "크리스탈기둥",
+        "에테르기둥",
+        "2칸기둥"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height luminous faceted cyan-sapphire aether crystal column set in ornate silver-slate rings, glowing faceted shaft, carved pedestal base, and jagged crystal broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-cyber-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w",
+      "name": "사이버 메가홀 2칸 네온 강철 기둥",
+      "en": "Cyberpunk Megahall 2-Wide Neon Steel Column",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "사이버기둥",
+        "네온기둥",
+        "강철거대기둥",
+        "2칸기둥"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height cyberpunk megahall heavy steel structural column with vertical cyan & magenta neon light ribs, riveted armor plates, industrial bolted base, and torn cable broken top"
     }
   ]
 }

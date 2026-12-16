@@ -8,19 +8,21 @@
   "summary": {
     "fieldWorlds": 20,
     "modernCityPacks": 64,
-    "expandedWorldPacks": 232,
+    "expandedWorldPacks": 244,
     "worldmapV2Brushes": 29,
-    "totalTerrainPacks": 325,
-    "totalPngFiles": 8377,
-    "uniqueSha256": 11351,
+    "totalTerrainPacks": 337,
+    "totalPngFiles": 8597,
+    "uniqueSha256": 11550,
     "multiGenreBridges": 18,
     "worldmapV2Landmarks": 24,
     "worldmapV2Bridges": 6,
     "worldmapV2Props": 6,
     "worldmapLegacyReskinnedTiles": 3823,
     "rpgTerrainV3PillarsP0toP2": 90,
-    "rpgTerrainV3ManifestPacks": 128,
-    "sTierInteriorPortalRoadPacks": 38
+    "rpgTerrainV3ManifestPacks": 140,
+    "sTierInteriorPortalRoadPacks": 38,
+    "variableHeightCliffs": 20,
+    "freestandingPillars": 12
   },
   "hashes": {
     "cbbab44ecf6cf55880ec8998be464790f0c8bc938fba10272e75d0d19fa3bde4": {
@@ -56775,6 +56777,1001 @@
     },
     "c9623847ca57d1652aa7daac7508e17f5c88e6ac6f70018a4e16687a2ab44ca7": {
       "path": "public/assets/wizarding-world/wizarding-world-chipset.png",
+      "kind": "chipset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "807cfff13cddcb1e0277df3470a8b3f098e1319c953ff07305e11027888e6b17": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-ice-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7932b8d7fc1f794e6ea61d32768ce338fdf7fa9489a4ca5ce12da62bbb648a0a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-ice-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "feb80b4b7d554f55ffc9a611c34985aa2378d5d459cfa286c033af9279be8d65": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-ice-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "675f628d00146d8983b533478ec4f6742926b74bc23f9d6c9a4fe2e8c6513077": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-ice-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "88f2ba8622c194700bfbfdeffc62e69ba09468ee1b83926f276188c00f6f8598": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-ice-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a3c78cc145504fc11809a28e8873f748131ae504a30f2bf77d195b9157c43102": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-ice-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "25f38fc866f6ba2017c86d98b15e6a3d21b7d98e92359c7730c7d419ca011df3": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-lava-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b18c006a3783d04e20fc53e6b1461c21697035c6669105fc3951784df667408b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-lava-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5e2e869dc57fce45923725d7792a7de5bf8bf2e32c00f983c6dfda5cc166f10c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-lava-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "92ce24846a7e92f477d5dd95d14fe6a62f9bc3857f2f88ba2cd2bae9522054e8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-lava-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6fbd5e125de013c34e45107149736607e635a01212720d5539f8e717f4dfd303": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-lava-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b64ff9b5d51e4537f5becce4cd01281ecb24bcd53cf013702c574f4658440896": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-lava-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bf4998c25821a96cc94a1fb56d7d6965ced55a92807d88ee0f17402bad897f21": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-limestone-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7298a6017abb56047e6cbe3f04fada2eea936a969a2511f8e5ef8c1980a52b48": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-limestone-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "98c67a1f358f130b024b09e811ddfbf8ab48bf5ff52062c9f699f7ab5772d0cf": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-limestone-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f00ab077a199ea6e8d19482a1b2e6e77bf28b7d99cd97744298f0c2978aca26c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-limestone-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "edb102571a0c80b6688321a71841ad2a336657b76bf796658893a796b0c0e3bc": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-limestone-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "09c389386207766f17cfaad13685b4709d2ea78ff5c6b0939ff7044dc219c736": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-limestone-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "84477a054363e065ba3f6bffe60de1ef42bc476d91394c9ef2f293a86ab9d9b2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-pyramid-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "24d9ced82e4947a4f3ccc95bbe412822bcf5b7cad3138a8c618897ee1572e149": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-pyramid-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "06539988e8d35b2cd8b50c05ef2077545dc37d043679b645158d0daf35ff88c9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-pyramid-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9cde2ff4c25e3c26cd34210daa1b5e0db1d926ad71c91c41f4c4f2363181d924": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-pyramid-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a8f0904841badb3fc51414f5241f94d5ff613d8842f414e2883c564b31a0f3c8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-pyramid-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c18446594eb5a36c2496046c6bb1cd3375c9be641e5cdb19bb1f33d266fad7d0": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-pyramid-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "54bd649ae7eb0847ef9b2d5464dc330702b54efb43fdb5b0969bb6c4e9620090": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-stone-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0123490fc623bc2bc1315f7c48d8bff0add768ebaf851262292146ba34071c82": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-stone-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4d90c8113322a9d42369da46fb92b1a58802e8228840b8106cd4b0824e2cc540": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-stone-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2d573e7b91cc9c10fc1bd2414712d3d0997fc5cdb4f72ee7a1e9459960f32d55": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-stone-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c1818e1d04cd17c57103864fba22d369f83e5a8f6aa378797a781b4497905bb5": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-stone-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c5279d8ec400e4e6ef4303c6e149f8808fe0fc80c6a50ebb8c17dbd96743a00": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-stone-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "681fcffe9044120ba9c0c38e18f943d2e111208d59c84c74ef9888fdba817999": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d5f2e736118dcd607fc60dbb245ff22f22978ffdbbb7c20cea28c2ff31383e54": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1b95ba73b635c99285a5a011be067cb678d701da3409a65a20df4114e88cdd8d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5281e537975c65877af0b81f1df2f4fc4504d66590ffe2ac94839ff86be3b5c2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a6d65c463ea3d535bd900adb2828be859075e79fe549d6444f4b90a827018005": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "97cdfb928daf46ebb295b85a84a6053fc280ffb51391916b6177d83db5881058": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b53e89de9adf42a84b0bfeffff09ffb2c4b116b4559e28c84ccaabab8ef2f7ef": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cyber-neon-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ee2706dbd0480716961bc759b0f8fb568893faa4c0bee04e15af3d8c9eccd70b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cyber-neon-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2ff98a8696dc1bb8c23a4206adfcd7b2d30e4a6ba6f83af8e13425871ecec3c7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cyber-neon-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bd6b3493fe44fc3b69a93fb1dd89af619e4f8e22e87143a19ad9868629d6d2a7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cyber-neon-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5af59f30b6219c81afe5778741bd5950504ae40baec7c84c7cff39b4df0575b8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cyber-neon-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3e9b107018e4f82b4f88e40a6b630c446eb8612583f7f39f337f6c7b0f1874a0": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-desert-adobe-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3e27edf1bd6b1053e07f637fb0daa79e113ac99ca901249b347e1d50551cd1af": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-desert-adobe-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "454f9cc855adb4f738aedaf08a30f6b8ccaaa82b827cb450cd0ea75ce64b6e1f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-desert-adobe-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7405343bf141503941926878c57a79d7b2b2a1f0c105bc0ebb543547430eb7af": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-desert-adobe-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "42970cb9584af380af6efee32f58b1e19094595785d973769ff90d6d160f0d3f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-desert-adobe-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6e748b466f9c31c33fb127da3ae813b9d6356bc950fed129a908c783c64b9da3": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0ec983c627f274e165c1d49ba2054238409c54f57333849d3c77f698cdcecd40": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cfc0608d3a43b2993694380502d19552334cf40ea8a6d5db264f568631810c56": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "453d2157cfd39c276b95b1c1fab11575b01c8fa501b4808aaddc910b87173114": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "04bce3a53cf6a7252520f21d506c9efe11681b8e9094738e3bae6cfb6e1bc930": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1c435ac119e7056b8cdf7449c63834b85151a6a778a597c920821f4a819ea013": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e8ecd291eba387932e3ccc2a67c2bc6242b5e48369e2b25e29e456df4d90b116": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0e3e3ef17f2ff5e80bdb3ce6d9027d8d2fa4205a8a41b4ce64a321eadaacb297": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "17d005acfffb4e5bd4b3129efc2b77ff7d8c06fa6103f34665bbad30aed24290": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f4f7fbd28899aee9d5dbf3a098008be6e050a54449a0ef7c74d20288f5d42b6b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "46dec47810dd00058220fa37e288afcc27da6196417f6aa7cd60f9d3ed9c10b6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9893b633b111f90e605e4a54e908c11172e29f31ee09c7b62c77557c36831a97": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cbe8cd9071f1bb4d8cff5355c9218dd0cc145dfb9b60199c2770147aaa0c6e79": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f9b1116c50ae54edb1b861ea11ec98771f923244a145f0bd8776a388c2295c61": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "13eb83c3f07ad4d14f8fe2a50301fec5df79411b7a9206a38c72757935ee6b7b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8f2da47e1fb8744d79e5be063f4bd85044cbe70563f3b9a9131ffd613eb24bd6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "56ef85232e1ab3d62df36fd9a9d15c1af9c422bf953bfea010e4e9022e93bff1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a75d3d7666a2efea6983d4d40c7baae751b6fcf9b2b07e8e16254362f8a18bb4": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3a239bd6fe1f8bf1a3c8176da0a08f46c09e3fe05c941e7fe124ca2bff1e9824": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6d722bbd5f2ac4b7b3aad0351f2263c175c9305810fbe479087cc405ee30cacb": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b91f0188222a959a52816f6afef071603cb1dbbfb2af02dc7a60572f27f46fdf": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f8905b1ec42cf920fa0e555d3cd0e145b5ad5b00faf44835e894ab8bdf41cde5": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6c625816e7a2a1eff9b78cb7804b511ec233cc93e7da12701d6f411e89eacd71": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7ccc6dfbb9696da1c418f17a4a2dd0bb12efb8b60f4f9c552f323a80c6e5e263": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d58a9f2914d8aad9f9be04b85bee66c245246c35c99ada192b485f0b37e32582": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a895f7e0ed449d477ecb57ccaa989866ed7f555c7b4ba8a056f2e36fc718df85": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "84b852d86fd096339ce5b3c3eabf975adb8a81d56ce452be0c878916e7dc4cc9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d0bb52e8fe26ba26fc1924cc0e33eeb03411178893ec9a80ea31607ad00da88b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5c5ed1b4edf3dd9c566a659d6710074176397de1b3c616904d1e5d276937fc07": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "749710a4bc868e4794fc31931418ebd8fb12b153ced8cb77e0805760ad262e6e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "645298fe364fdbc613fcf15aee0112a159a8f890a19bedd8869170f37e5c3e1a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-clinic-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "60b9ce88871c8c7f3efcef06a396ce526ba4f4ef5082ba075ed4936e7b967c8a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-clinic-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "20c3192da3e6625c95f7b13597ed70de4842eae2bdd0f0fa9756e027f59db42f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-clinic-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4ddcd8e76323c4dc4103dbad6f19b127936f72309eb735343698eaae889742e8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-clinic-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f0ddff9acc92fec69fb61632f0dfcba047a6845beaa81b10480b3cb76ce56e40": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-clinic-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a4f31a5bfd44394e7f6c8c4a36637b02b4b8f260462614c211fdbc85b613c039": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2bc37ff906eb16d77874429611b0b2ed1aab427076831a0d72d29952c7b7478c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "02b8a1ead52f03a5b9e48f8ee7fceb74d1581a05e4a60ff205a39d70036beb46": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f6e5234e3adcb19b8f001d0635f7a2d3d149abccbcd4b3d38e3c98fa0fdb03e4": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "11b71d77fbb1ca5b8f7e5bbebf05d8f4950f99e23fd6dce9ae95bea3bcc5d29d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ff3aad6f016113cd57e70f7388b8501ead765c1bd376c79844581822fd132110": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "57cc9a8339ac35ac374b63711d308ef40f55e9975666949627dadfe660e4b3f3": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "73c3dbdcf09ce6f7d9ca3c4e4b91930ce73ad86d09e379c55129abe303607115": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f098e4af7af5c08c01deddbc1e9b792884dd6d2408323526a8053832ed3d1bf2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c4518f161e98154956fb598aef8df6fc787c386442b50cf2895604a6ca036beb": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "933ec6eba204e8908975537e2dcea4ecffe86761039011f0ba8153b1564a7510": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "906798cca0db4eef6efb83032411b97ade60066064165b6b2c777997f5f45d13": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9d38b95cba61c49996ab272bedc3a7fdc7fbb4a2ff8cc7c81dcf1511c6ce2302": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ad3030ac03a338f4577b8b00f160997827b6cc76f43e4825193f4efcc6b764aa": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5547f8d1a6e3a2f59adffd158e1a7d7780c16a4b9037b2b8c85de311b03ef3d1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c5852deff3d2ea8bf1104443e2e3eeaa593761d912af9e519385be480a04515": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9ae6aaf6af3fbd55e83f74948b2df6d97b0c64548e34e32c7489c26b2ade7990": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7089a26ca767024e0892f6528e331180ab2810d97e52095ef35f470c721e5930": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "12232a05d0872e58c4a4d7df43d3d58c97ca2a82582a456aaa32631cb5f02019": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-cathedral-stone/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "054a8a0c930e56363314d38b422df52d043a95ece338f93e7f044450be2e8e89": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-cathedral-stone/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "73bdab6fd201fc6b7e92a5d771161a982a4ab00327f625892cccb1a581ff8d8e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-cathedral-stone/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "283da1b3032b2f7f16d56d0c20c78f2f2e842210c82027c00f38d4584b329be1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-cathedral-stone/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5b07bd87d12de1ecc05eb7410b5629dc4c53d62ae2933b34e7940bb6dc73e568": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-cathedral-stone/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dc782b83eefe9adda20f5321c135057a519a478703429dbc00ca4a565a09bfad": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-desert-sandstone/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9166de4e6515341c4627cfc0ef2f93c467101c73e18ad6024e79a7aeb91c069f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-desert-sandstone/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "27fdd765f48f89b8ae1eaaad6950497481e5f016f45977cd2516b7a50f5ca07b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-desert-sandstone/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6f3f8ea93eb578c2e829291483e834d605767b3b34731fbf8c2c957a221beb4d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-desert-sandstone/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c056bc5cebb63c0f1815b1cbaf62e0102318d67c839c12e3a97ee02a19f81475": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-desert-sandstone/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "829cddcb4b18312b249c7a4f2453aceb47106848cdebe6e0afd550e2e2fb546e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-dungeon-ashlar/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fdf437ace43f0b75f1cb6c0bb8ed556c9ff2701fb20c0e03b4c176d0218bbb18": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-dungeon-ashlar/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c9be39bf94641454f1d628c91ad5f5c17726686466daa926f9b7c59668fb89d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-dungeon-ashlar/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "eff337488a05f698af532bcb42b67c797fadf0b5064fc50e3d8a11fb455ab01f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-dungeon-ashlar/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f66f569c0896884cdadfca2181149dfe7160ccda1f290680bd1f7bfe839a21e8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-dungeon-ashlar/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "154177752d112ed55683f8232304230d5632d6042a0fd281808249bac754ca40": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-eastern-vermilion/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "366cd74a50325015e79f2c9a813367e911083131531027b57c02e1994476a1d8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-eastern-vermilion/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7b92eb9f60fbe732d6a241d3ac8e0120d8209678e49f2a4ab1183bce88bbab8c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-eastern-vermilion/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7c2a3d41cc82a0a428be110d3e2b9ac674fc29767fe8547361f98b9fd60377fa": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-eastern-vermilion/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bcb925724f04af770795299fc4e573ce06bb45ad7bc4e56bb3c3e9178c554ccc": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-eastern-vermilion/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b73b18a2f6624236d9de68601c1af5eb7eddfc55df6b0c82e1e503f19078869f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-gothic-obsidian/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "001d44700837fc4cd86ef5a0a77bbf107faf491ae2e2704f77a93df97f77f150": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-gothic-obsidian/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7a511fde8594442aa012278230321123c6811f31c3f341274b0063f5a4ef0b84": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-gothic-obsidian/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "45bd7d00b7adf9eb6d9b0f1600fd6b20646b244d285a7b405e0effbb97a0f33d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-gothic-obsidian/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0f15d38896362b7c2102c8c9da0b3e34c6a1f042c67e34f23645a8b6d7422c5f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-gothic-obsidian/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "595cbdd9035f0debb4d1e07a3cc47462ed6ba8203e2708b3fc69e8f6d87e6f05": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/base_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "879b80ba14b9d54e230bb69a681cc556f0cf4dbb9dd10f39a05d46121c4ec377": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/base_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e4d23bd0d4a645fb753d6bb7b2ec5c7632c0e75d1f9ff0fc7d0d9afa6d1ca159": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/broken_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "208fdd48560b5b93f05b4dc95a6c18b84fbc29e0877d75a41b936058d61c0c1e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/broken_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f798d021b0832420e24ef10abc000e73ca8e0e62d4d575593a26015756790509": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/cap_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dd23830084669ae676113098be2f09b7e2fa11294d31a30ef297e54dca35d7ec": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/cap_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "60ceef1160e0abf1af50ae4b937cfc7e88b1e1277e2d74c04887a73fdef3a4d9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/shaft_a_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "39e5285be7ee5c873748b0fbd1d6c0ea2f34c0d7f2633fa2f0c6ee34ad241db3": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/shaft_a_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "eb13b6824a914e4097251395933b0b87a81c346e4c42004b51286ab4ba45b936": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/shaft_b_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "01a05ac11cd1c953222a1e871b7ed7e2b181dcdfa77bbab11d70b55c517aff7d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w/shaft_b_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e0287a88c23458a9cb63c3b6a71e266bb7fb7de82b6d703d8c5238350a6a72ed": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/base_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5b241cbf456ec42784c9281c3d01b9bd4b287f84c120e5193ea3389b0c8da127": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/base_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "699462930a29649d34a866c114883be0f153c5a23da1df405d2f457199cc47d7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/broken_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "24343170fb759e2d029a586027933bcde5d9f82af06f72ea51750c7ee7b15a17": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/broken_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6eb84638bdc9c415d9c0929d62ed05956843779e105220be6cadd40a3b228a83": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/cap_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ff29c640d314d8649a09694b237db1ef15fc91384e4effdc2663ce1bc4ed2898": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/cap_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0c75a1840d08d5fad6caa6ba1ff1c8d68097154d702e53a7de4ee37bee96cc07": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/shaft_a_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "62676a4baeb58cab1fde9086408b3832a0e95cb40ac5651aa3e730375a961e77": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/shaft_a_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4446dc340336a76292e9081f337bef887bc72d6a3d247702911d954ea4173bc1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/shaft_b_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "38eb3b071f913253ec952c8c316268be5f877953874a87d369ab8b54069cd651": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w/shaft_b_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b38bf0a531711cb2ca35ba8953d3bb516587fda2e638e58254684be84495b35c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/base_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "07f496bd84d2d0c78ea8aff737cc2e270c73537c86a773a6e956958cd3bc1c3c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/base_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5f7c37e560c94f845944e4e0d46b5a6d19f22218c3f607e3c2311e16f47fcad2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/broken_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "592cd025b9f6d0f73d14c22241bd81f1b5e47677bb797036ac16674d4e6bdfa0": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/broken_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ef593ba451253d4f19d5eb509f0942e3450a9ef94992b77da561d1358433c9d7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/cap_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e4253efd8270b19d352b8d84479f9521e80c504d5d037a0c9e30662c3aab3e22": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/cap_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a8d48ff0153c5a2be375d8e5ad7fac67c5cf60834505d0725b5fc1fe47407dc1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/shaft_a_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6da94e374d6b8a602df13d149022e9fd81d2748b2afcdf83dfb520039e3f66e6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/shaft_a_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a2f917f51f46f9cbe2a3cdedfb4c830cee13f78c38851a3ebb15b0b18e2fa148": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/shaft_b_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ad9302290278b182269327446ab85436e1e43abe7a41cff37e17c04ea2a2f933": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w/shaft_b_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7783c312ded9d27c6ff8ad068940627fc577bc27b9cacd2223842601f03b6ee9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/base_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a4e9353785313a56d8efb54f35aadd204707cf46ca8e3248181b71cda7d57fda": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/base_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "63ba269523f62cd950aad94b69816bbfb49d90e1f9753337a5ca08467c6f2e5a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/broken_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bd5796455fc4f1655b154be8ca33965c88c7458ef6a9de833b6672eba2024c4d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/broken_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "05ad4c1c29a012c0132af158aa78dab55b342f8d7dc2b83ee0a00285605daca2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/cap_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f4e15ce9029b17b73cc418092a883bcdee1af1d15d563fc2eaf86713f97efd68": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/cap_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d2601a9ff8b53bd8324bf55ad5b9ea3f75950b3fe9d91cada09f62a35cd2ea50": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/shaft_a_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "04af06035d7a05c618a9db9911ef9dc6c988a0393eb8442abd02d3dfdc354935": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/shaft_a_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9feafdab4e29eb3a1abbaab64aa340a62a7a5110b74ff39c0674ebe48a32cfb6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/shaft_b_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "783de418bef3b7745958a1d61e9fea8c42888629602dc9ded182e8c55e797049": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w/shaft_b_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "58f678e1ee8590d05da8c88341f1fc0e3f3109360358315ce5358b7000317f55": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-inn-oak-beam/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e3eb228ae707d58ff149140fb8cecd1f659b95f36cbe828adccdffc460cb2e22": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-inn-oak-beam/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fee58aafce018a20c371c29ea6e18c2e792af4c8acb6def8c790b0c58c490ebc": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-inn-oak-beam/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "863918b2debe1c38bef9b67515725a62d54845d20607f74d97316b1b5817d16f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-inn-oak-beam/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9b1cfbc8d3bf92910c878bb4903c3efeb43c8592613c2e0687380562e3271d2f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-inn-oak-beam/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3b93f0b0793369bf51d9cf4770e0e918720d199060e38156c2a2d638560cd5b9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-palace-marble/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "98d978b3c1ac300f2fa118603f22099f311376638b3b1815821ce344023d543c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-palace-marble/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ac22666bc85bad470a09b8a819dcee47ab061addb623bb4a930eba0775c251bd": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-palace-marble/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2beb8a40e943f4b510614dd778bbf433faa269934eab9e19d4263222070f8cfa": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-palace-marble/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b8a9ad0d02e37fbd66bd73af72267569e3a7a6f5c9c58653012e429602e7f03d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-palace-marble/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d883d4ed02d62aca23036a6460c72c1740415997a0e66f7a05858d0cfd002b30": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-sf-alloy/base.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bce59bcd5d8d951789b3ccf61fa6ef2beaf25861ed309feadc4c9ad4d9d4c1b8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-sf-alloy/broken_top.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e1fe0ec26f777fc1e23f58aaa0c6edbfa339d4bcdbb1826ae7b74b68bde47beb": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-sf-alloy/cap.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5643c4ba4dffb1df60700ce3ed61f42f824929a2f51b7b034d16a81061bf7909": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-sf-alloy/shaft_a.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9868bf7442cd7dc60fb40a773719554307ffee79a07f56335cc68d95c4691b03": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-sf-alloy/shaft_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b22c144e4ac916d9240a69cf5321c8e5e4296cdefda545272cd61b0748e807c2": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/alpine-frost-cliff/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3d852ec4d59d6f41bbd138c2f4d4eee275b88404facad96e2522568d02df8966": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/alpine-frost-cliff/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a4001fb04b9644baf48fcb7028612e4735d1c3a6782654dfd05acad41c983aff": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/alpine-frost-cliff/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b41cf6953b90d669d32c4f81a2aaa4dba2ee1dda58c6adecb84b71faa0f2466e": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/alpine-frost-cliff/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c65433f0644cd06806c852c17b9f2bb029d61c3c854713daff84b13c3dd81ecc": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/alpine-frost-cliff/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0e65b935a0467bf73e4e75e73078bd48d219e37a0c49df295a956d7c2e37c4af": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/alpine-frost-cliff/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "76c2db30625741f5b1ebbe8c5acf7cbb5c590414bef280d19c5319e70ad94187": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/castle-rampart/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3af9719108d69bf00ffc02775c1e03ec3fbadad180467173c2d124669f2f5cb5": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/castle-rampart/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a8c1bb296740d4ca905ccfe2136a5e9bb7582b1deec256bc6b51eb3c14812b2f": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/castle-rampart/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8d7dfd7210be03c30952d54106438a1473f26025e12b365e3e0d5bb9c7ff7fac": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/castle-rampart/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c19f1a6776b51bf68afc1226d6af9d88993e2d18559714b0942ec9e24f77a3a9": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/castle-rampart/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c0c5c76c5db54827fed8c1b956abbc19724f32a94a8169c02fc1b0619cdd8658": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/castle-rampart/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "972291462028d43d1628fed0e3270d4df7440b19463614dc327c9bff18eb1675": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/meadow-limestone/face_mid_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "94dd1674195c1905bc7d5922290a9b63670ab2c2f1410133464a0c9b21b57f94": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/meadow-limestone/face_mid_m0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b4a6a230c51a02d2572e3f4a7768190bf5515f29e74d87eb97d7c9c80eb166f2": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/meadow-limestone/face_mid_m1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "56c39b83c24ebec68c53ec0ff291f1bcd1ab43e72664ea822d1b18e2cfc1ee53": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/meadow-limestone/face_mid_m2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "10ea974c7a9c10ba3862988b60f72f8c66f41ff0f2b740f04338c788630b0632": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/meadow-limestone/face_mid_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8c85b0785204ad428ed11c19ce12f4d2ef8e838f6c19ab9227abe63e5266365a": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/cliffs/meadow-limestone/stair_mid.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b89750d6cf2fb20035a70b648bc7ddec6aacf9584ef05f2f5caea6e1b48f7875": {
+      "path": "public/assets/atlas-interior/interior-chipset.png",
+      "kind": "chipset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b6de016ca0c018e29a130f2125cca8853a27841a0a7dcbb8d3cb54f713243be9": {
+      "path": "public/assets/beodeul-city/beodeul-city-chipset.png",
       "kind": "chipset",
       "generator": "object-gen-v5/astra-6.3-medium-v3"
     }

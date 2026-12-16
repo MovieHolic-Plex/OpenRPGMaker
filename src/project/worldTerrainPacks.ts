@@ -35,6 +35,14 @@ export interface WorldCliffSetDef {
   readonly facadeKitId: `${string}-facade`;
   readonly wideFacadeKitId: `${string}-facade-wide`;
   readonly stairKitId: `${string}-section`;
+  readonly extensibleHeight?: boolean;
+  readonly midGroupId?: `${string}-mid`;
+  readonly tall3FacadeKitId?: `${string}-facade-tall3`;
+  readonly tall3WideFacadeKitId?: `${string}-facade-wide-tall3`;
+  readonly tall3StairKitId?: `${string}-tall3`;
+  readonly tall4FacadeKitId?: `${string}-facade-tall4`;
+  readonly tall4WideFacadeKitId?: `${string}-facade-wide-tall4`;
+  readonly tall4StairKitId?: `${string}-tall4`;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -129,6 +137,20 @@ export interface WorldPortalSetDef {
   readonly aliases: readonly string[];
 }
 
+export interface WorldPillarSetDef {
+  readonly world: ExpandedTerrainWorldSlug;
+  readonly slug: string;
+  readonly width: 1 | 2;
+  readonly tileGroupId: string;
+  readonly h2KitId: `${string}-h2`;
+  readonly h3KitId: `${string}-h3`;
+  readonly h4KitId: `${string}-h4`;
+  readonly brokenKitId: `${string}-broken`;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
 function cliffDef(
   world: ExpandedTerrainWorldSlug,
   pfx: string,
@@ -136,6 +158,7 @@ function cliffDef(
   ko: string,
   en: string,
   aliases: readonly string[],
+  extensibleHeight = false,
 ): WorldCliffSetDef {
   return {
     world,
@@ -146,6 +169,18 @@ function cliffDef(
     facadeKitId: `${pfx}-cliff-${slug}-facade`,
     wideFacadeKitId: `${pfx}-cliff-${slug}-facade-wide`,
     stairKitId: `${pfx}-stair-${slug}-section`,
+    ...(extensibleHeight
+      ? {
+          extensibleHeight: true,
+          midGroupId: `${pfx}:cliff-${slug}-mid` as const,
+          tall3FacadeKitId: `${pfx}-cliff-${slug}-facade-tall3` as const,
+          tall3WideFacadeKitId: `${pfx}-cliff-${slug}-facade-wide-tall3` as const,
+          tall3StairKitId: `${pfx}-stair-${slug}-tall3` as const,
+          tall4FacadeKitId: `${pfx}-cliff-${slug}-facade-tall4` as const,
+          tall4WideFacadeKitId: `${pfx}-cliff-${slug}-facade-wide-tall4` as const,
+          tall4StairKitId: `${pfx}-stair-${slug}-tall4` as const,
+        }
+      : {}),
     ko,
     en,
     aliases,
@@ -258,11 +293,11 @@ function bridgeDef(
 }
 
 export const WORLD_CLIFF_SETS: readonly WorldCliffSetDef[] = [
-  // Beodeul City (4)
-  cliffDef("beodeul-city", "bd", "meadow-limestone", "버들항 초원 석회암 절벽", "Beodeul Meadow Limestone Cliff", ["meadow-limestone", "beodeul-cliff", "초원절벽", "석회암절벽", "버들항절벽", "언덕단차"]),
+  // Beodeul City (4; 3 flagship outdoor cliffs support variable N-tile height)
+  cliffDef("beodeul-city", "bd", "meadow-limestone", "버들항 초원 석회암 절벽", "Beodeul Meadow Limestone Cliff", ["meadow-limestone", "beodeul-cliff", "초원절벽", "석회암절벽", "버들항절벽", "언덕단차"], true),
   cliffDef("beodeul-city", "bd", "harbor-seawall", "버들항 석축 항구 방파제", "Beodeul Stone Harbor Seawall", ["harbor-seawall", "stone-quay", "항구방파제", "돌부두", "선착장단차", "항구석축"]),
-  cliffDef("beodeul-city", "bd", "castle-rampart", "왕국 성채 석조 단차", "Medieval Kingdom Stone Rampart", ["castle-rampart", "kingdom-rampart", "성채석축", "왕국성벽", "성곽단차"]),
-  cliffDef("beodeul-city", "bd", "alpine-frost-cliff", "북방 설산 빙벽 절벽", "Northern Alpine Frost Cliff", ["alpine-frost-cliff", "frost-cliff", "설산절벽", "빙벽", "눈절벽"]),
+  cliffDef("beodeul-city", "bd", "castle-rampart", "왕국 성채 석조 단차", "Medieval Kingdom Stone Rampart", ["castle-rampart", "kingdom-rampart", "성채석축", "왕국성벽", "성곽단차"], true),
+  cliffDef("beodeul-city", "bd", "alpine-frost-cliff", "북방 설산 빙벽 절벽", "Northern Alpine Frost Cliff", ["alpine-frost-cliff", "frost-cliff", "설산절벽", "빙벽", "눈절벽"], true),
   // Tier-1 Flagship Genre Worlds (2 cliffs each = 10)
   cliffDef("murim-wuxia", "mu", "jade-mountain-cliff", "무림 기암괴석 산악 절벽", "Murim Jade Mountain Cliff", ["jade-mountain-cliff", "murim-cliff", "무림절벽", "기암절벽", "기암괴석", "산악단차"]),
   cliffDef("murim-wuxia", "mu", "sect-stone-terrace", "무림 문파 석축 테라스", "Murim Sect Carved Stone Terrace", ["sect-stone-terrace", "문파석축", "석축테라스", "도장단차"]),
@@ -287,7 +322,9 @@ export const WORLD_CLIFF_SETS: readonly WorldCliffSetDef[] = [
   cliffDef("occult-zombie", "oz", "talisman-stone-wall", "오컬트 낡은 사당 석축 옹벽", "Occult Weathered Shrine Retaining Wall", ["talisman-stone-wall", "occult-cliff", "사당석축", "오컬트옹벽", "부적석축"]),
   cliffDef("hunter-gate", "hg", "mana-crystal-cliff", "게이트 던전 마석 암반 절벽", "Hunter Gate Mana Crystal Cliff", ["mana-crystal-cliff", "hunter-cliff", "마석절벽", "게이트절벽", "던전암반"]),
   cliffDef("modern-campus", "mcmp", "campus-brick-terrace", "대학 캠퍼스 적벽돌 광장 단차", "University Campus Red-Brick Terrace", ["campus-brick-terrace", "campus-cliff", "캠퍼스단차", "적벽돌옹벽", "학교계단"]),
-  ...rpgTerrainCatalog.cliffs.map((c) => cliffDef(c.world as ExpandedTerrainWorldSlug, c.pfx, c.slug, c.ko, c.en, c.aliases)),
+  ...rpgTerrainCatalog.cliffs.map((c) =>
+    cliffDef(c.world as ExpandedTerrainWorldSlug, c.pfx, c.slug, c.ko, c.en, c.aliases, Boolean((c as { extensibleHeight?: boolean }).extensibleHeight)),
+  ),
 ];
 
 export const WORLD_FENCE_AUTOTILES: readonly WorldFenceAutotileDef[] = [
@@ -422,6 +459,20 @@ export const WORLD_PORTAL_SETS: readonly WorldPortalSetDef[] = rpgTerrainCatalog
   aliases: p.aliases,
 }));
 
+export const WORLD_PILLAR_SETS: readonly WorldPillarSetDef[] = rpgTerrainCatalog.pillars.map((p) => ({
+  world: p.world as ExpandedTerrainWorldSlug,
+  slug: p.slug,
+  width: (p.width === 2 ? 2 : 1) as 1 | 2,
+  tileGroupId: `${p.pfx}:pillar-${p.slug}`,
+  h2KitId: `${p.pfx}-pillar-${p.slug}-h2`,
+  h3KitId: `${p.pfx}-pillar-${p.slug}-h3`,
+  h4KitId: `${p.pfx}-pillar-${p.slug}-h4`,
+  brokenKitId: `${p.pfx}-pillar-${p.slug}-broken`,
+  ko: p.ko,
+  en: p.en,
+  aliases: p.aliases,
+}));
+
 function resolveWorldItem<
   T extends { readonly world: ExpandedTerrainWorldSlug; readonly slug: string; readonly aliases: readonly string[]; readonly ko: string; readonly en: string },
 >(items: readonly T[], query: string | undefined, world?: ExpandedTerrainWorldSlug): T | null {
@@ -459,12 +510,20 @@ export const resolveWorldCliffSet = (
   world?: ExpandedTerrainWorldSlug,
 ): WorldCliffSetDef | null => resolveWorldItem(WORLD_CLIFF_SETS, query, world);
 
-/** Prefer the 5×2 non-repeating 48×32 cliff facade kit when span >= 5 (default), or fall back to 3×2 compact facade. */
+/** Prefer the 5×H non-repeating cliff facade kit when span >= 5 (default), supporting heightTiles 2, 3, or 4 when extensible. */
 export const preferredWorldCliffFacadeKitId = (
   def: WorldCliffSetDef,
   spanTiles = 5,
-): WorldCliffSetDef["wideFacadeKitId"] | WorldCliffSetDef["facadeKitId"] =>
-  spanTiles >= 5 ? def.wideFacadeKitId : def.facadeKitId;
+  heightTiles: 2 | 3 | 4 = 2,
+): string => {
+  if (heightTiles === 4 && def.extensibleHeight) {
+    return spanTiles >= 5 ? def.tall4WideFacadeKitId! : def.tall4FacadeKitId!;
+  }
+  if (heightTiles === 3 && def.extensibleHeight) {
+    return spanTiles >= 5 ? def.tall3WideFacadeKitId! : def.tall3FacadeKitId!;
+  }
+  return spanTiles >= 5 ? def.wideFacadeKitId : def.facadeKitId;
+};
 
 export const resolveWorldFenceAutotile = (
   query: string | undefined,
@@ -505,3 +564,13 @@ export const resolveWorldPortalSet = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
 ): WorldPortalSetDef | null => resolveWorldItem(WORLD_PORTAL_SETS, query, world);
+
+export const resolveWorldPillarSet = (
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+): WorldPillarSetDef | null => resolveWorldItem(WORLD_PILLAR_SETS, query, world);
+
+export const preferredWorldPillarKitId = (
+  def: WorldPillarSetDef,
+  heightTiles: 2 | 3 | 4 = 3,
+): string => (heightTiles === 4 ? def.h4KitId : heightTiles === 2 ? def.h2KitId : def.h3KitId);
