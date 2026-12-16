@@ -88,15 +88,19 @@ describe("worldmap-terrain-v2 full overhaul (29 brushes, 6 bridges, 24 landmarks
     expect(ts.autotileGroups!.find((g) => g.id === "worldmap-brush-wm_v2_dirt_trail-any")?.layer).toBe("upper");
   });
 
-  it("bakes and attaches all 24 landmarks (2x2 & 3x3), 6 walkable bridges, and 6 maritime props", () => {
-    expect(WORLDMAP_V2_LANDMARKS).toHaveLength(24);
+  it("bakes and attaches all 164 landmarks (3x3, 2x3 & 2x2), 6 walkable bridges, and 66 1x1 props (236 pure-v2 kits)", () => {
+    expect(WORLDMAP_V2_LANDMARKS).toHaveLength(24 + 140);
     expect(WORLDMAP_V2_BRIDGES).toHaveLength(6);
-    expect(WORLDMAP_V2_PROPS).toHaveLength(6);
+    expect(WORLDMAP_V2_PROPS).toHaveLength(6 + 60);
 
     const ts = createWorldmapAuthoringTileset();
     const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
     expect((ts.structureKits ?? []).every((k) => k.id.startsWith("wmi-v2-"))).toBe(true);
-    expect(ts.structureKits).toHaveLength(24 + 6 + 6);
+    expect(ts.structureKits).toHaveLength(24 + 6 + 6 + 200);
+    expect(ts.structureKits!.filter((k) => k.width === 3 && k.height === 3)).toHaveLength(31);
+    expect(ts.structureKits!.filter((k) => k.width === 2 && k.height === 3)).toHaveLength(30);
+    expect(ts.structureKits!.filter((k) => k.width === 2 && k.height === 2)).toHaveLength(103);
+    expect(ts.structureKits!.filter((k) => k.width === 1 && k.height === 1)).toHaveLength(72);
 
     for (const lm of WORLDMAP_V2_LANDMARKS) {
       const kit = kitsById.get(lm.kitId);

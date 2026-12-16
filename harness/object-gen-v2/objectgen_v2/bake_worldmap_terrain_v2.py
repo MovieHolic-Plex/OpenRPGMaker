@@ -41,6 +41,9 @@ COUNTS_JSON = REPO_ROOT / "src/assets/bundledSheetCounts.json"
 BRUSHES_PREVIEW = REPO_ROOT / "public/assets/worldmap-icons-references/authoring/brushes.png"
 PINS_JSON = REPO_ROOT / "tiledata/worldmap-editor/pins-worldmap-terrain-v2.json"
 LEGACY_PIXELS_JSON = REPO_ROOT / "tiledata/worldmap-editor/authoring/pixels.json"
+OBJECTS_MANIFEST_JSON = REPO_ROOT / "tiledata/worldmap-editor/objects_v2_manifest.json"
+OBJECTS_V2_DIR = REPO_ROOT / "tiledata/worldmap-editor/objects_v2"
+OBJECTS_CATALOG_JSON = REPO_ROOT / "src/assets/worldmapV2ObjectsCatalog.json"
 
 WORLDMAP_V2_SPECS: list[dict[str, Any]] = [
     # --- Existing 16 v2 brushes (keep order so existing pin slots stay stable) ---
@@ -508,15 +511,47 @@ def _verify_single_png(p: Path, allowed: set[tuple[int, int, int]], size: tuple[
     im = Image.open(p).convert("RGBA")
     if im.size != size:
         errs.append(f"{p.name}: expected {size}, got {im.size}")
-    res = verify_sprite(p, allowed)
+    res = verify_sprite(p, allowed, forbid_pure_black=True)
     if res.palette_violations > 0:
         errs.append(f"{p.name}: pv={res.palette_violations}")
     if res.alpha_violations > 0:
         errs.append(f"{p.name}: av={res.alpha_violations}")
+    if res.pure_black_pixels > 0:
+        errs.append(f"{p.name}: pure_black={res.pure_black_pixels}")
+    if res.errors:
+        errs.extend(f"{p.name}: {e}" for e in res.errors)
+    return errs
+
+
+def _verify_slice_png(
+    p: Path,
+    allowed: set[tuple[int, int, int]],
+    expected_crop: Image.Image,
+) -> list[str]:
+    """Verify a 16x16 slice tile (allows fully transparent outer corners on tapered tall spires)."""
+    errs: list[str] = []
+    if not p.is_file():
+        return [f"missing {p}"]
+    im = Image.open(p).convert("RGBA")
+    if im.size != (T, T):
+        return [f"{p.name}: expected {(T, T)}, got {im.size}"]
     arr = np.asarray(im)
-    blk = int(((arr[:, :, 3] > 0) & (arr[:, :, 0] == 0) & (arr[:, :, 1] == 0) & (arr[:, :, 2] == 0)).sum())
-    if blk > 0:
-        errs.append(f"{p.name}: pure_black={blk}")
+    alpha = arr[:, :, 3]
+    av = int(((alpha > 0) & (alpha < 255)).sum())
+    if av > 0:
+        errs.append(f"{p.name}: av={av}")
+    opaque = alpha == 255
+    if bool(opaque.any()):
+        rgb = arr[:, :, :3][opaque]
+        blk = int(((rgb[:, 0] == 0) & (rgb[:, 1] == 0) & (rgb[:, 2] == 0)).sum())
+        if blk > 0:
+            errs.append(f"{p.name}: pure_black={blk}")
+        uniq = {tuple(int(c) for c in row) for row in np.unique(rgb, axis=0)}
+        pv = sum(1 for col in uniq if col not in allowed)
+        if pv > 0:
+            errs.append(f"{p.name}: pv={pv}")
+    if not np.array_equal(arr, np.asarray(expected_crop.convert("RGBA"))):
+        errs.append(f"{p.name}: slice pixel mismatch vs landmark.png")
     return errs
 
 
@@ -755,6 +790,41 @@ def bake_worldmap_v2(*, dry: bool = False, reskin_legacy: bool = True) -> dict[s
         else:
             prop_loaded[pr["id"]] = Image.open(p).convert("RGBA")
 
+    # Verify optional 200-object worldmap expansion manifest (`tiledata/worldmap-editor/objects_v2_manifest.json`)
+    manifest_objects: list[dict[str, Any]] = []
+    obj_loaded: dict[str, list[list[Image.Image]]] = {}
+    pal_cache: dict[str, set[tuple[int, int, int]]] = {}
+    if OBJECTS_MANIFEST_JSON.is_file():
+        manifest_data = json.loads(OBJECTS_MANIFEST_JSON.read_text(encoding="utf-8"))
+        manifest_objects = list(manifest_data.get("objects") or [])
+        for obj in manifest_objects:
+            slug = str(obj["slug"])
+            w_t, h_t = int(obj["width"]), int(obj["height"])
+            pal_rel = str(obj["palette"])
+            if pal_rel not in pal_cache:
+                pal_cache[pal_rel] = load_palette(REPO_ROOT / pal_rel)
+            pal = pal_cache[pal_rel]
+            odir = OBJECTS_V2_DIR / slug
+            lm_png = odir / "landmark.png"
+            lm_errs = _verify_single_png(lm_png, pal, size=(w_t * T, h_t * T))
+            if lm_errs:
+                errors.extend(f"obj/{slug}: {e}" for e in lm_errs)
+                continue
+            full_im = Image.open(lm_png).convert("RGBA")
+            rows_im: list[list[Image.Image]] = []
+            for dy in range(h_t):
+                row_im: list[Image.Image] = []
+                for dx in range(w_t):
+                    sp = odir / f"t_{dx}_{dy}.png"
+                    crop_im = full_im.crop((dx * T, dy * T, (dx + 1) * T, (dy + 1) * T))
+                    serrs = _verify_slice_png(sp, pal, crop_im)
+                    if serrs:
+                        errors.extend(f"obj/{slug}: {e}" for e in serrs)
+                        continue
+                    row_im.append(Image.open(sp).convert("RGBA"))
+                rows_im.append(row_im)
+            obj_loaded[slug] = rows_im
+
     if errors:
         raise RuntimeError("worldmap-v2 verification failed:\n" + "\n".join(errors[:25]))
 
@@ -906,6 +976,79 @@ def bake_worldmap_v2(*, dry: bool = False, reskin_legacy: bool = True) -> dict[s
             "tile": tid,
         })
 
+    # Allocate 200-object worldmap expansion (multi-tile -> landmarks, 1x1 -> props)
+    catalog_landmarks: list[dict[str, Any]] = []
+    catalog_props: list[dict[str, Any]] = []
+    for obj in manifest_objects:
+        slug = str(obj["slug"])
+        oid = str(obj["id"])
+        w_t, h_t = int(obj["width"]), int(obj["height"])
+        rows_im = obj_loaded[slug]
+        if w_t > 1 or h_t > 1:
+            rows_tids: list[list[int]] = []
+            for dy in range(h_t):
+                row_tids: list[int] = []
+                for dx in range(w_t):
+                    bottom = dy == h_t - 1
+                    entrance = bottom and dx == (w_t // 2)
+                    walk = (not bottom) or entrance
+                    pkey = f"wm2:obj:{slug}:{dx}:{dy}"
+                    tmeta = {
+                        "kind": "worldmap_v2_landmark",
+                        "background": "any",
+                        "label": f"{obj['name']} 입구" if entrance else obj["name"],
+                        "layer": "upper",
+                        "walkable": walk,
+                    }
+                    row_tids.append(alloc_slot(pkey, rows_im[dy][dx], tmeta))
+                rows_tids.append(row_tids)
+            entry = {
+                "id": oid,
+                "slug": slug,
+                "name": obj["name"],
+                "en": obj["en"],
+                "family": obj["family"],
+                "width": w_t,
+                "height": h_t,
+                "rows": rows_tids,
+            }
+            new_landmarks.append(entry)
+            catalog_landmarks.append({
+                "id": oid,
+                "slug": slug,
+                "family": obj["family"],
+                "width": w_t,
+                "height": h_t,
+                "ko": obj["name"],
+                "en": obj["en"],
+            })
+        else:
+            walk = bool(obj["walkable"])
+            pkey = f"wm2:obj:{slug}:0:0"
+            tmeta = {
+                "kind": "worldmap_v2_prop",
+                "background": "any",
+                "label": obj["name"],
+                "layer": "upper",
+                "walkable": walk,
+            }
+            tid = alloc_slot(pkey, rows_im[0][0], tmeta)
+            new_props.append({
+                "id": oid,
+                "name": obj["name"],
+                "en": obj["en"],
+                "family": obj["family"],
+                "walkable": walk,
+                "tile": tid,
+            })
+            catalog_props.append({
+                "id": oid,
+                "family": obj["family"],
+                "walkable": walk,
+                "ko": obj["name"],
+                "en": obj["en"],
+            })
+
     rows_n = math.ceil(count / COLS)
     final_h = max(sheet0.height, rows_n * T)
     assert final_h <= 8192, f"worldmap-authoring.png height {final_h} exceeds WebGL 8192px limit"
@@ -981,6 +1124,16 @@ def bake_worldmap_v2(*, dry: bool = False, reskin_legacy: bool = True) -> dict[s
 
     PINS_JSON.parent.mkdir(parents=True, exist_ok=True)
     PINS_JSON.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if manifest_objects:
+        OBJECTS_CATALOG_JSON.write_text(
+            json.dumps(
+                {"version": 1, "landmarks": catalog_landmarks, "props": catalog_props},
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ) + "\n",
+            encoding="utf-8",
+        )
 
     # Regenerate brushes.png contact preview
     preview = Image.new("RGBA", (8 * 64, ((len(all_brushes) + 7) // 8) * 64), (28, 36, 44, 255))

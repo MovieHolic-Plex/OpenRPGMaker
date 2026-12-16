@@ -8,6 +8,7 @@ import { WORLDMAP_TERRAIN_V2_BRUSHES, type WorldmapBrushCategory } from '@/proje
 import { makeStructureKitShelf } from '@/editor/harnessSuggestion/structureKitShelf';
 let background = 'auto';
 let category = 'terrain';
+let iconFilter = 'all';
 export function hasWorldmapBrushes(t: TilesetDef): boolean {
     return t.autotileGroups?.some(g => g.id === 'worldmap-brush-grass-sea') === true;
 }
@@ -27,8 +28,33 @@ export function makeWorldmapBrushShelf(t: TilesetDef, layer: 'lower' | 'upper', 
     for(const [id,name] of [['terrain','지형'],['icons','거점 · 소품']]) tabs.append(el('button',{class:'btn'+(category===id?' active':''),text:name,attrs:{type:'button','aria-pressed':String(category===id),style:'flex:1'},dataset:{testid:'worldmap-category-'+id},on:{click:()=>{category=id;rerender();}}}));
     root.append(tabs);
     if(category==='icons') {
-        root.append(el('p',{text:'v2 거점(24종) · 교량(6종) · 해양·대륙 소품(6종)을 골라 지도에 놓으세요.',attrs:{style:'font-size:11px;line-height:1.5'}}));
-        const shelf=makeStructureKitShelf({tileset:t,title:'거점 · 교량 · 소품',activeKitId:editorState.get().activePaletteStamp?.kitId??null,rerender,showNames:true});
+        const allKits = (t.structureKits ?? []).filter(k => k.kind === 'section');
+        const isBridge = (k: typeof allKits[number]) => Boolean(k.ai?.tags?.includes('worldmap-bridge'));
+        const filterDefs = [
+            ['all', '전체', (k: typeof allKits[number]) => Boolean(k)],
+            ['3x3', '3×3 대도시', (k: typeof allKits[number]) => k.width === 3 && k.height === 3],
+            ['2x3', '2×3 탑·관문', (k: typeof allKits[number]) => k.width === 2 && k.height === 3],
+            ['2x2', '2×2 마을·유적', (k: typeof allKits[number]) => k.width === 2 && k.height === 2],
+            ['1x1', '1×1 소품', (k: typeof allKits[number]) => k.width === 1 && k.height === 1 && !isBridge(k)],
+            ['bridge', '교량', isBridge],
+        ] as const;
+        root.append(el('p',{text:`v2 거점·탑·소품·교량 총 ${allKits.length}종을 크기별로 골라 지도에 놓으세요.`,attrs:{style:'font-size:11px;line-height:1.5;margin:0 0 6px'}}));
+        const pills = el('div',{attrs:{style:'display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px'}});
+        for(const [fid,label,pred] of filterDefs) {
+            const cnt = allKits.filter(pred).length;
+            if(fid !== 'all' && cnt === 0) continue;
+            pills.append(el('button',{
+                class:'btn'+(iconFilter===fid?' active':''),
+                text:`${label} (${cnt})`,
+                attrs:{type:'button','aria-pressed':String(iconFilter===fid),style:'font-size:10.5px;padding:3px 6px'},
+                dataset:{testid:'worldmap-icon-filter-'+fid},
+                on:{click:()=>{iconFilter=fid;rerender();}},
+            }));
+        }
+        root.append(pills);
+        const activeFilter = filterDefs.find(([fid]) => fid === iconFilter) ?? filterDefs[0];
+        const filteredKits = allKits.filter(activeFilter[2]);
+        const shelf=makeStructureKitShelf({tileset:{...t,structureKits:filteredKits},title:`${activeFilter[1]} (${filteredKits.length})`,activeKitId:editorState.get().activePaletteStamp?.kitId??null,rerender,showNames:true});
         if(shelf) root.append(shelf);
         return root;
     }
