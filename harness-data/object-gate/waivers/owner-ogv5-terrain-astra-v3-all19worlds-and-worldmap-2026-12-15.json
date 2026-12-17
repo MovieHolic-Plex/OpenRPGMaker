@@ -12,7 +12,7 @@
     "worldmapV2Brushes": 29,
     "totalTerrainPacks": 337,
     "totalPngFiles": 8597,
-    "uniqueSha256": 18051,
+    "uniqueSha256": 18053,
     "multiGenreBridges": 18,
     "worldmapV2Landmarks": 24,
     "worldmapV2Bridges": 6,
@@ -29,7 +29,8 @@
     "totalWallBays": 308,
     "totalWallOverlays": 120,
     "manifestPacks": 628,
-    "alphaEdgeFloorPacks60": 60
+    "alphaEdgeFloorPacks60": 60,
+    "groundDecalAtlasSprites": 36
   },
   "hashes": [
     "0000ea4cb4b287787b28ff104056d9ac3569154adb2abaab373af31f0321c8da",
@@ -197,6 +198,7 @@
     "02198ab9c064de341db23d9bb091448b1e12c734cb863084f5f9802b5ce96c4b",
     "021c627f99ee054564e307b8c67f876250987a83856817edd5efc10938b1d6bd",
     "022290f132c50813e70154634c00138cf5ac96dbd757539649421ce8ba423186",
+    "0223115dcee1997042098f16e2c566a509cabfc3261f5820423c9d50f197c3a9",
     "02268c73b28de4e0fe78d20222af8566f5c17a9ac716a3652ae59822ddb9f988",
     "022ae51561a4efafa7109673d96a59c7d7b3c4bd1556eb269ccecc3f732819e5",
     "022c0cc985d4d8f4103b8e49c71dd651b824dbfaa2ce013f088b64041d2a2676",
@@ -8514,6 +8516,7 @@
     "780fb423b0bda9e914ffa72aa31edd4459671cd3dbf63a84d9092340001796a1",
     "781390e3e711e0525a8dedd9a42debc9d7264cf6985b7d726aa1fbbfc1fe1984",
     "781c36c8613c016f9c45885567f88f33d34a34455a8eba4a476d1623b43a5cc7",
+    "781e83621e3614c184e53d02ba25dda972a4bf9eef05b51b8597311b8dae57a1",
     "781ff6ee5cafb5ab4bd95c69ed89c6128981a2e719761ac51cacbf804a00935d",
     "78212453a18db5aefd27ddee3fbbd7d127c08322839ea0fad3ea56d29d42cbb7",
     "782dac72a5e2b432a4aacaf5bb07fddefe1dd54a28e85541b7d06aa385b930d7",

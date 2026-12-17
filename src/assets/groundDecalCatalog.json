@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "imagePath": "/assets/generated/decals/ground_decals.png",
+  "atlasWidth": 512,
+  "atlasHeight": 128,
+  "decals": [
+    {
+      "id": "decal-ancient-slabs",
+      "category": "meadow",
+      "ko": "고대 이끼 석판",
+      "en": "Weathered Ancient Stone Slabs",
+      "aliases": [
+        "ancient-slabs",
+        "고대석판",
+        "이끼석판",
+        "유적석판"
+      ],
+      "x": 2,
+      "y": 2,
+      "w": 48,
+      "h": 32
+    },
+    {
+      "id": "decal-wildflowers-white",
+      "category": "meadow",
+      "ko": "하얀 들꽃 무리",
+      "en": "White & Gold Wildflower Cluster",
+      "aliases": [
+        "wildflowers-white",
+        "하얀들꽃",
+        "들꽃무리",
+        "야생화"
+      ],
+      "x": 52,
+      "y": 2,
+      "w": 28,
+      "h": 20
+    },
+    {
+      "id": "decal-wildflowers-pink",
+      "category": "meadow",
+      "ko": "분홍 들꽃 무리",
+      "en": "Pink & Lavender Wildflower Cluster",
+      "aliases": [
+        "wildflowers-pink",
+        "분홍들꽃",
+        "꽃다발",
+        "보라들꽃"
+      ],
+      "x": 82,
+      "y": 2,
+      "w": 28,
+      "h": 20
+    },
+    {
+      "id": "decal-grass-tufts",
+      "category": "meadow",
+      "ko": "조각된 풀잎 다발",
+      "en": "Sculpted Meadow Grass Tufts",
+      "aliases": [
+        "grass-tufts",
+        "풀잎다발",
+        "잔풀",
+        "풀포기"
+      ],
+      "x": 112,
+      "y": 2,
+      "w": 28,
+      "h": 16
+    },
+    {
+      "id": "decal-moss-stepping",
+      "category": "meadow",
+      "ko": "이끼 징검돌",
+      "en": "Mossy Stepping Stones",
+      "aliases": [
+        "moss-stepping",
+        "이끼징검돌",
+        "징검돌",
+        "정원돌"
+      ],
+      "x": 142,
+      "y": 2,
+      "w": 40,
+      "h": 24
+    },
+    {
+      "id": "decal-autumn-leaves",
+      "category": "meadow",
+      "ko": "단풍 낙엽 더미",
+      "en": "Drifted Autumn Leaf Pile",
+      "aliases": [
+        "autumn-leaves",
+        "단풍낙엽",
+        "낙엽더미",
+        "가을낙엽"
+      ],
+      "x": 184,
+      "y": 2,
+      "w": 36,
+      "h": 24
+    },
+    {
+      "id": "decal-clover-sprouts",
+      "category": "meadow",
+      "ko": "클로버 새싹 패치",
+      "en": "Clover & Sprout Patch",
+      "aliases": [
+        "clover-sprouts",
+        "클로버",
+        "새싹패치",
+        "풀새싹"
+      ],
+      "x": 222,
+      "y": 2,
+      "w": 24,
+      "h": 16
+    },
+    {
+      "id": "decal-dirt-hollow",
+      "category": "meadow",
+      "ko": "패인 흙 자갈 웅덩이",
+      "en": "Sunken Dirt & Pebble Hollow",
+      "aliases": [
+        "dirt-hollow",
+        "흙웅덩이",
+        "자갈패치",
+        "패인흙"
+      ],
+      "x": 248,
+      "y": 2,
+      "w": 36,
+      "h": 24
+    },
+    {
+      "id": "decal-worn-cobbles",
+      "category": "road",
+      "ko": "낡은 포석 돌길 패치",
+      "en": "Worn Cobblestone Patch",
+      "aliases": [
+        "worn-cobbles",
+        "낡은포석",
+        "돌길패치",
+        "코블스톤"
+      ],
+      "x": 286,
+      "y": 2,
+      "w": 40,
+      "h": 24
+    },
+    {
+      "id": "decal-wagon-ruts",
+      "category": "road",
+      "ko": "마차 바퀴 자국",
+      "en": "Wagon Wheel Rut Segment",
+      "aliases": [
+        "wagon-ruts",
+        "바퀴자국",
+        "마차자국",
+        "수레바퀴"
+      ],
+      "x": 328,
+      "y": 2,
+      "w": 48,
+      "h": 16,
+      "defaultAlpha": 0.9
+    },
+    {
+      "id": "decal-road-pebbles",
+      "category": "road",
+      "ko": "길가 조약돌 무리",
+      "en": "Scattered Road Pebbles",
+      "aliases": [
+        "road-pebbles",
+        "조약돌",
+        "길가돌",
+        "자갈무리"
+      ],
+      "x": 378,
+      "y": 2,
+      "w": 28,
+      "h": 16
+    },
+    {
+      "id": "decal-rain-puddle",
+      "category": "road",
+      "ko": "얕은 빗물 웅덩이",
+      "en": "Shallow Rain Puddle",
+      "aliases": [
+        "rain-puddle",
+        "빗물웅덩이",
+        "물웅덩이",
+        "웅덩이"
+      ],
+      "x": 408,
+      "y": 2,
+      "w": 36,
+      "h": 24,
+      "defaultAlpha": 0.92
+    },
+    {
+      "id": "decal-plank-repair",
+      "category": "road",
+      "ko": "덧댄 목조 판자",
+      "en": "Patched Timber Deck Planks",
+      "aliases": [
+        "plank-repair",
+        "덧댄판자",
+        "나무판자",
+        "부두판자"
+      ],
+      "x": 446,
+      "y": 2,
+      "w": 32,
+      "h": 20
+    },
+    {
+      "id": "decal-sakura-drift",
+      "category": "road",
+      "ko": "쌓인 벚꽃잎 더미",
+      "en": "Fallen Sakura Petal Drift",
+      "aliases": [
+        "sakura-drift",
+        "벚꽃잎",
+        "꽃잎더미",
+        "사쿠라꽃잎"
+      ],
+      "x": 2,
+      "y": 36,
+      "w": 36,
+      "h": 24
+    },
+    {
+      "id": "decal-floor-grate",
+      "category": "dungeon",
+      "ko": "매립형 철제 배수구",
+      "en": "Recessed Iron Floor Grate",
+      "aliases": [
+        "floor-grate",
+        "배수구",
+        "철제그레이트",
+        "바닥환기구"
+      ],
+      "x": 40,
+      "y": 36,
+      "w": 48,
+      "h": 32
+    },
+    {
+      "id": "decal-stone-medallion",
+      "category": "dungeon",
+      "ko": "석재 바닥 원형 문양",
+      "en": "Carved Stone Floor Medallion",
+      "aliases": [
+        "stone-medallion",
+        "바닥문양",
+        "원형문양",
+        "신전문양"
+      ],
+      "x": 90,
+      "y": 36,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "id": "decal-flagstone-crack",
+      "category": "dungeon",
+      "ko": "갈라진 판석 균열",
+      "en": "Fractured Flagstone Crack",
+      "aliases": [
+        "flagstone-crack",
+        "판석균열",
+        "바닥균열",
+        "석재금"
+      ],
+      "x": 140,
+      "y": 36,
+      "w": 36,
+      "h": 24,
+      "defaultAlpha": 0.95
+    },
+    {
+      "id": "decal-moss-corner",
+      "category": "dungeon",
+      "ko": "습한 석재 이끼 번짐",
+      "en": "Damp Dungeon Moss Patch",
+      "aliases": [
+        "moss-corner",
+        "석재이끼",
+        "던전이끼",
+        "이끼번짐"
+      ],
+      "x": 178,
+      "y": 36,
+      "w": 32,
+      "h": 24,
+      "defaultAlpha": 0.95
+    },
+    {
+      "id": "decal-rubble-bones",
+      "category": "dungeon",
+      "ko": "무너진 돌조각과 유골",
+      "en": "Scattered Rubble & Bones",
+      "aliases": [
+        "rubble-bones",
+        "돌조각",
+        "유골흔적",
+        "던전잔해"
+      ],
+      "x": 212,
+      "y": 36,
+      "w": 36,
+      "h": 20
+    },
+    {
+      "id": "decal-arcane-inlay",
+      "category": "dungeon",
+      "ko": "고대 마법진 바닥 상감",
+      "en": "Arcane Floor Rune Inlay",
+      "aliases": [
+        "arcane-inlay",
+        "마법진상감",
+        "바닥마법진",
+        "룬문양"
+      ],
+      "x": 250,
+      "y": 36,
+      "w": 48,
+      "h": 48,
+      "defaultAlpha": 0.92
+    },
+    {
+      "id": "decal-damp-stain",
+      "category": "dungeon",
+      "ko": "지하 수로 습기 물자국",
+      "en": "Damp Sewer Water Stain",
+      "aliases": [
+        "damp-stain",
+        "습기자국",
+        "물자국",
+        "수로얼룩"
+      ],
+      "x": 300,
+      "y": 36,
+      "w": 32,
+      "h": 24,
+      "defaultAlpha": 0.88
+    },
+    {
+      "id": "decal-sunken-bricks",
+      "category": "dungeon",
+      "ko": "주저앉은 벽돌 패치",
+      "en": "Sunken Brick Floor Patch",
+      "aliases": [
+        "sunken-bricks",
+        "벽돌패치",
+        "주저앉은벽돌",
+        "고벽돌"
+      ],
+      "x": 334,
+      "y": 36,
+      "w": 32,
+      "h": 24
+    },
+    {
+      "id": "decal-sand-ripples",
+      "category": "wilderness",
+      "ko": "바람결 모래 능선",
+      "en": "Wind-Carved Sand Ripples",
+      "aliases": [
+        "sand-ripples",
+        "모래물결",
+        "사막능선",
+        "바람결"
+      ],
+      "x": 368,
+      "y": 36,
+      "w": 48,
+      "h": 24,
+      "defaultAlpha": 0.92
+    },
+    {
+      "id": "decal-buried-ruin",
+      "category": "wilderness",
+      "ko": "모래에 묻힌 유적 석판",
+      "en": "Sand-Buried Ruin Slab",
+      "aliases": [
+        "buried-ruin",
+        "사막유적",
+        "묻힌석판",
+        "폐허조각"
+      ],
+      "x": 418,
+      "y": 36,
+      "w": 40,
+      "h": 24
+    },
+    {
+      "id": "decal-snowdrift",
+      "category": "wilderness",
+      "ko": "바람에 쌓인 눈더미",
+      "en": "Sculpted Snowdrift Ridge",
+      "aliases": [
+        "snowdrift",
+        "눈더미",
+        "설원능선",
+        "눈결"
+      ],
+      "x": 460,
+      "y": 36,
+      "w": 48,
+      "h": 24,
+      "defaultAlpha": 0.95
+    },
+    {
+      "id": "decal-ice-fissure",
+      "category": "wilderness",
+      "ko": "빙판 표면 균열",
+      "en": "Glacial Ice Surface Fissure",
+      "aliases": [
+        "ice-fissure",
+        "빙판균열",
+        "얼음금",
+        "빙하균열"
+      ],
+      "x": 2,
+      "y": 86,
+      "w": 36,
+      "h": 24,
+      "defaultAlpha": 0.95
+    },
+    {
+      "id": "decal-magma-crust",
+      "category": "wilderness",
+      "ko": "용암 지각 틈새 균열",
+      "en": "Cooled Magma Crust Crack",
+      "aliases": [
+        "magma-crust",
+        "용암균열",
+        "마그마틈",
+        "화산균열"
+      ],
+      "x": 40,
+      "y": 86,
+      "w": 40,
+      "h": 28
+    },
+    {
+      "id": "decal-ash-pebbles",
+      "category": "wilderness",
+      "ko": "현무암 화산 자갈",
+      "en": "Volcanic Basalt Pebbles",
+      "aliases": [
+        "ash-pebbles",
+        "현무암자갈",
+        "화산자갈",
+        "검은자갈"
+      ],
+      "x": 82,
+      "y": 86,
+      "w": 28,
+      "h": 18
+    },
+    {
+      "id": "decal-asphalt-crack",
+      "category": "modern",
+      "ko": "아스팔트 균열",
+      "en": "Asphalt Road Crack",
+      "aliases": [
+        "asphalt-crack",
+        "아스팔트균열",
+        "도로금",
+        "포장균열"
+      ],
+      "x": 112,
+      "y": 86,
+      "w": 40,
+      "h": 28,
+      "defaultAlpha": 0.95
+    },
+    {
+      "id": "decal-manhole-cover",
+      "category": "modern",
+      "ko": "도시 맨홀 뚜껑",
+      "en": "City Iron Manhole Cover",
+      "aliases": [
+        "manhole-cover",
+        "맨홀",
+        "맨홀뚜껑",
+        "하수구뚜껑"
+      ],
+      "x": 154,
+      "y": 86,
+      "w": 28,
+      "h": 28
+    },
+    {
+      "id": "decal-road-arrow",
+      "category": "modern",
+      "ko": "도로 직진 화살표",
+      "en": "Painted Road Lane Arrow",
+      "aliases": [
+        "road-arrow",
+        "도로화살표",
+        "차선화살표",
+        "직진표시"
+      ],
+      "x": 184,
+      "y": 86,
+      "w": 28,
+      "h": 40,
+      "defaultAlpha": 0.9
+    },
+    {
+      "id": "decal-gutter-leaves",
+      "category": "modern",
+      "ko": "보도 틈 잡초와 낙엽",
+      "en": "Sidewalk Gutter Weeds & Leaves",
+      "aliases": [
+        "gutter-leaves",
+        "보도잡초",
+        "길가낙엽",
+        "틈새잡초"
+      ],
+      "x": 214,
+      "y": 86,
+      "w": 32,
+      "h": 16
+    },
+    {
+      "id": "decal-cyber-conduit",
+      "category": "modern",
+      "ko": "사이버 바닥 발광 도관",
+      "en": "Cyber Recessed Floor Conduit",
+      "aliases": [
+        "cyber-conduit",
+        "사이버도관",
+        "바닥배선",
+        "네온도관"
+      ],
+      "x": 248,
+      "y": 86,
+      "w": 48,
+      "h": 16
+    },
+    {
+      "id": "decal-starship-hatch",
+      "category": "modern",
+      "ko": "우주선 갑판 정비 해치",
+      "en": "Starship Deck Maintenance Hatch",
+      "aliases": [
+        "starship-hatch",
+        "갑판해치",
+        "우주선해치",
+        "정비해치"
+      ],
+      "x": 298,
+      "y": 86,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "decal-hazard-strip",
+      "category": "modern",
+      "ko": "공업 구역 경고 띠",
+      "en": "Industrial Caution Hazard Strip",
+      "aliases": [
+        "hazard-strip",
+        "경고띠",
+        "안전선",
+        "위험빗금"
+      ],
+      "x": 336,
+      "y": 86,
+      "w": 48,
+      "h": 16,
+      "defaultAlpha": 0.95
+    },
+    {
+      "id": "decal-oil-sheen",
+      "category": "modern",
+      "ko": "격납고 기름 얼룩",
+      "en": "Garage Oil Sheen Stain",
+      "aliases": [
+        "oil-sheen",
+        "기름얼룩",
+        "오일얼룩",
+        "차고자국"
+      ],
+      "x": 386,
+      "y": 86,
+      "w": 32,
+      "h": 20,
+      "defaultAlpha": 0.88
+    }
+  ]
+}

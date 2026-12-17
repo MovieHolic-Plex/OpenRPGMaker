@@ -77,6 +77,12 @@ export interface GameMap {
   relief?: ReliefData;
   /** Terrain prop clusters with underlying upper tiles for move/delete restoration. */
   doodadGroups?: import("../doodadGroups").DoodadGroup[];
+  /**
+   * 하이브리드(B안) 자유 픽셀 바닥 데칼 레이어.
+   * 이동·충돌·이벤트는 16×16 그리드를 유지하면서 고대 석판·꽃다발·배수구·균열·웅덩이 같은
+   * 비충돌 바닥 장식을 자유 픽셀 좌표 (x, y) 로 1~2층 바닥 위 · 캐릭터/3층 아래에 렌더링한다.
+   */
+  groundDecals?: import("../groundDecals").GroundDecal[];
   terrainDesign?: import("../terrainDesign").TerrainDesignData;
   lowerTileStacks?: Record<number, number[]>;
   upperTileStacks?: Record<number, number[]>;

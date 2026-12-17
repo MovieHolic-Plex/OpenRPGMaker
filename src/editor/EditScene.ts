@@ -215,6 +215,7 @@ import { cellLift, reliefCellLiftPx, reliefLiftField, reliefPickCell, reliefRead
 import type { ReliefData } from "@/project/relief/types";
 import { ReliefLiveStrips } from "@/editor/reliefLiveStrips";
 import { SunlightLayer } from "@/player/sunlightLayer";
+import { renderGroundDecalsIntoContainer, type GroundDecalSceneLike } from "@/player/groundDecalRenderer";
 import { ensureTilesetTexture, tilesetTextureKey } from "@/editor/tilesetImage";
 import { isUserInteracting } from "@/util/yieldToTask";
 
@@ -309,6 +310,8 @@ const handledStructureKeyEvents = new WeakSet<KeyboardEvent>();
 
 export class EditScene extends PhaserRuntime.Scene {
   private tileLayer: Phaser.GameObjects.Container | null = null;
+  /** 하이브리드(B안) 자유 픽셀 바닥 데칼 — 하층(tileLayer) 위, reliefLayer·upperTileLayer 아래. */
+  private groundDecalLayer: Phaser.GameObjects.Container | null = null;
   /** 상위(덧그림) 타일 컨테이너 — tileLayer 뒤에 와서 upper가 항상 lower 위에 그려진다. */
   private upperTileLayer: Phaser.GameObjects.Container | null = null;
   /** 높이(relief) 절벽 그림 — 하층 타일 위, 상층 타일 아래. 맵에 relief 가 없으면 비어 있다. */
@@ -622,6 +625,7 @@ export class EditScene extends PhaserRuntime.Scene {
     this.cameras.main.roundPixels = false;
 
     this.tileLayer = this.add.container(0, 0);
+    this.groundDecalLayer = this.add.container(0, 0);
     this.reliefLayer = this.add.container(0, 0);
     this.reliefStrips = new ReliefLiveStrips({
       scene: this,
@@ -3138,6 +3142,7 @@ export class EditScene extends PhaserRuntime.Scene {
     this.renderEventLayerClickFeedback();
     // 배경 미리보기는 타일 렌더와 별개다 — 토글·맵·그림이 바뀔 때만 스프라이트를 다시 만든다.
     this.renderMapBackgroundPreview();
+    this.renderGroundDecals(renderedMap);
     if (!mapChanged && isAiBackgroundActivityActive()) {
       this.scheduleReliefRender();
     } else {
@@ -3160,6 +3165,20 @@ export class EditScene extends PhaserRuntime.Scene {
     if (this.lastRenderedMapId !== mapId) return false;
     if (!this.tileLayer || !this.upperTileLayer || !this.overlayLayer || !this.gridGraphics) return false;
     return this.lastRenderStateKey === this.renderStateKey(mapId);
+  }
+
+  private renderGroundDecals(map?: GameMap): void {
+    const mid = this.mapId();
+    const target = map ?? (mid ? store.getCurrent().maps[mid] : undefined);
+    renderGroundDecalsIntoContainer(
+      this as unknown as GroundDecalSceneLike,
+      this.groundDecalLayer,
+      target,
+      () => {
+        this.renderGroundDecals();
+        this.requestRenderFrame();
+      },
+    );
   }
 
 

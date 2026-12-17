@@ -252,6 +252,8 @@ export interface PlayerHopState {
 
 export interface PlaySceneContext extends Phaser.Scene {
   tileLayer: Phaser.GameObjects.Container;
+  /** 하이브리드(B안) 자유 픽셀 바닥 데칼 컨테이너 — 하층(0) 위 · 캐릭터(100k+) 아래. */
+  groundDecalLayer?: Phaser.GameObjects.Container;
   /** ★ 상층 타일 전용 — depth 가 same 캐릭터보다 높아야 숲 수관이 캐릭터 위에 그린다. */
   upperTileLayer: Phaser.GameObjects.Container;
   player: Phaser.GameObjects.Sprite;

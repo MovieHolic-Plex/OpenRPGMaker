@@ -1,0 +1,145 @@
+import { describe, expect, it } from "vitest";
+import {
+  GROUND_DECAL_ATLAS_HEIGHT,
+  GROUND_DECAL_ATLAS_WIDTH,
+  GROUND_DECAL_CATALOG,
+  groundDecalsByCategory,
+  resolveGroundDecal,
+} from "../src/project/groundDecalCatalog";
+import {
+  cloneGroundDecals,
+  groundDecalsSignature,
+  normalizeGroundDecals,
+  remapGroundDecals,
+  scatterGroundDecals,
+} from "../src/project/groundDecals";
+import { autotileVariantForMask } from "../src/project/defaults/autotileEngine";
+import type { AutotileGroup } from "../src/project/types";
+
+describe("B-Option Hybrid Free-Pixel Ground Decals & Aperiodic Interior Hash", () => {
+  it("ships 36 valid ground decals across 5 categories inside the atlas bounds with Korean/English aliases", () => {
+    expect(GROUND_DECAL_CATALOG).toHaveLength(36);
+    expect(groundDecalsByCategory("meadow")).toHaveLength(8);
+    expect(groundDecalsByCategory("road")).toHaveLength(6);
+    expect(groundDecalsByCategory("dungeon")).toHaveLength(8);
+    expect(groundDecalsByCategory("wilderness")).toHaveLength(6);
+    expect(groundDecalsByCategory("modern")).toHaveLength(8);
+
+    const ids = new Set<string>();
+    for (const d of GROUND_DECAL_CATALOG) {
+      expect(ids.has(d.id)).toBe(false);
+      ids.add(d.id);
+      expect(d.x).toBeGreaterThanOrEqual(0);
+      expect(d.y).toBeGreaterThanOrEqual(0);
+      expect(d.w).toBeGreaterThanOrEqual(16);
+      expect(d.h).toBeGreaterThanOrEqual(16);
+      expect(d.x + d.w).toBeLessThanOrEqual(GROUND_DECAL_ATLAS_WIDTH);
+      expect(d.y + d.h).toBeLessThanOrEqual(GROUND_DECAL_ATLAS_HEIGHT);
+    }
+
+    expect(resolveGroundDecal("고대석판")?.id).toBe("decal-ancient-slabs");
+    expect(resolveGroundDecal("배수구")?.id).toBe("decal-floor-grate");
+    expect(resolveGroundDecal("맨홀뚜껑")?.id).toBe("decal-manhole-cover");
+    expect(resolveGroundDecal("빗물웅덩이")?.id).toBe("decal-rain-puddle");
+    expect(resolveGroundDecal("모래물결")?.id).toBe("decal-sand-ripples");
+  });
+
+  it("normalizes, clones, signs, and preserves sub-tile pixel offsets across map crop/remap", () => {
+    const normalized = normalizeGroundDecals(
+      [
+        { id: "d1", decalId: "decal-ancient-slabs", x: 37.4, y: 53.6, flipX: true, alpha: 0.85 },
+        { id: "d1", decalId: "decal-floor-grate", x: 10, y: 10 }, // duplicate id dropped
+        { id: "bad", decalId: "decal-floor-grate", x: 9999, y: 10 }, // out of bounds dropped
+      ],
+      20,
+      15,
+      16,
+    );
+    expect(normalized).toHaveLength(1);
+    expect(normalized![0]).toEqual({
+      id: "d1",
+      decalId: "decal-ancient-slabs",
+      x: 37,
+      y: 54,
+      flipX: true,
+      alpha: 0.85,
+    });
+
+    const cloned = cloneGroundDecals(normalized!);
+    expect(cloned).toEqual(normalized);
+    expect(groundDecalsSignature(cloned)).toBe(groundDecalsSignature(normalized));
+
+    // Crop map starting at cell (1, 2): cell (2, 3) + offset (5, 6) -> cell (1, 1) + offset (5, 6) = (21, 22)
+    const remapped = remapGroundDecals(
+      normalized!,
+      20,
+      10,
+      10,
+      (target) => {
+        const sx = 1 + (target % 10);
+        const sy = 2 + Math.floor(target / 10);
+        return sy * 20 + sx;
+      },
+      16,
+    );
+    expect(remapped).toHaveLength(1);
+    expect(remapped[0]!.x).toBe(37 - 16);
+    expect(remapped[0]!.y).toBe(54 - 32);
+  });
+
+  it("scatters free-pixel decals with blue-noise breathing room while avoiding blocked cells and overlaps", () => {
+    const meadow = groundDecalsByCategory("meadow");
+    // Block a pond on x in [12..19], y in [2..8]
+    const isEligible = (cx: number, cy: number): boolean => !(cx >= 12 && cx <= 19 && cy >= 2 && cy <= 8);
+    const placed = scatterGroundDecals({
+      candidates: meadow,
+      x0: 0,
+      y0: 0,
+      x1: 20,
+      y1: 12,
+      isEligibleCell: isEligible,
+      minSpacingPx: 44,
+      seed: 42,
+    });
+    expect(placed.length).toBeGreaterThanOrEqual(4);
+    // Must use free pixel coordinates (not all locked to multiples of 16)
+    expect(placed.some((d) => d.x % 16 !== 0 || d.y % 16 !== 0)).toBe(true);
+    // No decal may touch the blocked pond
+    for (const d of placed) {
+      const def = resolveGroundDecal(d.decalId)!;
+      const c0 = Math.floor(d.x / 16);
+      const r0 = Math.floor(d.y / 16);
+      const c1 = Math.floor((d.x + def.w - 1) / 16);
+      const r1 = Math.floor((d.y + def.h - 1) / 16);
+      for (let cy = r0; cy <= r1; cy += 1) {
+        for (let cx = c0; cx <= c1; cx += 1) {
+          expect(isEligible(cx, cy)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("supports aperiodic interiorMode='hash' on AutotileGroup to break 4x4 periodic wallpaper repetition", () => {
+    const intPool = Array.from({ length: 16 }, (_, i) => 100 + i);
+    const makeGroup = (mode: "grid" | "hash"): AutotileGroup => ({
+      id: `test-${mode}`,
+      name: `test-${mode}`,
+      neighborhood: 8,
+      memberTileIds: intPool,
+      variantMap: { "255": 100 },
+      interiorVariants: [intPool],
+      interiorMode: mode,
+    });
+    const gridG = makeGroup("grid");
+    const hashG = makeGroup("hash");
+
+    // Grid mode repeats strictly every 4 cells: (x, y) === (x+4, y)
+    expect(autotileVariantForMask(gridG, 255, 1, 2)).toBe(autotileVariantForMask(gridG, 255, 5, 2));
+    // Hash mode is deterministic per cell, yet breaks 4-cell periodicity across a row
+    expect(autotileVariantForMask(hashG, 255, 1, 2)).toBe(autotileVariantForMask(hashG, 255, 1, 2));
+    const diffs = [0, 1, 2, 3, 4, 5].filter(
+      (x) => autotileVariantForMask(hashG, 255, x, 2) !== autotileVariantForMask(hashG, 255, x + 4, 2),
+    );
+    expect(diffs.length).toBeGreaterThanOrEqual(4);
+  });
+});

@@ -273,10 +273,15 @@ export function autotileVariantForMask(group: AutotileGroup, mask: number, x?: n
   const lookupMask = isClockwiseVariantMap(group) ? engineMaskToClockwise(mask) : mask;
   if (lookupMask === 255 && x !== undefined && y !== undefined) {
     const int0 = group.interiorVariants?.[0];
-    if (int0 && int0.length === 16) {
-      const px = ((x % 4) + 4) % 4;
-      const py = ((y % 4) + 4) % 4;
-      const hit = int0[py * 4 + px];
+    if (int0 && int0.length > 0) {
+      let hit: number | undefined;
+      if (group.interiorMode === "hash") {
+        hit = int0[cellHash(x, y) % int0.length];
+      } else if (int0.length === 16) {
+        const px = ((x % 4) + 4) % 4;
+        const py = ((y % 4) + 4) % 4;
+        hit = int0[py * 4 + px];
+      }
       if (typeof hit === "number") return hit;
     }
   }
