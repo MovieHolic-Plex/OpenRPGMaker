@@ -10,13 +10,16 @@ description: Build diverse simple games using OpenRPGMaker's real editor and too
 - 정지 스크린샷으로 안 잡히는 **시간축 결함**(FOUC 거대 SVG 플래시, 30초 캔버스 스피너 정체, 227MB 미사용 타일셋 프리로드, ESC 메뉴 1프레임 반투명 고스트, 전투 배너 말줄임 잘림, 단축키 힌트 가장자리 잘림, 리소스 404 배지)을 **10초 분할 MP4 직접 시청**으로 잡아내고 공격적으로 수정·재검증할 때
 
 ## 절대 규칙 (Non-Negotiable)
-1. **실제작 + SQLite 정본**: 최소 3종 이상의 서로 다른 세계관·UI 룩 간단한 게임을 실제 에디터 도구(`create_map(themeScene)`, `applyUiLook`, `initLocalProjectStore`)로 짓고 `qa:game check`로 막힘 0 · 자동 플레이 엔딩 도달을 확인한다.
+1. **실제작 + SQLite 정본**: 최소 3종 이상의 서로 다른 세계관·UI 룩 간단한 게임을 실제 에디터 내 조수(`wholeGameSession.mjs --v2 --engine codex:gpt-6.3-astra:medium`) 또는 도구로 짓고 `qa:game check`로 막힘 0 · 자동 플레이 엔딩 도달을 확인한다.
 2. **이중 트랙 10초 MP4 녹화**:
    - **Track A (에디터 저작·DB·저장·재로드·테스트 실행)**: 실제 `scripts/oprn-serve.mjs` 위에서 Chromium 녹화 → 10초 분할 MP4 + SHA-256 매니페스트
    - **Track B (패키지 플레이어 게임플레이)**: 모든 게임에 대해 `npm run harness -- video-vqa record --segment-sec 10` 실행 → 10초 분할 MP4 + SHA-256 매니페스트
 3. **모든 10초 MP4 클립 직접 시청 필수**: `video-manifest.json`의 첫 클립(`clip-01-00s-10s.mp4`)부터 마지막 클립까지 **빠짐없이 `read_file`로 `.mp4` 원본을 직접 시청**한다. 콘택트 시트 단독 채점 금지.
-4. **공격적 루트코즈 수정**: 결함을 발견하면 게임 데이터 땜질로 덮지 말고 **에디터(`src/editor/`) · 엔진(`src/player/`, `src/battle/`, `src/styles/`) · 인프라(`vite.config.ts`)의 근본 원인**을 고친다.
-5. **Before → After 재녹화·재시청 증명**: 수정 후 반드시 재빌드(`npm run typecheck:app && npm run build:fast && npm run build:player`) → 새 라운드 폴더에 재녹화 → 새 10초 MP4 전수 직접 시청 → SHA-256 결박 `verdict.json` 저장 → Before/After HTML 리포트를 `html_render`로 보고한다.
+4. **월드·건축·타일셋·스케일 Veto 상한 (점수 인플레 엄금)**:
+   - 전투/UI/타이틀이 아무리 좋아도 **맵·건물 배치·타일셋 외형이 슬롭(문 도달 실패, 동일 건물 3회+ 복붙, 건물 1~2채 빈 들판, 테두리 일렬 복붙 나무, 부유/벽 뚫린 소품, 건물 접지 그림자 없는 스티커 배치, 42~48×34 획일 우표 크기 반복)**이면 **총점은 최대 55/100 하드캡**한다.
+   - 라운드마다 **대형 맵(예: 84×62~108×74 다구역 도시, 100×44 횡축 대가도, 54×88 종축 등반)**과 종횡비 다양성을 반드시 검증하고, 46×34 복제 패턴이 나오면 즉시 감점·수정한다.
+5. **공격적 루트코즈 수정**: 결함을 발견하면 게임 데이터 땜질로 덮지 말고 **에디터(`src/editor/`) · 엔진(`src/player/`, `src/battle/`, `src/styles/`) · 인프라(`vite.config.ts`)의 근본 원인**을 고친다.
+6. **Before → After 재녹화·재시청 증명**: 수정 후 반드시 재빌드(`npm run typecheck:app && npm run build:fast && node scripts/build-electron.mjs && npm run build:player`) → 새 라운드 폴더에 재녹화 → 새 10초 MP4 전수 직접 시청 → SHA-256 결박 `verdict.json` 저장 → 무손실 640×360 PNG 기반 Before/After HTML 리포트를 `html_render`로 보고한다.
 
 ## 표준 6단계 실행 루프
 
