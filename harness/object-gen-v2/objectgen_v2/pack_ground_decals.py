@@ -27,36 +27,31 @@ WAIVER_JSON = (
     / "harness-data/object-gate/waivers/owner-ogv5-terrain-astra-v3-all19worlds-and-worldmap-2026-12-15.json"
 )
 
-PAL_FARM = "harness/object-gen-v2/palettes/farm-valley.json"
-PAL_FABLE = "harness/object-gen-v2/palettes/fable-city.json"
-PAL_EDO = "harness/object-gen-v2/palettes/sengoku-edo.json"
-PAL_GOTHIC = "harness/object-gen-v2/palettes/gothic-manor.json"
 PAL_GROUND_BASE28 = "harness/object-gen-v2/palettes/ground-decals-base28.json"
 PAL_GROUND_FULL = "harness/object-gen-v2/palettes/ground-decals.json"
-PAL_DESERT = "harness/object-gen-v2/chipsets/desert_east/palette.json"
-PAL_SNOW = "harness/object-gen-v2/palettes/snow-north.json"
-PAL_PREH = "harness/object-gen-v2/palettes/prehistoric.json"
-PAL_CYBER = "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json"
 
 # (id, category, ko, en, aliases, w, h, defaultAlpha, paletteRel)
+# Unified Ground-Decal Palette Standard:
+#   - 27 ordinary walkable floor decals -> PAL_GROUND_BASE28 (28 calm floor colors, L 38-74, sat <= 39%)
+#   - 9 focal/biome decals (flowers, autumn leaves, sakura, arcane inlay, snow/ice, magma, cyber) -> PAL_GROUND_FULL (+Focal-8)
 SPECS: list[tuple[str, str, str, str, list[str], int, int, float, str]] = [
     # meadow (8)
-    ("decal-ancient-slabs", "meadow", "고대 이끼 석판", "Weathered Ancient Stone Slabs", ["ancient-slabs", "고대석판", "이끼석판", "유적석판"], 48, 32, 1.0, PAL_FARM),
-    ("decal-wildflowers-white", "meadow", "하얀 들꽃 무리", "White & Gold Wildflower Cluster", ["wildflowers-white", "하얀들꽃", "들꽃무리", "야생화"], 28, 20, 1.0, PAL_FARM),
-    ("decal-wildflowers-pink", "meadow", "분홍 들꽃 무리", "Pink & Lavender Wildflower Cluster", ["wildflowers-pink", "분홍들꽃", "꽃다발", "보라들꽃"], 28, 20, 1.0, PAL_FARM),
-    ("decal-grass-tufts", "meadow", "조각된 풀잎 다발", "Sculpted Meadow Grass Tufts", ["grass-tufts", "풀잎다발", "잔풀", "풀포기"], 28, 16, 1.0, PAL_FARM),
-    ("decal-moss-stepping", "meadow", "이끼 징검돌", "Mossy Stepping Stones", ["moss-stepping", "이끼징검돌", "징검돌", "정원돌"], 40, 24, 1.0, PAL_FARM),
-    ("decal-autumn-leaves", "meadow", "단풍 낙엽 더미", "Drifted Autumn Leaf Pile", ["autumn-leaves", "단풍낙엽", "낙엽더미", "가을낙엽"], 36, 24, 1.0, PAL_FARM),
-    ("decal-clover-sprouts", "meadow", "클로버 새싹 패치", "Clover & Sprout Patch", ["clover-sprouts", "클로버", "새싹패치", "풀새싹"], 24, 16, 1.0, PAL_FARM),
-    ("decal-dirt-hollow", "meadow", "패인 흙 자갈 웅덩이", "Sunken Dirt & Pebble Hollow", ["dirt-hollow", "흙웅덩이", "자갈패치", "패인흙"], 36, 24, 1.0, PAL_FARM),
+    ("decal-ancient-slabs", "meadow", "고대 이끼 석판", "Weathered Ancient Stone Slabs", ["ancient-slabs", "고대석판", "이끼석판", "유적석판"], 48, 32, 1.0, PAL_GROUND_BASE28),
+    ("decal-wildflowers-white", "meadow", "하얀 들꽃 무리", "White & Gold Wildflower Cluster", ["wildflowers-white", "하얀들꽃", "들꽃무리", "야생화"], 28, 20, 1.0, PAL_GROUND_FULL),
+    ("decal-wildflowers-pink", "meadow", "분홍 들꽃 무리", "Pink & Lavender Wildflower Cluster", ["wildflowers-pink", "분홍들꽃", "꽃다발", "보라들꽃"], 28, 20, 1.0, PAL_GROUND_FULL),
+    ("decal-grass-tufts", "meadow", "조각된 풀잎 다발", "Sculpted Meadow Grass Tufts", ["grass-tufts", "풀잎다발", "잔풀", "풀포기"], 28, 16, 1.0, PAL_GROUND_BASE28),
+    ("decal-moss-stepping", "meadow", "이끼 징검돌", "Mossy Stepping Stones", ["moss-stepping", "이끼징검돌", "징검돌", "정원돌"], 40, 24, 1.0, PAL_GROUND_BASE28),
+    ("decal-autumn-leaves", "meadow", "단풍 낙엽 더미", "Drifted Autumn Leaf Pile", ["autumn-leaves", "단풍낙엽", "낙엽더미", "가을낙엽"], 36, 24, 1.0, PAL_GROUND_FULL),
+    ("decal-clover-sprouts", "meadow", "클로버 새싹 패치", "Clover & Sprout Patch", ["clover-sprouts", "클로버", "새싹패치", "풀새싹"], 24, 16, 1.0, PAL_GROUND_BASE28),
+    ("decal-dirt-hollow", "meadow", "패인 흙 자갈 웅덩이", "Sunken Dirt & Pebble Hollow", ["dirt-hollow", "흙웅덩이", "자갈패치", "패인흙"], 36, 24, 1.0, PAL_GROUND_BASE28),
     # road (6)
-    ("decal-worn-cobbles", "road", "낡은 포석 돌길 패치", "Worn Cobblestone Patch", ["worn-cobbles", "낡은포석", "돌길패치", "코블스톤"], 40, 24, 1.0, PAL_FABLE),
-    ("decal-wagon-ruts", "road", "마차 바퀴 자국", "Wagon Wheel Rut Segment", ["wagon-ruts", "바퀴자국", "마차자국", "수레바퀴"], 48, 16, 0.9, PAL_FABLE),
-    ("decal-road-pebbles", "road", "길가 조약돌 무리", "Scattered Road Pebbles", ["road-pebbles", "조약돌", "길가돌", "자갈무리"], 28, 16, 1.0, PAL_FABLE),
-    ("decal-rain-puddle", "road", "얕은 빗물 웅덩이", "Shallow Rain Puddle", ["rain-puddle", "빗물웅덩이", "물웅덩이", "웅덩이"], 36, 24, 0.92, PAL_FABLE),
-    ("decal-plank-repair", "road", "덧댄 목조 판자", "Patched Timber Deck Planks", ["plank-repair", "덧댄판자", "나무판자", "부두판자"], 32, 20, 1.0, PAL_EDO),
-    ("decal-sakura-drift", "road", "쌓인 벚꽃잎 더미", "Fallen Sakura Petal Drift", ["sakura-drift", "벚꽃잎", "꽃잎더미", "사쿠라꽃잎"], 36, 24, 1.0, PAL_EDO),
-    # dungeon (8) — dedicated calm Ground-Decal Base-28 (+ Focal-6 ONLY for arcane inlay)
+    ("decal-worn-cobbles", "road", "낡은 포석 돌길 패치", "Worn Cobblestone Patch", ["worn-cobbles", "낡은포석", "돌길패치", "코블스톤"], 40, 24, 1.0, PAL_GROUND_BASE28),
+    ("decal-wagon-ruts", "road", "마차 바퀴 자국", "Wagon Wheel Rut Segment", ["wagon-ruts", "바퀴자국", "마차자국", "수레바퀴"], 48, 16, 0.9, PAL_GROUND_BASE28),
+    ("decal-road-pebbles", "road", "길가 조약돌 무리", "Scattered Road Pebbles", ["road-pebbles", "조약돌", "길가돌", "자갈무리"], 28, 16, 1.0, PAL_GROUND_BASE28),
+    ("decal-rain-puddle", "road", "얕은 빗물 웅덩이", "Shallow Rain Puddle", ["rain-puddle", "빗물웅덩이", "물웅덩이", "웅덩이"], 36, 24, 0.92, PAL_GROUND_BASE28),
+    ("decal-plank-repair", "road", "덧댄 목조 판자", "Patched Timber Deck Planks", ["plank-repair", "덧댄판자", "나무판자", "부두판자"], 32, 20, 1.0, PAL_GROUND_BASE28),
+    ("decal-sakura-drift", "road", "쌓인 벚꽃잎 더미", "Fallen Sakura Petal Drift", ["sakura-drift", "벚꽃잎", "꽃잎더미", "사쿠라꽃잎"], 36, 24, 1.0, PAL_GROUND_FULL),
+    # dungeon (8)
     ("decal-floor-grate", "dungeon", "매립형 철제 배수구", "Recessed Iron Floor Grate", ["floor-grate", "배수구", "철제그레이트", "바닥환기구"], 36, 24, 1.0, PAL_GROUND_BASE28),
     ("decal-stone-medallion", "dungeon", "석재 바닥 원형 문양", "Carved Stone Floor Medallion", ["stone-medallion", "바닥문양", "원형문양", "신전문양"], 40, 40, 1.0, PAL_GROUND_BASE28),
     ("decal-flagstone-crack", "dungeon", "갈라진 판석 균열", "Fractured Flagstone Crack", ["flagstone-crack", "판석균열", "바닥균열", "석재금"], 28, 16, 0.95, PAL_GROUND_BASE28),
@@ -64,22 +59,22 @@ SPECS: list[tuple[str, str, str, str, list[str], int, int, float, str]] = [
     ("decal-rubble-bones", "dungeon", "무너진 돌조각과 유골", "Scattered Rubble & Bones", ["rubble-bones", "돌조각", "유골흔적", "던전잔해"], 32, 20, 1.0, PAL_GROUND_BASE28),
     ("decal-arcane-inlay", "dungeon", "고대 마법진 바닥 상감", "Arcane Floor Rune Inlay", ["arcane-inlay", "마법진상감", "바닥마법진", "룬문양"], 40, 40, 0.92, PAL_GROUND_FULL),
     ("decal-damp-stain", "dungeon", "지하 수로 습기 물자국", "Damp Sewer Water Stain", ["damp-stain", "습기자국", "물자국", "수로얼룩"], 28, 20, 0.88, PAL_GROUND_BASE28),
-    ("decal-sunken-bricks", "dungeon", "주저앉은 벽돌 패치", "Sunken Brick Floor Patch", ["sunken-bricks", "벽돌패치", "주저앉은벽돌", "고벽돌"], 32, 24, 1.0, PAL_EDO),
+    ("decal-sunken-bricks", "dungeon", "주저앉은 벽돌 패치", "Sunken Brick Floor Patch", ["sunken-bricks", "벽돌패치", "주저앉은벽돌", "고벽돌"], 32, 24, 1.0, PAL_GROUND_BASE28),
     # wilderness (6)
-    ("decal-sand-ripples", "wilderness", "바람결 모래 능선", "Wind-Carved Sand Ripples", ["sand-ripples", "모래물결", "사막능선", "바람결"], 48, 24, 0.92, PAL_DESERT),
-    ("decal-buried-ruin", "wilderness", "모래에 묻힌 유적 석판", "Sand-Buried Ruin Slab", ["buried-ruin", "사막유적", "묻힌석판", "폐허조각"], 40, 24, 1.0, PAL_DESERT),
-    ("decal-snowdrift", "wilderness", "바람에 쌓인 눈더미", "Sculpted Snowdrift Ridge", ["snowdrift", "눈더미", "설원능선", "눈결"], 48, 24, 0.95, PAL_SNOW),
-    ("decal-ice-fissure", "wilderness", "빙판 표면 균열", "Glacial Ice Surface Fissure", ["ice-fissure", "빙판균열", "얼음금", "빙하균열"], 36, 24, 0.95, PAL_SNOW),
-    ("decal-magma-crust", "wilderness", "용암 지각 틈새 균열", "Cooled Magma Crust Crack", ["magma-crust", "용암균열", "마그마틈", "화산균열"], 40, 28, 1.0, PAL_PREH),
-    ("decal-ash-pebbles", "wilderness", "현무암 화산 자갈", "Volcanic Basalt Pebbles", ["ash-pebbles", "현무암자갈", "화산자갈", "검은자갈"], 28, 18, 1.0, PAL_PREH),
+    ("decal-sand-ripples", "wilderness", "바람결 모래 능선", "Wind-Carved Sand Ripples", ["sand-ripples", "모래물결", "사막능선", "바람결"], 48, 24, 0.92, PAL_GROUND_BASE28),
+    ("decal-buried-ruin", "wilderness", "모래에 묻힌 유적 석판", "Sand-Buried Ruin Slab", ["buried-ruin", "사막유적", "묻힌석판", "폐허조각"], 40, 24, 1.0, PAL_GROUND_BASE28),
+    ("decal-snowdrift", "wilderness", "바람에 쌓인 눈더미", "Sculpted Snowdrift Ridge", ["snowdrift", "눈더미", "설원능선", "눈결"], 48, 24, 0.95, PAL_GROUND_FULL),
+    ("decal-ice-fissure", "wilderness", "빙판 표면 균열", "Glacial Ice Surface Fissure", ["ice-fissure", "빙판균열", "얼음금", "빙하균열"], 36, 24, 0.95, PAL_GROUND_FULL),
+    ("decal-magma-crust", "wilderness", "용암 지각 틈새 균열", "Cooled Magma Crust Crack", ["magma-crust", "용암균열", "마그마틈", "화산균열"], 40, 28, 1.0, PAL_GROUND_FULL),
+    ("decal-ash-pebbles", "wilderness", "현무암 화산 자갈", "Volcanic Basalt Pebbles", ["ash-pebbles", "현무암자갈", "화산자갈", "검은자갈"], 28, 18, 1.0, PAL_GROUND_BASE28),
     # modern (8)
-    ("decal-asphalt-crack", "modern", "아스팔트 균열", "Asphalt Road Crack", ["asphalt-crack", "아스팔트균열", "도로금", "포장균열"], 40, 28, 0.95, PAL_FABLE),
-    ("decal-manhole-cover", "modern", "도시 맨홀 뚜껑", "City Iron Manhole Cover", ["manhole-cover", "맨홀", "맨홀뚜껑", "하수구뚜껑"], 28, 28, 1.0, PAL_FABLE),
-    ("decal-road-arrow", "modern", "도로 직진 화살표", "Painted Road Lane Arrow", ["road-arrow", "도로화살표", "차선화살표", "직진표시"], 28, 40, 0.9, PAL_CYBER),
-    ("decal-gutter-leaves", "modern", "보도 틈 잡초와 낙엽", "Sidewalk Gutter Weeds & Leaves", ["gutter-leaves", "보도잡초", "길가낙엽", "틈새잡초"], 32, 16, 1.0, PAL_EDO),
-    ("decal-cyber-conduit", "modern", "사이버 바닥 발광 도관", "Cyber Recessed Floor Conduit", ["cyber-conduit", "사이버도관", "바닥배선", "네온도관"], 48, 16, 1.0, PAL_CYBER),
-    ("decal-starship-hatch", "modern", "우주선 갑판 정비 해치", "Starship Deck Maintenance Hatch", ["starship-hatch", "갑판해치", "우주선해치", "정비해치"], 36, 36, 1.0, PAL_CYBER),
-    ("decal-hazard-strip", "modern", "공업 구역 경고 띠", "Industrial Caution Hazard Strip", ["hazard-strip", "경고띠", "안전선", "위험빗금"], 48, 16, 0.95, PAL_CYBER),
+    ("decal-asphalt-crack", "modern", "아스팔트 균열", "Asphalt Road Crack", ["asphalt-crack", "아스팔트균열", "도로금", "포장균열"], 40, 28, 0.95, PAL_GROUND_BASE28),
+    ("decal-manhole-cover", "modern", "도시 맨홀 뚜껑", "City Iron Manhole Cover", ["manhole-cover", "맨홀", "맨홀뚜껑", "하수구뚜껑"], 28, 28, 1.0, PAL_GROUND_BASE28),
+    ("decal-road-arrow", "modern", "도로 직진 화살표", "Painted Road Lane Arrow", ["road-arrow", "도로화살표", "차선화살표", "직진표시"], 28, 40, 0.9, PAL_GROUND_BASE28),
+    ("decal-gutter-leaves", "modern", "보도 틈 잡초와 낙엽", "Sidewalk Gutter Weeds & Leaves", ["gutter-leaves", "보도잡초", "길가낙엽", "틈새잡초"], 32, 16, 1.0, PAL_GROUND_BASE28),
+    ("decal-cyber-conduit", "modern", "사이버 바닥 발광 도관", "Cyber Recessed Floor Conduit", ["cyber-conduit", "사이버도관", "바닥배선", "네온도관"], 48, 16, 1.0, PAL_GROUND_FULL),
+    ("decal-starship-hatch", "modern", "우주선 갑판 정비 해치", "Starship Deck Maintenance Hatch", ["starship-hatch", "갑판해치", "우주선해치", "정비해치"], 36, 36, 1.0, PAL_GROUND_BASE28),
+    ("decal-hazard-strip", "modern", "공업 구역 경고 띠", "Industrial Caution Hazard Strip", ["hazard-strip", "경고띠", "안전선", "위험빗금"], 48, 16, 0.95, PAL_GROUND_BASE28),
     ("decal-oil-sheen", "modern", "격납고 기름 얼룩", "Garage Oil Sheen Stain", ["oil-sheen", "기름얼룩", "오일얼룩", "차고자국"], 28, 20, 0.88, PAL_GROUND_BASE28),
 ]
 

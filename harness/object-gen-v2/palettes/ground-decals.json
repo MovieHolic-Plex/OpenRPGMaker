@@ -1,5 +1,5 @@
 {
-  "_doc": "Ground Decal Full locked palette (34 colors = Base-28 walkable ground + Focal-6 restricted accent). Focal-6 colors are strictly restricted to special focal decals ONLY (decal-arcane-inlay, wildflowers, sakura petals, volcanic magma, cyber conduit). Ordinary floor decals MUST use ground-decals-base28.json.",
+  "_doc": "Ground Decal Full locked palette (36 colors = Base-28 walkable ground + Focal-8 restricted accent). Focal-8 colors are strictly restricted to special focal/biome decals ONLY (decal-arcane-inlay, wildflowers, autumn leaves, sakura petals, snow/ice crests, volcanic magma, cyber conduit). Ordinary floor decals MUST use ground-decals-base28.json.",
   "ramps": {
     "warm_stone": [
       "#5a565c",
@@ -47,7 +47,9 @@
       "#9a82b4",
       "#c28496",
       "#c66c4a",
-      "#cfa65e"
+      "#cfa65e",
+      "#cbd5de",
+      "#d6cfc2"
     ]
   }
 }
