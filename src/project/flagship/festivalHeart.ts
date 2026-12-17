@@ -849,6 +849,7 @@ function buildJealousyRecoveryBranch(target: "yuna" | "dohyun" | "sora"): Comman
                   toastMsg("화해 성공!", `${CAST_DISPLAY[target]}의 마음이 활짝 풀렸다!`, "unlock"),
                   ...addStat("courage", 1),
                   ...addStat("empathy", 1),
+                  ...say(target, "후, 이제 기분 완전히 풀렸어! 원래 하려던 축제 준비 마저 같이 할까?", "happy"),
                 ],
                 else: [
                   ...say("siwoo", "그날 정말 미안해! 마음이 무거워서 하루 종일 신경 쓰였어.", "sad"),
@@ -857,6 +858,7 @@ function buildJealousyRecoveryBranch(target: "yuna" | "dohyun" | "sora"): Comman
                   setSw(FH_SW.jealousResolved, true),
                   setVar(FH_VAR.jealousTarget, "=", 0),
                   ...addAffection(target, 10),
+                  ...say(target, "자, 분위기 바꾸자! 오늘 일정 얘기해 볼래?", "happy"),
                 ],
               } as Command,
             ],
@@ -884,22 +886,49 @@ function buildD4DoubleBookingCheck(): Command[] {
           setSw(FH_SW.d4JealousyDone, true),
           playSe(FH_AUDIO.seShock),
           shake(260),
-          ...narrate("D-4 저녁 6시 — 스마트폰 알림이 동시에 두 번 울렸다!"),
-          ...say("minjae", "야 한시우!! 큰일 났다! 두 사람한테 저녁 6시 약속이 동시에 겹쳤어! 더블부킹이라고!!", "surprised"),
-          ...say("yuna", "시우야! 오늘 6시에 옥상에서 타임테이블 같이 보기로 했잖아— 잠깐, 다른 약속도 있어?", "surprised"),
-          ...say("dohyun", "어, 시우. 6시에 카페에서 기타 편곡 들려주기로 한 거 기억하지?", "base"),
-          ...say("sora", "...나도 6시에 강변 스케치 모델 해 주기로 했는데. 설마 다 겹친 거야?", "surprised"),
+          ifCond(
+            stageAtLeast(FH_VAR.jealousCount, 3),
+            [
+              ...narrate("D-4 저녁 6시 — 스마트폰 알림이 연달아 세 번이나 울렸다!"),
+              ...say("minjae", "야 한시우!! 대형 사고다! 세 사람한테 저녁 6시 약속이 한꺼번에 겹쳤어! 트리플 부킹이라고!!", "surprised"),
+            ],
+            [
+              ...narrate("D-4 저녁 6시 — 스마트폰 알림이 동시에 두 번 울렸다!"),
+              ...say("minjae", "야 한시우!! 큰일 났다! 두 사람한테 저녁 6시 약속이 동시에 겹쳤어! 더블부킹이라고!!", "surprised"),
+            ],
+          ),
+          ifCond(stageAtLeast(FH_VAR.affYuna, 20), [
+            ...say("yuna", "시우야! 오늘 6시에 옥상에서 타임테이블 같이 보기로 했잖아— 잠깐, 다른 약속도 있어?", "surprised"),
+          ]),
+          ifCond(stageAtLeast(FH_VAR.affDohyun, 20), [
+            ...say("dohyun", "어, 시우. 6시에 카페에서 기타 편곡 들려주기로 한 거 기억하지?", "base"),
+          ]),
+          ifCond(stageAtLeast(FH_VAR.affSora, 20), [
+            ...say("sora", "...나도 6시에 강변 스케치 모델 해 주기로 했는데. 설마 겹친 거야?", "surprised"),
+          ]),
           choices([
             {
               text: "한유나와의 옥상 노을 약속을 지킨다",
               then: [
                 ...say("yuna", "진짜 나한테 와 준 거야? ...다행이다, 사실 엄청 기다렸거든.", "blush"),
                 ...addAffection("yuna", 14),
-                ...say("sora", "...그렇구나. 알겠어. 난 혼자 그릴게.", "sad"),
-                ...addAffection("sora", -8),
-                setSw(FH_SW.jealousActive, true),
-                setVar(FH_VAR.jealousTarget, "=", 3),
-                ...say("minjae", "휴, 소라 엄청 삐졌는데?! D-5나 D-6에 참치마요 삼각김밥 들고 꼭 사과하러 가라!", "surprised"),
+                ifCond(
+                  stageAtLeast(FH_VAR.affSora, 20),
+                  [
+                    ...say("sora", "...그렇구나. 알겠어. 난 혼자 그릴게.", "sad"),
+                    ...addAffection("sora", -8),
+                    setSw(FH_SW.jealousActive, true),
+                    setVar(FH_VAR.jealousTarget, "=", 3),
+                    ...say("minjae", "휴, 소라 엄청 삐졌는데?! D-5나 D-6에 참치마요 삼각김밥 들고 꼭 사과하러 가라!", "surprised"),
+                  ],
+                  [
+                    ...say("dohyun", "아쉽네... 다음엔 꼭 들려줄게, 시우야.", "sad"),
+                    ...addAffection("dohyun", -8),
+                    setSw(FH_SW.jealousActive, true),
+                    setVar(FH_VAR.jealousTarget, "=", 2),
+                    ...say("minjae", "도현 선배 살짝 서운해 보이더라! 내일 기타 피크 챙겨서 꼭 사과하러 가라!", "surprised"),
+                  ],
+                ),
               ],
             },
             {
