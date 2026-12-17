@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "imagePath": "/assets/generated/decals/ground_patch_surfaces.png",
+  "atlasWidth": 256,
+  "atlasHeight": 192,
+  "surfaces": [
+    {
+      "id": "dirt-road",
+      "ko": "시골 흙길",
+      "en": "Village Dirt Path",
+      "aliases": [
+        "흙길",
+        "오솔길",
+        "마을길",
+        "dirt",
+        "trail",
+        "footpath"
+      ],
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#4c6634",
+      "rimBlend": 0.3,
+      "edgeRoughness": 0.85
+    },
+    {
+      "id": "cobble-walk",
+      "ko": "자갈 보도블록",
+      "en": "Cobble Walkway",
+      "aliases": [
+        "돌길",
+        "보도블록",
+        "광장바닥",
+        "cobble",
+        "paver",
+        "walkway"
+      ],
+      "x": 64,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#464c56",
+      "rimBlend": 0.34,
+      "edgeRoughness": 0.55
+    },
+    {
+      "id": "forest-soil",
+      "ko": "촉촉한 숲 흙바닥",
+      "en": "Rich Forest Soil",
+      "aliases": [
+        "숲흙",
+        "부엽토",
+        "밭흙",
+        "soil",
+        "forest-dirt",
+        "mud"
+      ],
+      "x": 128,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#3c5430",
+      "rimBlend": 0.28,
+      "edgeRoughness": 0.9
+    },
+    {
+      "id": "worn-stone",
+      "ko": "낡은 던전 석판",
+      "en": "Weathered Stone Flagging",
+      "aliases": [
+        "석판길",
+        "던전석판",
+        "고대바닥",
+        "stone",
+        "flagstone",
+        "dungeon"
+      ],
+      "x": 192,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#2c303e",
+      "rimBlend": 0.35,
+      "edgeRoughness": 0.5
+    },
+    {
+      "id": "cracked-earth",
+      "ko": "갈라진 폐허 지면",
+      "en": "Cracked Ruin Earth",
+      "aliases": [
+        "균열바닥",
+        "폐허지면",
+        "황무지",
+        "cracked",
+        "wasteland",
+        "ruin"
+      ],
+      "x": 0,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#363842",
+      "rimBlend": 0.32,
+      "edgeRoughness": 0.85
+    },
+    {
+      "id": "desert-sand",
+      "ko": "사막 사암 광장·모래",
+      "en": "Desert Sandstone Court",
+      "aliases": [
+        "모래길",
+        "사막길",
+        "사암",
+        "sand",
+        "desert",
+        "caravan"
+      ],
+      "x": 64,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#8c6840",
+      "rimBlend": 0.28,
+      "edgeRoughness": 0.75
+    },
+    {
+      "id": "snow-drift",
+      "ko": "쌓인 눈밭",
+      "en": "Fresh Snow Drift",
+      "aliases": [
+        "눈밭",
+        "설원",
+        "눈더미",
+        "snow",
+        "frost",
+        "winter"
+      ],
+      "x": 128,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#728ca8",
+      "rimBlend": 0.3,
+      "edgeRoughness": 0.8
+    },
+    {
+      "id": "zen-gravel",
+      "ko": "동양 정원 전돌·자갈",
+      "en": "Eastern Courtyard Stone",
+      "aliases": [
+        "정원돌길",
+        "전돌",
+        "무림도장",
+        "eastern",
+        "courtyard",
+        "zen"
+      ],
+      "x": 192,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#38443a",
+      "rimBlend": 0.34,
+      "edgeRoughness": 0.55
+    },
+    {
+      "id": "oak-deck",
+      "ko": "항구 나무 데크",
+      "en": "Timber Pier Decking",
+      "aliases": [
+        "나무데크",
+        "부두판자",
+        "목재길",
+        "deck",
+        "pier",
+        "timber"
+      ],
+      "x": 0,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#4c3828",
+      "rimBlend": 0.34,
+      "edgeRoughness": 0.35
+    },
+    {
+      "id": "asphalt-patch",
+      "ko": "도시 아스팔트 노면",
+      "en": "Urban Asphalt Road",
+      "aliases": [
+        "아스팔트",
+        "차도",
+        "현대도로",
+        "asphalt",
+        "street",
+        "road"
+      ],
+      "x": 64,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#282c38",
+      "rimBlend": 0.32,
+      "edgeRoughness": 0.4
+    },
+    {
+      "id": "cyber-deck",
+      "ko": "SF 금속 데크",
+      "en": "Starship Metal Deck",
+      "aliases": [
+        "금속데크",
+        "우주선바닥",
+        "사이버통로",
+        "cyber",
+        "scifi",
+        "metal-deck"
+      ],
+      "x": 128,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#263240",
+      "rimBlend": 0.35,
+      "edgeRoughness": 0.3
+    },
+    {
+      "id": "copper-plate",
+      "ko": "스팀펑크 구리 격자",
+      "en": "Steampunk Copper Plate",
+      "aliases": [
+        "구리바닥",
+        "스팀펑크",
+        "공장바닥",
+        "copper",
+        "steampunk",
+        "brass"
+      ],
+      "x": 192,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "rimColor": "#3c2e26",
+      "rimBlend": 0.34,
+      "edgeRoughness": 0.35
+    }
+  ]
+}

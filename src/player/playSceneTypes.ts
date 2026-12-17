@@ -252,6 +252,8 @@ export interface PlayerHopState {
 
 export interface PlaySceneContext extends Phaser.Scene {
   tileLayer: Phaser.GameObjects.Container;
+  /** Track B 유기적 자유-픽셀 지면 길·패치 컨테이너 — 하층(0) 위 · 매크로 명암(25k) 아래. */
+  groundPatchLayer?: Phaser.GameObjects.Container;
   /** Track A 매크로 지면 명암·색조 존 컨테이너 — 하층(0) 위 · 바닥 데칼(50k) 아래. */
   groundTintLayer?: Phaser.GameObjects.Container;
   /** 하이브리드(B안) 자유 픽셀 바닥 데칼 컨테이너 — 하층(0) 위 · 캐릭터(100k+) 아래. */

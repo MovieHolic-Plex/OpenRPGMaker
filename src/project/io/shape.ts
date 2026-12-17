@@ -44,6 +44,7 @@ import { stampCharacterIdsForSocialEvents } from "../characterIdStamp";
 import { normalizeRelief } from "@/project/relief/edit";
 import { normalizeDoodadGroups } from "@/project/doodadGroups";
 import { normalizeGroundDecals } from "@/project/groundDecals";
+import { normalizeGroundPatches } from "@/project/groundPatches";
 import { normalizeGroundTintZones } from "@/project/groundTintZones";
 import { normalizeTerrainDesign, normalizeTerrainStamps } from "@/project/terrainDesign";
 import { validateCharacters } from "./shapeCharacterFields";
@@ -391,6 +392,8 @@ function normalizeProjectRelief(project: Project): void {
     if (design) map.terrainDesign = design; else delete map.terrainDesign;
     const groups=normalizeDoodadGroups(map.doodadGroups,map.width*map.height);
     if(groups)map.doodadGroups=groups;else delete map.doodadGroups;
+    const patches = normalizeGroundPatches(map.groundPatches, map.width, map.height, map.tileSize || 16);
+    if (patches) map.groundPatches = patches; else delete map.groundPatches;
     const tintZones = normalizeGroundTintZones(map.groundTintZones, map.width, map.height, map.tileSize || 16);
     if (tintZones) map.groundTintZones = tintZones; else delete map.groundTintZones;
     const decals = normalizeGroundDecals(map.groundDecals, map.width, map.height, map.tileSize || 16);

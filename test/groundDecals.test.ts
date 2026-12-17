@@ -22,6 +22,18 @@ import {
   rasterizeGroundTintZones,
   remapGroundTintZones,
 } from "../src/project/groundTintZones";
+import {
+  GROUND_PATCH_SURFACE_ATLAS_HEIGHT,
+  GROUND_PATCH_SURFACE_ATLAS_WIDTH,
+  GROUND_PATCH_SURFACE_CATALOG,
+  cloneGroundPatches,
+  groundPatchesSignature,
+  normalizeGroundPatches,
+  rasterizeGroundPatches,
+  remapGroundPatches,
+  resolveGroundPatchSurface,
+  type GroundPatch,
+} from "../src/project/groundPatches";
 import { autotileVariantForMask } from "../src/project/defaults/autotileEngine";
 import type { AutotileGroup } from "../src/project/types";
 
@@ -201,5 +213,64 @@ describe("B-Option Hybrid Free-Pixel Ground Decals & Aperiodic Interior Hash", (
     }
     expect(nonZero).toBeGreaterThan(500);
     expect(maxAlpha).toBeLessThanOrEqual(160);
+  });
+
+  it("normalizes, remaps, and rasterizes Track B organic groundPatches (paths + blobs) with 12 seamless surfaces", () => {
+    expect(GROUND_PATCH_SURFACE_CATALOG).toHaveLength(12);
+    expect(GROUND_PATCH_SURFACE_ATLAS_WIDTH).toBe(256);
+    expect(GROUND_PATCH_SURFACE_ATLAS_HEIGHT).toBe(192);
+    expect(resolveGroundPatchSurface("흙길")?.id).toBe("dirt-road");
+    expect(resolveGroundPatchSurface("석판길")?.id).toBe("worn-stone");
+    expect(resolveGroundPatchSurface("아스팔트")?.id).toBe("asphalt-patch");
+
+    const raw: GroundPatch[] = [
+      {
+        kind: "path",
+        id: "trail_1",
+        surfaceId: "dirt-road",
+        points: [{ x: 112, y: 0 }, { x: 118, y: 64 }, { x: 96, y: 144 }],
+        width: 20,
+        seed: 3,
+      },
+      {
+        kind: "blob",
+        id: "plaza_1",
+        surfaceId: "cobble-walk",
+        x: 64,
+        y: 80,
+        rx: 34,
+        ry: 24,
+        seed: 9,
+      },
+    ];
+    const norm = normalizeGroundPatches(raw, 15, 9, 16)!;
+    expect(norm).toHaveLength(2);
+    expect(groundPatchesSignature(cloneGroundPatches(norm))).toBe(groundPatchesSignature(norm));
+
+    const remapped = remapGroundPatches(
+      norm,
+      15,
+      13,
+      7,
+      (t) => (1 + Math.floor(t / 13)) * 15 + (1 + (t % 13)),
+      16,
+    );
+    expect(remapped).toHaveLength(2);
+    expect(remapped[1]!.kind).toBe("blob");
+    if (remapped[1]!.kind === "blob") {
+      expect(remapped[1]!.x).toBe(64 - 16);
+      expect(remapped[1]!.y).toBe(80 - 16);
+    }
+
+    // Synthetic atlas buffer verifies non-empty 1:1 rasterization
+    const fakeAtlas = new Uint8ClampedArray(256 * 192 * 4).fill(200);
+    const out = rasterizeGroundPatches(norm, 240, 144, fakeAtlas, 256, 192);
+    expect(out.width).toBe(240);
+    expect(out.height).toBe(144);
+    let opaque = 0;
+    for (let i = 3; i < out.data.length; i += 4) {
+      if (out.data[i] === 255) opaque += 1;
+    }
+    expect(opaque).toBeGreaterThan(2500);
   });
 });
