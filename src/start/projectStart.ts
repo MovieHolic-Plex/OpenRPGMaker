@@ -30,27 +30,26 @@ export type GenreStartViewProfile = {
 /**
  * 장르별 와이드(wide) 데스크톱 기본 시야(2026-12-17 HD 기본 전환).
  * 논리 해상도는 전부 1280×720(16:9 HD)으로 통일해 UI·폰트·초상·CG를 선명하게 유지하고,
- * 16px 타일 시야는 정수 카메라 배율(2× / 3× / 4×)로 나눈다:
- * - farm-life · action-rpg: 1280×720 · 2×(40×22.5칸) + 작은 방 자동 채움(smallMapFill: true)
- * - adventure-jrpg · story-cutscene: 1280×720 · 3×(26.7×15칸)
- * - horror-chase: 1280×720 · 4×(20×11.25칸, 밀착 공포 시야)
- * - monster-collect: 에메랄드 전용 규격(480×320, configureEmeraldMonsterStyle)을 보존해 덮어쓰지 않는다.
+ * 16px 타일 시야는 주로 ② 밀착 HD(4× = 20×11.25칸)와 ③ 표준 HD(3× = 26.7×15칸) 위주로 배정한다:
+ * - adventure-jrpg · story-cutscene: 1280×720 · 3×(26.7×15칸, 표준 HD 기본)
+ * - monster-collect · horror-chase: 1280×720 · 4×(20×11.25칸, 밀착 HD 시야)
+ * - farm-life · action-rpg: 1280×720 · 2×(40×22.5칸, 넓은 필드) + 작은 방 자동 채움(smallMapFill: true)
  */
 export const GENRE_START_VIEW_PROFILES: Readonly<Partial<Record<GenrePackId, GenreStartViewProfile>>> = {
   "farm-life": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 2, smallMapFill: true },
   "action-rpg": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 2, smallMapFill: true },
   "adventure-jrpg": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM },
   "story-cutscene": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM },
+  "monster-collect": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 4 },
   "horror-chase": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 4 },
 };
 
-/** 새 프로젝트 시작 시 적용할 화면 프로필. classic 이거나 몬스터 수집(전용 480×320 보존)이면 undefined. */
+/** 새 프로젝트 시작 시 적용할 화면 프로필. classic 이면 undefined(레거시 320×240). */
 export function resolveStartViewProfile(
   packId: GenrePackId | null | undefined,
   size: ProjectStartScreenSize = DEFAULT_START_SCREEN_SIZE,
 ): GenreStartViewProfile | undefined {
   if (size !== "wide") return undefined;
-  if (packId === "monster-collect") return undefined;
   if (packId && GENRE_START_VIEW_PROFILES[packId]) return GENRE_START_VIEW_PROFILES[packId];
   const fallback = START_SCREEN_RESOLUTIONS[size];
   return fallback ? { resolution: fallback, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM } : undefined;

@@ -194,15 +194,15 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
     },
   },
   set_project_settings: {
-    d: "Project settings: title, author, terms, resources, start party, battle.*, touchControls, fonts, dialogue.*, fieldHud, newGamePlus, chapter (playResolution/cameraZoom/smallMapFill ONLY if user asked). Only given fields change.",
+    d: "Project settings: title, author, terms, resources, start party, battle.*, touchControls, fonts, dialogue.*, fieldHud, newGamePlus, chapter, playResolution/cameraZoom (default 1280×720 HD: prefer cameraZoom 3 [26.7×15 tiles, standard JRPG/story/romance] or cameraZoom 4 [20×11.25 tiles, close-up Pokémon/horror]; use cameraZoom 2 [40×22.5] only for wide farm/action fields). Only given fields change.",
     p: {
       fonts: "Shared fonts by role (ui, pixel, mono). \"\" resets a role.",
       touchControls: "Phone/tablet controls (desktop unaffected). Defaults are fine; tapToMove:false for puzzle maps.",
       displayFilter: "Retro screen filter: scanlines | crt. Retro games only.",
       smallMapFill: "Auto-zoom tiny rooms. Change ONLY if user asked.",
-      cameraZoom: "Global zoom 0.25–6 (default 1). ONLY if user asked; integer 1–2 on ≤540p. Projects with cameraZoom > 1 default to fit (not adaptive), unless dual-fullbody-veil (defaults to integer) or an explicit playSurfaceScale takes precedence.",
+      cameraZoom: "Global zoom 0.25–6 (new-project default 3 on 1280×720 HD). Prefer 3 (standard 26.7×15 tiles: JRPG, story, romance, village) or 4 (close-up 20×11.25 tiles: monster-collect/Pokémon, horror, intimate scenes); use 2 (40×22.5) only for wide farm/action maps. Integer 1–2 on ≤540p. Projects with cameraZoom > 1 default to fit (not adaptive), unless dual-fullbody-veil (defaults to integer) or an explicit playSurfaceScale takes precedence.",
       fieldGuides: "off = no automatic field guidance: no goal glow, no goal arrow, no ▼ over people and examine spots, and the objective line shows only its sentence without the «(… entrance: west → name)» tail. Games you build ship with it off, so the scenes and lines must show the way themselves. Author-set page.glow and nearSparkle stay. on = turn the guidance on — only when the user asked for a guide arrow or target marker.",
-      playResolution: "Logical resolution (pixel density). ONLY if user asked; >540p needs matching cameraZoom. High-res (>640×400) or zoomed projects default to fit (not adaptive), unless dual-fullbody-veil (defaults to integer) or an explicit playSurfaceScale takes precedence.",
+      playResolution: "Logical resolution (new-project default 1280×720 HD). Keep 1280×720 and choose primarily between cameraZoom 3 (standard 26.7×15) and 4 (close-up 20×11.25) unless the user explicitly asks for another resolution. High-res (>640×400) or zoomed projects default to fit (not adaptive), unless dual-fullbody-veil (defaults to integer) or an explicit playSurfaceScale takes precedence.",
       "battle.teams": "FF6-style team swap battles (2–4 teams). [] = off.",
       "battle.uiStyle": "retro2003 = pixel side view (default) | pokemon = monster face-off.",
       "battle.hitFeel": "impact (default) | light | calm (no shake/flash).",

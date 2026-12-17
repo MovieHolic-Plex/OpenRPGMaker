@@ -1085,9 +1085,9 @@ function playResolutionFieldset(project: Project, rerender: SystemRefresh): HTML
  * 2026-12-17 사용자 결정: 논리 해상도 기본값을 1280×720 HD(배율 3 = 26.7×15칸)로 상향.
  */
 const VIEW_PRESETS = [
-  { id: "default", label: "표준 HD · 1280 × 720 · 배율 3 (16px 칸 26.7 × 15, 기본 추천)", width: 1280, height: 720, zoom: 3 },
+  { id: "default", label: "표준 HD · 1280 × 720 · 배율 3 (16px 칸 26.7 × 15, JRPG·스토리·연애 기본 추천)", width: 1280, height: 720, zoom: 3 },
+  { id: "closeup", label: "밀착 HD · 1280 × 720 · 배율 4 (16px 칸 20 × 11.25, 몬스터 수집·공포 추천)", width: 1280, height: 720, zoom: 4 },
   { id: "wide", label: "넓게 HD · 1280 × 720 · 배율 2 (16px 칸 40 × 22.5, 농장·액션)", width: 1280, height: 720, zoom: 2 },
-  { id: "closeup", label: "밀착 HD · 1280 × 720 · 배율 4 (16px 칸 20 × 11.25, 공포·클로즈업)", width: 1280, height: 720, zoom: 4 },
   { id: "retro-default", label: "레트로 표준 · 480 × 270 · 배율 1 (16px 칸 30 × 17)", width: 480, height: 270, zoom: 1 },
   { id: "retro-wide", label: "레트로 넓게 · 640 × 360 · 배율 1 (16px 칸 40 × 22.5)", width: 640, height: 360, zoom: 1 },
   { id: "retro-closeup", label: "레트로 밀착 · 384 × 216 · 배율 1 (16px 칸 24 × 13.5)", width: 384, height: 216, zoom: 1 },

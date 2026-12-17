@@ -49,7 +49,12 @@ export function reviewMonsterGame(p: Project) {
   for(const map of maps)for(const event of map.events)walk(event.pages??event.commands);
   const commands=(kind:string)=>allCommands.filter(c=>c.kind===kind);
   const known=(id:unknown)=>typeof id==='string'&&!!(p.assets.uploaded[id]?.ref||p.assets.uploaded[id]?.dataUrl||resolveAssetResourceUrl(id,{project:p}));
-  if(p.system.playResolution?.width!==480||p.system.playResolution?.height!==320||p.system.cameraZoom!==2)issues.push('에메랄드15×10칸 화면은480×320/카메라2배여야 합니다.');
+  const pr = p.system.playResolution;
+  const cz = p.system.cameraZoom;
+  const validEmeraldView =
+    (pr?.width === 1280 && pr?.height === 720 && (cz === 4 || cz === 3))
+    || (pr?.width === 480 && pr?.height === 320 && cz === 2);
+  if (!validEmeraldView) issues.push('몬스터 수집 화면은 1280×720 HD · 카메라 4배(밀착 20×11.25칸) 또는 3배(표준 26.7×15칸)를 권장합니다.');
   if(!isEmeraldMonsterStyle(p))issues.push('에메랄드 참고 프로필이 적용되지 않았습니다.');
   if(isEmeraldMonsterStyle(p))for(const [id,asset] of Object.entries(p.assets.uploaded)) {
     if((id.startsWith('oprn_emerald_trainer_')||id==='oprn_emerald_professor')&&(asset.meta?.width!==64||asset.meta?.height!==64))issues.push(`에메랄드 인물 원본은64×64여야 합니다:${id}`);

@@ -189,8 +189,10 @@ describe("adaptive viewport & portrait layout modes", () => {
       resolution: { width: 1280, height: 720 },
       cameraZoom: 4,
     });
-    // 몬스터 수집은 에메랄드 전용 480×320 규격을 덮어쓰지 않는다.
-    expect(resolveStartViewProfile("monster-collect", "wide")).toBeUndefined();
+    expect(resolveStartViewProfile("monster-collect", "wide")).toEqual({
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 4,
+    });
     expect(resolveStartViewProfile(null, "wide")).toEqual({
       resolution: { width: 1280, height: 720 },
       cameraZoom: 3,

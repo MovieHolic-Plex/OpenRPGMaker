@@ -34,8 +34,8 @@ export const CHRONO_BELL_STYLE_LOCK: FlagshipStyleLock = {
 export const EMERALD_CROWN_STYLE_LOCK: FlagshipStyleLock = {
   demoId: "emerald-crown",
   presetId: "monster-collect",
-  resolution: { width: 480, height: 320 },
-  cameraZoom: 2,
+  resolution: { width: 1280, height: 720 },
+  cameraZoom: 4,
   dialogueStyle: "handheld",
   allowedTilesetIds: [
     "monster_overworld",

@@ -482,7 +482,7 @@ const PRE_RULES: readonly PreRule[] = [
         const rw = rawRes.width as number;
         if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && nextDialogueStyle !== "cinematic-bust-veil" && effectiveZoom <= 1.2) {
           return {
-            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (tile * effectiveZoom))}×${Math.round(rh / (tile * effectiveZoom))} tiles. Pass a matching cameraZoom (e.g. 1440×1080 + cameraZoom:4.5) or leave playResolution unchanged.`,
+            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (tile * effectiveZoom))}×${Math.round(rh / (tile * effectiveZoom))} tiles. Pass a matching cameraZoom (prefer 1280×720 + cameraZoom:3 for standard 26.7×15 or cameraZoom:4 for close-up 20×11.25) or leave playResolution unchanged.`,
           };
         }
       }
