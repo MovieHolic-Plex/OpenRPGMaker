@@ -763,9 +763,14 @@ export interface AutotileGroup {
   // 나무 composer(2026-10-20 jp 숲 r4): 이 그룹은 1층 「숲 바닥」 표시이고, 칠하거나 지운 칸 둘레를
   // src/project/defaults/treeComposer.ts 가 나무 그림 조각으로 2~4층에 다시 짠다(칸마다 깊이 순 — 이웃 수관이 겹친다).
   composer?: TreeComposerDef;
-  // 이웃을 세고 모양을 바꾸는 레이어. 생략 = lower. "upper" 는 바닥 위에 겹치는 투명 오토타일
-  // (RPG Maker MV A2 오른쪽 절반의 울타리·주차선·균열처럼)이다 — 아래층 지면을 지우지 않는다.
-  layer?: "lower" | "upper";
+  // 이웃을 세고 모양을 바꾸는 레이어. 생략 = lower(1층).
+  // "lowerOverlay" 는 1층 바닥 위에 겹치는 투명 알파 엣지 47-blob 지형(2층 lowerOverlayTiles — 어떤 1층 바닥 위에도 이음새 없이 연결).
+  // "upper" 는 3층 오브젝트/울타리/주차선/균열 투명 오토타일이다 — 아래층 지면을 지우지 않는다.
+  layer?: "lower" | "lowerOverlay" | "upper";
+  /** 외곽(outer)이 alpha=0 투명인 47-blob 오토타일 여부(O(N) 다중 지형 조합용). */
+  alphaEdge?: boolean;
+  /** 다중 지형 경계 우선순위(낮을수록 베이스, 높을수록 위에 겹침). */
+  terrainPriority?: number;
   // 맵 가장자리 바깥을 이어진 이웃으로 본다. 둘 다 같은 뜻이다. edgeConnects 는 MZ 팩, outsideConnects 는 MV 팩 프리셋.
   edgeConnects?: boolean;
   outsideConnects?: boolean;

@@ -18,6 +18,12 @@ import snowNorthTileset from "../src/assets/snowNorthTileset.json";
 import steampunkCityTileset from "../src/assets/steampunkCityTileset.json";
 import wastelandRuinsTileset from "../src/assets/wastelandRuinsTileset.json";
 import wizardingWorldTileset from "../src/assets/wizardingWorldTileset.json";
+import {
+  autotileGroupLayer,
+  autotileGroupLayerNo,
+  autotileGroupLayerView,
+  shapeAllAutotileGroupsAround,
+} from "../src/project/defaults/autotileEngine";
 import { tilesetSurface } from "../src/project/tilesetSurface";
 import type { TilesetDef } from "../src/project/types";
 import {
@@ -151,10 +157,10 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
     }
   });
 
-  it("bakes all 121 8-way 47-blob water/chasm/forest/road/biome/interior/gimmick/boss autotiles with 4x4 interior variants", () => {
-    expect(WORLD_WATER_AUTOTILES).toHaveLength(17 + 14);
-    expect(WORLD_ROAD_AUTOTILES).toHaveLength(17 + 10);
-    expect(WORLD_BIOME_AUTOTILES).toHaveLength(17 + 46);
+  it("bakes all 181 8-way 47-blob water/chasm/forest/road/biome/interior/alpha-edge autotiles with 4x4 interior variants", () => {
+    expect(WORLD_WATER_AUTOTILES).toHaveLength(17 + 24);
+    expect(WORLD_ROAD_AUTOTILES).toHaveLength(17 + 20);
+    expect(WORLD_BIOME_AUTOTILES).toHaveLength(17 + 86);
     for (const def of [...WORLD_WATER_AUTOTILES, ...WORLD_ROAD_AUTOTILES, ...WORLD_BIOME_AUTOTILES]) {
       const ts = TILESETS[def.world];
       const autotilesById = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
@@ -163,7 +169,11 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
       const at = autotilesById.get(def.autotileId);
       expect(at, `${def.world}: missing ${def.autotileId}`).toBeDefined();
       expect(at!.neighborhood).toBe(8);
-      expect(at!.layer).toBe("lower");
+      expect(at!.layer).toBe(def.alphaEdge ? "lowerOverlay" : "lower");
+      if (def.alphaEdge) {
+        expect(at!.alphaEdge).toBe(true);
+        expect(at!.terrainPriority).toBeTypeOf("number");
+      }
       expect(Object.keys(at!.variantMap)).toHaveLength(256);
       expect(at!.interiorVariants?.[0]).toHaveLength(16);
 
@@ -178,6 +188,59 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
         right: def.passable,
       });
     }
+  });
+
+  it("supports lowerOverlay alpha-edge 47-blob shaping across all 60 transparent floor packs without clobbering layer 1", () => {
+    const allBlobDefs = [...WORLD_WATER_AUTOTILES, ...WORLD_ROAD_AUTOTILES, ...WORLD_BIOME_AUTOTILES];
+    const alphaDefs = allBlobDefs.filter((d) => d.alphaEdge === true);
+    expect(alphaDefs).toHaveLength(60);
+
+    // Korean alias checks across all 4 Option-A categories
+    expect(resolveWorldBiomeAutotile("깊은눈밭")?.slug).toBe("ae-deep-snow");
+    expect(resolveWorldBiomeAutotile("벚꽃잔디")?.slug).toBe("ae-sakura-petal-grass");
+    expect(resolveWorldBiomeAutotile("연금술바닥")?.slug).toBe("ae-alchemy-rune-tile");
+    expect(resolveWorldBiomeAutotile("구름바닥")?.slug).toBe("ae-sky-cloud-floor");
+    expect(resolveWorldWaterAutotile("피의강")?.slug).toBe("ae-crimson-blood-river");
+    expect(resolveWorldWaterAutotile("별빛공허")?.slug).toBe("ae-starfield-space-void");
+    expect(resolveWorldRoadAutotile("횡단보도")?.slug).toBe("ae-crosswalk-stripe");
+    expect(resolveWorldRoadAutotile("LED보도")?.slug).toBe("ae-cyber-led-sidewalk");
+
+    // Engine routing: lowerOverlay shapes layer 2 while preserving 1st-layer ground untouched
+    const ts = TILESETS["atlas-biome-interior"];
+    const snowDef = resolveWorldBiomeAutotile("깊은눈밭")!;
+    const snowGroup = (ts.autotileGroups ?? []).find((g) => g.id === snowDef.autotileId)!;
+    expect(snowGroup.layer).toBe("lowerOverlay");
+    expect(snowGroup.alphaEdge).toBe(true);
+    expect(autotileGroupLayer(snowGroup)).toBe("lower");
+    expect(autotileGroupLayerNo(snowGroup)).toBe(2);
+
+    const baseGround = 7;
+    const map = {
+      width: 5,
+      height: 5,
+      lowerTiles: new Array<number>(25).fill(baseGround),
+      lowerOverlayTiles: new Array<number>(25).fill(-1),
+      upperTiles: new Array<number>(25).fill(-1),
+    };
+    const fillTile = snowGroup.variantMap["255"]!;
+    // Paint a 3x3 snow patch onto layer 2
+    const painted: Array<{ x: number; y: number }> = [];
+    for (let y = 1; y <= 3; y++) {
+      for (let x = 1; x <= 3; x++) {
+        map.lowerOverlayTiles[y * 5 + x] = fillTile;
+        painted.push({ x, y });
+      }
+    }
+    const view = autotileGroupLayerView(map, snowGroup);
+    expect(view.lowerTiles).toBe(map.lowerOverlayTiles);
+    shapeAllAutotileGroupsAround(map, [snowGroup], painted);
+
+    // Layer 1 ground must remain 100% intact
+    expect(map.lowerTiles.every((t) => t === baseGround)).toBe(true);
+    // Corner (1,1) connects E(2)+S(4)+SE(32) => mask 38, distinct from center (2,2) interior
+    expect(map.lowerOverlayTiles[1 * 5 + 1]).toBe(snowGroup.variantMap["38"]);
+    expect(map.lowerOverlayTiles[2 * 5 + 2]).not.toBe(snowGroup.variantMap["38"]);
+    expect(map.lowerOverlayTiles[0]).toBe(-1);
   });
 
   it("resolves Korean and English aliases across all 18 expanded worlds", () => {

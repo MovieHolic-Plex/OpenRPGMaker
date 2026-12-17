@@ -7,7 +7,7 @@ world's locked palette (`pv=0`, `av=0`, `pure_black=0`) with optional 1px contac
 CLI usage:
   PYTHONPATH=harness/object-gen-v2 python3 -m objectgen_v2.compose_wall_bays --stats
   PYTHONPATH=harness/object-gen-v2 python3 -m objectgen_v2.compose_wall_bays \
-    --world murim-wuxia --wall jade-mountain-cliff --overlay ov-door-eastern-shoji --out /tmp/composed
+    --world murim-wuxia --wall jade-mountain-cliff --overlay ov-win-eastern-moon --out /tmp/composed
 """
 from __future__ import annotations
 

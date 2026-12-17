@@ -65,6 +65,8 @@ export interface WorldWaterAutotileDef {
   readonly tileGroupId: string;
   readonly outerGroupId: string;
   readonly passable: boolean;
+  readonly alphaEdge?: boolean;
+  readonly terrainPriority?: number;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -77,6 +79,8 @@ export interface WorldRoadAutotileDef {
   readonly tileGroupId: string;
   readonly outerGroupId: string;
   readonly passable: boolean;
+  readonly alphaEdge?: boolean;
+  readonly terrainPriority?: number;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -89,6 +93,8 @@ export interface WorldBiomeAutotileDef {
   readonly tileGroupId: string;
   readonly outerGroupId: string;
   readonly passable: boolean;
+  readonly alphaEdge?: boolean;
+  readonly terrainPriority?: number;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -287,6 +293,8 @@ function waterDef(
   en: string,
   aliases: readonly string[],
   passable = false,
+  alphaEdge = false,
+  terrainPriority?: number,
 ): WorldWaterAutotileDef {
   return {
     world,
@@ -295,6 +303,8 @@ function waterDef(
     tileGroupId: `${pfx}:at-water-${slug}`,
     outerGroupId: `${pfx}:at-water-outer-${slug}`,
     passable,
+    ...(alphaEdge ? { alphaEdge: true } : {}),
+    ...(terrainPriority !== undefined ? { terrainPriority } : {}),
     ko,
     en,
     aliases,
@@ -309,6 +319,8 @@ function roadDef(
   en: string,
   aliases: readonly string[],
   passable = true,
+  alphaEdge = false,
+  terrainPriority?: number,
 ): WorldRoadAutotileDef {
   return {
     world,
@@ -317,6 +329,8 @@ function roadDef(
     tileGroupId: `${pfx}:at-road-${slug}`,
     outerGroupId: `${pfx}:at-road-outer-${slug}`,
     passable,
+    ...(alphaEdge ? { alphaEdge: true } : {}),
+    ...(terrainPriority !== undefined ? { terrainPriority } : {}),
     ko,
     en,
     aliases,
@@ -331,6 +345,8 @@ function biomeDef(
   en: string,
   aliases: readonly string[],
   passable = true,
+  alphaEdge = false,
+  terrainPriority?: number,
 ): WorldBiomeAutotileDef {
   return {
     world,
@@ -339,6 +355,8 @@ function biomeDef(
     tileGroupId: `${pfx}:at-biome-${slug}`,
     outerGroupId: `${pfx}:at-biome-outer-${slug}`,
     passable,
+    ...(alphaEdge ? { alphaEdge: true } : {}),
+    ...(terrainPriority !== undefined ? { terrainPriority } : {}),
     ko,
     en,
     aliases,
@@ -445,7 +463,10 @@ export const WORLD_WATER_AUTOTILES: readonly WorldWaterAutotileDef[] = [
   waterDef("occult-zombie", "oz", "blood-mist-stream", "오컬트 핏빛 안개 하천", "Occult Crimson-Mist Drainage Stream", ["blood-mist-stream", "occult-stream", "핏빛하천", "안개수로"]),
   waterDef("hunter-gate", "hg", "mana-rift-pool", "게이트 던전 마력 균열 수계", "Dungeon Mana Rift Spring Pool", ["mana-rift-pool", "mana-pool", "마력수조", "마력연못", "균열샘"]),
   waterDef("modern-campus", "mcmp", "campus-koi-pond", "캠퍼스 식물원 연못 수계", "Campus Botanical Reflection Pond", ["campus-koi-pond", "campus-pond", "캠퍼스연못", "식물원연못"]),
-  ...rpgTerrainCatalog.waters.map((w) => waterDef(w.world as ExpandedTerrainWorldSlug, w.pfx, w.slug, w.ko, w.en, w.aliases)),
+  ...rpgTerrainCatalog.waters.map((w) => {
+    const ext = w as { alphaEdge?: boolean; terrainPriority?: number };
+    return waterDef(w.world as ExpandedTerrainWorldSlug, w.pfx, w.slug, w.ko, w.en, w.aliases, false, Boolean(ext.alphaEdge), ext.terrainPriority);
+  }),
 ];
 
 export const WORLD_ROAD_AUTOTILES: readonly WorldRoadAutotileDef[] = [
@@ -466,7 +487,10 @@ export const WORLD_ROAD_AUTOTILES: readonly WorldRoadAutotileDef[] = [
   roadDef("occult-zombie", "oz", "damp-alley-asphalt", "습기 찬 밤골목 아스팔트", "Damp Night-Alley Asphalt Road", ["damp-alley-asphalt", "밤골목도로", "젖은아스팔트", "폐골목길"]),
   roadDef("hunter-gate", "hg", "obsidian-rune-path", "흑요석 룬 던전 통로", "Obsidian Rune-Inlaid Dungeon Path", ["obsidian-rune-path", "룬통로", "흑요석도로", "던전길"]),
   roadDef("modern-campus", "mcmp", "campus-brick-walk", "대학 교정 적벽돌 보도블록", "University Campus Red-Brick Walkway", ["campus-brick-walk", "교정보도블록", "캠퍼스산책로", "적벽돌길"]),
-  ...rpgTerrainCatalog.roads.map((r) => roadDef(r.world as ExpandedTerrainWorldSlug, r.pfx, r.slug, r.ko, r.en, r.aliases)),
+  ...rpgTerrainCatalog.roads.map((r) => {
+    const ext = r as { alphaEdge?: boolean; terrainPriority?: number };
+    return roadDef(r.world as ExpandedTerrainWorldSlug, r.pfx, r.slug, r.ko, r.en, r.aliases, true, Boolean(ext.alphaEdge), ext.terrainPriority);
+  }),
 ];
 
 export const WORLD_BIOME_AUTOTILES: readonly WorldBiomeAutotileDef[] = [
@@ -487,7 +511,10 @@ export const WORLD_BIOME_AUTOTILES: readonly WorldBiomeAutotileDef[] = [
   biomeDef("occult-zombie", "oz", "worn-linoleum-floor", "낡은 폐건물 리놀륨 바닥", "Worn Abandoned Hospital Linoleum Floor", ["worn-linoleum-floor", "리놀륨바닥", "폐병원바닥", "폐건물실내"]),
   biomeDef("hunter-gate", "hg", "crystal-cavern-floor", "수정 동굴 마석 암반 바닥", "Mana-Crystal Cavern Stone Floor", ["crystal-cavern-floor", "수정동굴바닥", "마석암반", "던전바닥"]),
   biomeDef("modern-campus", "mcmp", "lecture-wood-floor", "강의동 원목 마루 바닥", "University Lecture-Hall Wood Floor", ["lecture-wood-floor", "강의실바닥", "교실마루", "원목복도"]),
-  ...rpgTerrainCatalog.biomes.map((b) => biomeDef(b.world as ExpandedTerrainWorldSlug, b.pfx, b.slug, b.ko, b.en, b.aliases)),
+  ...rpgTerrainCatalog.biomes.map((b) => {
+    const ext = b as { alphaEdge?: boolean; terrainPriority?: number };
+    return biomeDef(b.world as ExpandedTerrainWorldSlug, b.pfx, b.slug, b.ko, b.en, b.aliases, true, Boolean(ext.alphaEdge), ext.terrainPriority);
+  }),
 ];
 
 export const WORLD_BRIDGE_SETS: readonly WorldBridgeSetDef[] = [

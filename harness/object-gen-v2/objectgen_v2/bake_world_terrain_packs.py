@@ -1396,6 +1396,12 @@ def _merge_rpg_manifest_specs() -> None:
             entry["climbable"] = True
         if item.get("extensibleHeight"):
             entry["extensibleHeight"] = True
+        if item.get("alphaEdge"):
+            entry["alphaEdge"] = True
+        if item.get("edgeStyle"):
+            entry["edgeStyle"] = str(item["edgeStyle"])
+        if item.get("terrainPriority") is not None:
+            entry["terrainPriority"] = int(item["terrainPriority"])
         lst.append(entry)
 
 
@@ -1503,9 +1509,12 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
     for cat_key, vkind, _mid, _role, _def_pass in blob_categories:
         for spec in cfg.get(cat_key, []):
             rdir = REPO_ROOT / spec["dir"]
-            ok, _m, errs = verify_terrain_pack_dir(rdir, kind=vkind, palette_path=_spec_pal_path(spec))
-            if not ok:
-                errors.append(f"{world_slug}/{vkind}/{spec['slug']}: {errs[:5]}")
+            is_alpha = bool(spec.get("alphaEdge", False))
+            allowed_pal = _spec_pal_set(spec) if is_alpha else None
+            if not is_alpha:
+                ok, _m, errs = verify_terrain_pack_dir(rdir, kind=vkind, palette_path=_spec_pal_path(spec))
+                if not ok:
+                    errors.append(f"{world_slug}/{vkind}/{spec['slug']}: {errs[:5]}")
             imgs = {}
             for fname in blob_files:
                 p = rdir / fname
@@ -1515,6 +1524,10 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 im = Image.open(p).convert("RGBA")
                 if im.size != (T, T):
                     errors.append(f"{p}: expected 16x16, got {im.size}")
+                if is_alpha and allowed_pal is not None:
+                    res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+                    if res.errors:
+                        errors.append(f"{p}: {'; '.join(res.errors)}")
                 imgs[fname] = im
             blob_loaded[cat_key][spec["slug"]] = imgs
 
@@ -2223,8 +2236,8 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
 
             vm = {str(m): canon_tids[canon_mask(m)] for m in range(256)}
             interior_4x4 = [var_tids[idx] for idx in INTERIOR_4X4_PATTERN]
-
-            new_autotiles.append({
+            is_alpha = bool(spec.get("alphaEdge", False))
+            at_entry: dict[str, Any] = {
                 "id": at_id,
                 "name": wname,
                 "neighborhood": 8,
@@ -2232,9 +2245,15 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 "connectTileIds": members,
                 "variantMap": vm,
                 "interiorVariants": [interior_4x4],
-                "layer": "lower",
+                "layer": "lowerOverlay" if is_alpha else "lower",
                 "edgeConnects": True,
-            })
+            }
+            if is_alpha:
+                at_entry["alphaEdge"] = True
+                if spec.get("terrainPriority") is not None:
+                    at_entry["terrainPriority"] = int(spec["terrainPriority"])
+
+            new_autotiles.append(at_entry)
             new_groups.append({
                 "id": tg_id,
                 "name": wname,
@@ -2243,7 +2262,11 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 "layerHome": "lower",
                 "tileIds": members,
                 "description": desc,
-                "placementRules": "1층(lower)에 칠하면 8방 47-블롭 경계와 4×4 내부 변주가 자동 연결된다.",
+                "placementRules": (
+                    "2층(lowerOverlay) 투명 알파 엣지 47-블롭. 어떤 1층 바닥 위에 칠해도 외곽이 투명하게 스며들며 8방 경계와 4×4 내부 변주가 자동 연결된다."
+                    if is_alpha
+                    else "1층(lower)에 칠하면 8방 47-블롭 경계와 4×4 내부 변주가 자동 연결된다."
+                ),
                 "source": "bundled-default",
                 "confidence": "high",
             })
@@ -2753,9 +2776,10 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             world_slug,
         )
         kw_str = " · ".join(spec["keywords"])
+        compat_str = "모든 H=2/H=3 평벽·절벽" if oh == 2 else "모든 H=3 확장 평벽·절벽"
         desc = (
             f"{oname_ko} ({spec['en']}) — 키워드: {kw_str}. "
-            f"투명 배경 상위 레이어(upper) {ow}×{oh} 조합형 벽면 오버레이({ov_kind}). 모든 H=2/H=3 평벽·절벽 위에 자유롭게 조합 가능."
+            f"투명 배경 상위 레이어(upper) {ow}×{oh} 조합형 벽면 오버레이({ov_kind}). {compat_str} 위에 자유롭게 조합 가능."
         )
         imgs = wall_overlay_loaded[slug]
         omap: dict[tuple[int, int], int] = {}
