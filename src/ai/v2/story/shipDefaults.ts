@@ -134,6 +134,12 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
   // UI 모습 한 벌은 HUD 구성 뒤에 — HUD 의 글꼴·판(껍질)을 그 구성 위에 입힌다. 열쇠는 게임 열쇠(조수 실행의 projectKey), 없으면 제목.
   applied.push(...fillUiLook(project, lookSeed || project.gameBlueprint?.title || project.meta.title || ""));
   applied.push(...fillDialogueContainer(project, story));
+  // 와이드 논리 해상도 기본 승격: 320×240(4:3 필러박스·380px대 협소 시야) 대신 640×360(16:9, 1280×720 정확히 2배 정수 배율, 40×22.5타일) 적용.
+  // 단, 저자가 명시적으로 playResolution을 지정했거나 포켓몬 휴대기 스킨 게임은 존중한다.
+  if (project.system.playResolution === undefined && project.system.battleUiStyle !== "pokemon") {
+    project.system.playResolution = { width: 640, height: 360 };
+    applied.push("논리 해상도 → 640×360 (16:9 와이드 · 1280×720 2× 정수 배율)");
+  }
   // 모델이 인맵 오프닝 컷신을 넣었거나 청사진 없이 맵을 지었는데 공장 출하 중세 왕국 오프닝이 그대로 남아 있으면 꺼서 현대/호러/SF 게임에 왕국 스틸이 새지 않게 한다.
   const opening = project.system.opening;
   if (opening?.enabled !== false && (isUntouchedDefaultOpening(opening, project.meta.title) || isUntouchedDefaultOpening(opening, "새 프로젝트"))) {

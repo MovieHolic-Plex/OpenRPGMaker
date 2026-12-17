@@ -20,7 +20,7 @@ import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import type { ItemId, Project, SkillId, SkillRecord } from "@/project/types";
 import { resolveTerms, type ResolvedTerms } from "@/project/terms";
 import { isCaptureTool } from "@/project/itemUsage";
-import { activeActor, predictSkillDamageFor } from "@/battle/battlePredict";
+import { activeActor, enemyWeaknesses, predictSkillDamageFor } from "@/battle/battlePredict";
 import { battleCommandsForActor, type RuntimeBattleCommand } from "@/battle/battleCommands";
 import { alreadyAppliedLabel, skillAddsNothingTo, skillAlreadyAppliedStateId } from "@/battle/battleSkillRedundancy";
 import { battleActorSkillFailure, battleSkillMpCostFor, battleSkillResource2Cost, battleSkillUseFailure, battleSkillUseFailureLabel, battlerSkillIdsWithGrants, comboActorIdsOf, comboParticipantsFromSnapshot, comboSkillIdsFor } from "@/battle/battleSkillUse";
@@ -1194,7 +1194,16 @@ function targetSelectionMenu(snapshot: BattleSnapshot, options: BattleCommandPan
     if (!target) continue;
     const peers = snapshot.targetSelection?.side === "actor" ? snapshot.actors : snapshot.enemies;
     const fullName = disambiguatedBattlerName(target, peers);
-    const button = commandButton(fullName, `battle-target-${target.id}`, "target", snapshot.targetSelection?.side !== "actor" && enemyHidesHp(store.getCurrent(), target.recordId) ? `${terms.hp} ???` : `${terms.hp} ${target.hp}/${target.maxHp}`, () => {
+    const currentProject = store.getCurrent();
+    const isEnemyTarget = snapshot.targetSelection?.side !== "actor";
+    const hpMeta = isEnemyTarget && enemyHidesHp(currentProject, target.recordId)
+      ? `${terms.hp} ???`
+      : `${terms.hp} ${target.hp}/${target.maxHp}`;
+    const targetWeaknesses = isEnemyTarget && !isEmeraldMonsterStyle(currentProject)
+      ? enemyWeaknesses(currentProject, target.recordId).slice(0, 2).map((w) => w.name)
+      : [];
+    const targetMeta = targetWeaknesses.length > 0 ? `${hpMeta} · 약점:${targetWeaknesses.join("/")}` : hpMeta;
+    const button = commandButton(fullName, `battle-target-${target.id}`, "target", targetMeta, () => {
       options.confirmTargetSelection(target.id);
     });
     // 순번은 별도 노드로 — 이름이 생략부호로 잘릴 때 식별 정보(1/2)가 마지막에 남아야 한다.

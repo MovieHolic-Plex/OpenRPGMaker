@@ -4,6 +4,7 @@ import { MONSTER_BATCH_TOOLS } from './monsterBatchTools';
 import { bindStreetToolLookup } from "./jpCityStreetTool";
 import { bindRegionToolLookup } from "./jpRegionTool";
 import { bindThemeToolLookup } from "./themeScenes";
+import { bindQuickGameToolLookup, QUICK_GAME_SCAFFOLD_TOOLS } from "./quickGameScaffoldTools";
 import { bindSpaceBlueprintToolLookup } from "@/editor/spacePresetCatalog";
 import { MAP_EMPTINESS_TOOLS } from "./mapEmptiness";
 import { OPENING_ANIMATIC_TOOLS } from "./openingAnimaticTools";
@@ -508,6 +509,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(OPENING_STAGE_TOOLS, "system"),
   ...withDomain(MUSIC_AUTHORING_TOOLS, 'system'),
   ...withDomain(GAME_SYSTEM_AUTHORING_TOOLS, 'system'),
+  ...withDomain(QUICK_GAME_SCAFFOLD_TOOLS, 'system'),
   ...withDomain(MONSTER_GAME_TOOLS, 'system'),
   ...withDomain(MONSTER_TOURNAMENT_TOOLS, 'system'),
   ...withDomain(MONSTER_BATCH_TOOLS, 'database'),
@@ -558,6 +560,7 @@ export function getTool(name: string): ToolDefinition | undefined {
 bindStreetToolLookup(getTool);
 bindRegionToolLookup(getTool);
 bindThemeToolLookup(getTool);
+bindQuickGameToolLookup(getTool);
 bindSpaceBlueprintToolLookup(getTool);
 bindJrpgVolumeToolLookup(getTool);
 bindRegionPlaceToolLookup(getTool);

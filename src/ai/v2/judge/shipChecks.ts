@@ -187,8 +187,12 @@ export function editorDefaultsLeft(project: Project): ShipBlocker[] {
     if (combatRows.length || gear.length) add("combat-leftovers", `전투가 없는 게임인데 전투 기본값이 남았다 — ${[...(combatRows.length ? [`ESC 메뉴 ${combatRows.join("·")}`] : []), ...(gear.length ? [`시작 장비 ${gear.join(", ")}`] : [])].join(" / ")}. configure_field_menu{preset:'story'} 로 메뉴를 이야기용으로, upsert_actor{id, initialEquipment:{}} 로 기본 무기·방어구를 뺀다(전투 없는 게임에 검·방패를 «되돌리지» 않는다).`, [...combatRows, ...gear].join(" | ").slice(0, 200));
   }
 
-  // 9c) 엔딩이 기본 그림을 깐다·지은 장비가 주인공에게 닿지 않았다 — qa(runGameCheck)와 같은 비교(project/defaultLeaks).
-  for (const leak of projectDefaultLeaks(project, { includeBlank: true })) if (leak.id === "start-gear" || (leak.id === "ending-bg" && !bareEndings.length)) add(leak.id, leak.message, leak.field);
+  // 9c) 타이틀·엔딩이 기본 그림(눈 마을)을 깐다·지은 장비가 주인공에게 닿지 않았다 — qa(runGameCheck)와 같은 비교(project/defaultLeaks).
+  for (const leak of projectDefaultLeaks(project, { includeBlank: true })) {
+    if (leak.id === "start-gear" || leak.id === "title-image" || (leak.id === "ending-bg" && !bareEndings.length)) {
+      add(leak.id, leak.message, leak.field);
+    }
+  }
 
   // 10) 자리표시 글
   const placeholders: string[] = [];
@@ -346,7 +350,64 @@ export function shipBlockers(project: Project, task: string, asked: ReadonlySet<
     message: `전투가 있는데(${sites.slice(0, 3).join(", ")}${sites.length > 3 ? ` 외 ${sites.length - 3}곳` : ""}) 여관·회복약·회복 기술·상점 회복약이 하나도 없어 깎인 HP 가 돌아오지 않는다 — build_blueprint_path 를 다시 부르면 시작 맵에 회복의 샘(전원 회복·저장)과 시작 회복약 3개를 넣고 목표 줄이 샘 자리를 가리킨다. 직접 고치려면 place_savepoint{mapId:시작 맵, heal:true} 와 set_session_start{inventory:{item_potion:3}}.`,
     evidence: `battleSites=${sites.length} healingSources=0`,
   }] : [];
-  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...endingsOnDefaultTitleArt(project), ...defaultPlaceLeaks(project, task), ...titleMismatch(project), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
+  // 필드 걷기 칩(사람 NPC) ↔ 전투 적 스프라이트(구미호·늑대·드래곤 등 비인간 짐승/요괴) 불일치 차단.
+  const BEAST_ART_RE = /(?:gumiho|wolf|fox|bear|boar|snake|dragon|kraken|golem|spider|slime|bat|crab|beetle|mantis|chimera|behemoth|yeti|troll|hound|basilisk|scarab|eel|jelly|moth|bird|rat|worm)/i;
+  const TRANSFORM_TEXT_RE = /(?:변신|정체|요괴|구미호|본모습|괴물|짐승|야수|소환|깨어|부활|transform|beast|monster|demon|fox)/iu;
+  const spriteMismatches: ShipBlocker[] = [];
+  const troopsMap = new Map(project.database.troops.map((t) => [t.id, t]));
+  const enemiesMap = new Map(project.database.enemies.map((e) => [e.id, e]));
+  for (const map of Object.values(project.maps)) {
+    for (const ev of map.events ?? []) {
+      for (const page of ev.pages ?? []) {
+        const g = (page as unknown as { graphic?: { transparent?: boolean; sprite?: { id?: string }; appearanceId?: string } }).graphic;
+        if (!g || g.transparent) continue;
+        const fieldArt = String(g.appearanceId ?? g.sprite?.id ?? "");
+        if (!fieldArt || BEAST_ART_RE.test(fieldArt) || /monster|slime|animal|creature|beast/i.test(fieldArt)) continue;
+        const pageStr = JSON.stringify(page.commands ?? []);
+        if (TRANSFORM_TEXT_RE.test(pageStr)) continue;
+        const battleIds = [...pageStr.matchAll(/"troopId":"([^"]+)"/g)].map((m) => m[1]!).filter(Boolean);
+        for (const troopId of battleIds) {
+          const troop = troopsMap.get(troopId);
+          if (!troop) continue;
+          const eIds = [...new Set([...(troop.members ?? []).map((m) => m.enemyId), ...(troop.enemyIds ?? [])])];
+          for (const eid of eIds) {
+            const enemy = enemiesMap.get(eid) as { id: string; name?: string; monsterResourceId?: string } | undefined;
+            const mArt = enemy?.monsterResourceId ?? "";
+            if (mArt && BEAST_ART_RE.test(mArt) && !TRANSFORM_TEXT_RE.test(enemy?.name ?? "")) {
+              spriteMismatches.push({
+                id: "field-battle-sprite-mismatch",
+                message: `「${map.name ?? map.id}」 이벤트 「${ev.name ?? ev.id}」는 필드에서 사람 NPC 칩(${fieldArt})으로 서 있는데, 전투 적 「${enemy?.name ?? eid}」의 스프라이트가 짐승/요괴(${mArt})로 불일치한다 — 인간형 적이면 인간형 전투 시트(예: fallen-commander·ghost-captain·baram-bandit 등)로 맞추고, 짐승/요괴면 필드 걷기 칩도 몬스터/동물 칩으로 맞춘다.`,
+                evidence: `${ev.id}:${fieldArt} -> ${eid}:${mArt}`,
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+  // 자리표시 일반 NPC 명칭("약방 NPC", "상점 NPC", "마을 NPC") 금지 — 화자/이벤트에 진짜 인명·직함을 부여하게 한다.
+  const GENERIC_NPC_RE = /\bNPC\b/i;
+  const genericNpcLabels: string[] = [];
+  for (const map of Object.values(project.maps)) {
+    for (const ev of map.events ?? []) {
+      const evName = String(ev.name ?? "").trim();
+      if (GENERIC_NPC_RE.test(evName)) genericNpcLabels.push(`이벤트 「${evName}」(${map.name ?? map.id})`);
+      for (const page of ev.pages ?? []) {
+        for (const cmd of page.commands ?? []) {
+          const sp = typeof (cmd as { speaker?: unknown }).speaker === "string" ? (cmd as { speaker: string }).speaker.trim() : "";
+          if (sp && GENERIC_NPC_RE.test(sp)) genericNpcLabels.push(`화자 「${sp}」(${map.name ?? map.id})`);
+        }
+      }
+    }
+  }
+  const genericNpcBlockers: ShipBlocker[] = genericNpcLabels.length
+    ? [{
+        id: "generic-npc-name",
+        message: `화자 또는 이벤트 이름에 자리표시 「NPC」가 그대로 노출됩니다(${[...new Set(genericNpcLabels)].slice(0, 4).join(" · ")}) — '약제사 마르타', '성당 사제'처럼 세계관에 맞는 고유한 인물 이름·직함으로 바꾸세요.`,
+        evidence: [...new Set(genericNpcLabels)].slice(0, 6).join(" | "),
+      }]
+    : [];
+  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...spriteMismatches.slice(0, 3), ...genericNpcBlockers, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...endingsOnDefaultTitleArt(project), ...defaultPlaceLeaks(project, task), ...titleMismatch(project), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
   // 첫 판 MVP 는 엔딩·결말을 만들지 않는다(2026-11-23 오너) — 엔딩 그림·맺음 글·엔딩 호출을 묻는 항목은 일감이 아니다.
   return endsAtMvp(project) ? all.filter((b) => !b.id.includes("ending")) : all;
 }

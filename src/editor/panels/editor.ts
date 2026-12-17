@@ -35,10 +35,8 @@ import { installLocationDrawModeGuard } from "@/editor/locationDrawMode";
 import { getMapEditHistoryState } from "@/editor/mapEditHistory";
 import { isObjectEditMode } from "@/editor/objectEditMode";
 import { bindMapSurfaceFocusHandoff } from "@/editor/mapSurfaceFocus";
-import { installEditorToolHook } from "@/editor/editorToolHook";
-import { cleanupProjectE2EBridge } from "@/editor/editorToolHook";
+import { afterEditCanvasFirstPaint } from "@/util/bootSettled";
 import { selectEditorMap } from "@/editor/mapSelection";
-import { renderAiChatPanel, teardownAiChatPanel } from "@/editor/panels/aiChatPanel";
 import { createAiSidebarWorkspace } from "@/editor/panels/aiSidebarWorkspace";
 import { mountFloatingMinimapHud } from "@/editor/panels/floatingMinimapHud";
 import { mountEditorMoodPreview } from "@/editor/editorMoodPreview";
@@ -56,13 +54,18 @@ import { mountCanvasCommandBar } from "@/editor/panels/canvasCommandBar";
 import { mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { ensureReliefSidePanel, mountReliefToolbar } from "@/editor/panels/reliefToolbar";
 import { mountWfcRegionPrompt } from "@/editor/panels/wfcPrompt";
-import {
-  closeTestPlayModal,
-  openRandomTroopBattleTestModal,
-  openSelectedEventTestModal,
-  openTestPlayModal,
-  openTroopBattleTestModal,
-} from "@/editor/panels/testPlayModal";
+let loadedCleanupProjectE2EBridge: (() => void) | null = null;
+let loadedTeardownAiChatPanel: (() => void) | null = null;
+let loadedTestPlayModalModule: typeof import("@/editor/panels/testPlayModal") | null = null;
+let testPlayModalLoadPromise: Promise<typeof import("@/editor/panels/testPlayModal")> | null = null;
+function loadTestPlayModal(): Promise<typeof import("@/editor/panels/testPlayModal")> {
+  if (loadedTestPlayModalModule) return Promise.resolve(loadedTestPlayModalModule);
+  testPlayModalLoadPromise ??= import("@/editor/panels/testPlayModal").then((mod) => {
+    loadedTestPlayModalModule = mod;
+    return mod;
+  });
+  return testPlayModalLoadPromise;
+}
 // 좌측 패널 본문(팔레트·맵 트리)은 이제 패널 레지스트리가 그린다 — 여기서 직접 import 하지 않는다.
 // 선택 타일만 바뀐 경우는 시트를 다시 그리지 않도록 팔레트가 활성 칸만 옮긴다.
 import { syncMountedEventSelection } from "@/editor/panels/eventEditor";
@@ -246,7 +249,16 @@ function bootEditCanvas(container: HTMLElement): void {
 
 export function renderEditor(main: HTMLElement): void {
   clearChildren(main);
-  installEditorToolHook(); // 헤드리스(Playwright) 에디터 조작용 window.__oprnEditorTool.
+  // 헤드리스(Playwright) 에디터 조작용 훅은 webdriver 환경에서 캔버스 첫 페인트 뒤 지연 적재한다 —
+  // 일반 사용자 부팅에 toolRegistry·storeTools·typescript 컴파일러(3.4s)가 실리지 않게 차단.
+  if (typeof navigator !== "undefined" && navigator.webdriver === true) {
+    afterEditCanvasFirstPaint(() => {
+      void import("@/editor/editorToolHook").then((mod) => {
+        loadedCleanupProjectE2EBridge = mod.cleanupProjectE2EBridge;
+        mod.installEditorToolHook();
+      }).catch(() => undefined);
+    });
+  }
 
   // 도크는 하나(입력줄 = float)다. 예전에는 glass/side/float 3분기가 첫 페인트부터
   // 클래스와 `--ai-chat-side-width` 를 갈라 잡았다 — side 가 사라지면서 캔버스는 항상
@@ -389,23 +401,37 @@ export function renderEditor(main: HTMLElement): void {
   aiDockRoot = aiDock;
   layout.append(aiSidebarWorkspace.root, leftResizer, canvasArea, aiDock);
   layout.classList.toggle("has-open-left-sidebar", !aiSidebarWorkspace.isCollapsed());
-  const aiPanel = renderAiChatPanel();
-  disposeAiSelectionContextStrip?.();
-  disposeAiSelectionContextStrip = mountAiSelectionContextStrip(aiPanel, canvasArea);
-  const syncAiDockCollapsed = (): void => {
-    aiDock.classList.toggle("is-collapsed", aiPanel.classList.contains("is-collapsed"));
-    layout.classList.toggle("is-assistant-open", !aiPanel.classList.contains("is-collapsed"));
-    applyLayout();
-    scheduleFitCanvas();
-  };
-  aiPanel.addEventListener("oprn:ai-panel-collapse", syncAiDockCollapsed);
-  aiDock.classList.toggle("is-collapsed", aiPanel.classList.contains("is-collapsed"));
-  layout.classList.toggle("is-assistant-open", !aiPanel.classList.contains("is-collapsed"));
-  // 조수 느낌표 버튼은 **캔버스 영역 안**에 놓는다. 오른쪽 아래는 팀 레일(84px)이 이미 쓰고
-  // 있는데, absolute 로 canvas-area 안에 두면 레일이 시작하는 곳에서 자동으로 끝나
-  // 겹침 계산이 필요 없다(실측 1440×1000: 레일 왼쪽 1357px, 버튼 오른쪽 1341px).
-  const suggestionPeek = aiPanel.querySelector<HTMLElement>(".ai-suggestion-peek");
-  if (suggestionPeek) canvasArea.append(suggestionPeek);
+  aiDock.classList.add("is-collapsed");
+  layout.classList.remove("is-assistant-open");
+  const mountEpoch = panelRefreshEpoch;
+  // 조수 패널(aiChatPanel -> workPlan -> toolRegistry -> storeTools -> typescript)을 첫 캔버스 페인트 뒤로
+  // 지연 마운트해 콜드 부트 스플래시 구간에서 4.5s+ JS 적재·파싱 병목을 완전 제거한다.
+  afterEditCanvasFirstPaint(() => {
+    void import("@/editor/panels/aiChatPanel").then((mod) => {
+      if (panelRefreshEpoch !== mountEpoch || aiDockRoot !== aiDock || !aiDock.isConnected) return;
+      loadedTeardownAiChatPanel = mod.teardownAiChatPanel;
+      const aiPanel = mod.renderAiChatPanel();
+      disposeAiSelectionContextStrip?.();
+      disposeAiSelectionContextStrip = mountAiSelectionContextStrip(aiPanel, canvasArea);
+      const syncAiDockCollapsed = (): void => {
+        aiDock.classList.toggle("is-collapsed", aiPanel.classList.contains("is-collapsed"));
+        layout.classList.toggle("is-assistant-open", !aiPanel.classList.contains("is-collapsed"));
+        applyLayout();
+        scheduleFitCanvas();
+      };
+      aiPanel.addEventListener("oprn:ai-panel-collapse", syncAiDockCollapsed);
+      aiDock.classList.toggle("is-collapsed", aiPanel.classList.contains("is-collapsed"));
+      layout.classList.toggle("is-assistant-open", !aiPanel.classList.contains("is-collapsed"));
+      const suggestionPeek = aiPanel.querySelector<HTMLElement>(".ai-suggestion-peek");
+      if (suggestionPeek) canvasArea.append(suggestionPeek);
+      aiChatPanelRoot = aiPanel;
+      mountAssistantOverlay();
+      applyLayout();
+      scheduleFitCanvas();
+    }).catch((error) => {
+      console.warn("[editor] 조수 패널 지연 마운트 실패:", error);
+    });
+  });
   main.append(layout, projectExportNodeElement());
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = null;
@@ -414,7 +440,7 @@ export function renderEditor(main: HTMLElement): void {
   phaserHost = phaserContainer;
   canvasToolbarRoot = canvasToolbar;
   chatFloatRoot = chatFloatHost;
-  aiChatPanelRoot = aiPanel;
+  aiChatPanelRoot = null;
   mapLockBannerRoot = mapLockBanner;
   authoringJourneyRoot = authoringJourney;
 
@@ -667,10 +693,10 @@ export function teardownEditor(): void {
   aiSidebarWorkspace?.dispose();
   aiSidebarWorkspace = null;
   teardownSidebarSurfaces();
-  teardownAiChatPanel();
+  loadedTeardownAiChatPanel?.();
   registerAiBootIntentTarget(null);
   clearPendingAiBootIntent();
-  cleanupProjectE2EBridge();
+  loadedCleanupProjectE2EBridge?.();
 
   unsubStore?.();
   unsubEditor?.();
@@ -704,7 +730,7 @@ export function teardownEditor(): void {
   window.removeEventListener(TEMPORARY_SESSION_EXPORTED_EVENT, paintPersistenceBanner);
   window.removeEventListener("oprn:test-play-window", onTestPlayWindowRequest);
   window.removeEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, onAuthoringTestBootSuccess);
-  closeTestPlayModal();
+  loadedTestPlayModalModule?.closeTestPlayModal();
   destroyGame();
   leftRoot = null;
   leftMapRoot = null;
@@ -1457,39 +1483,41 @@ let playRuntimeWarmupScheduled = false;
 function scheduleIdlePlayRuntimeWarmup(): void {
   if (playRuntimeWarmupScheduled || typeof window === "undefined") return;
   playRuntimeWarmupScheduled = true;
-  const run = (): void => {
-    void import("@/player/createPlayGame").then((m) => m.warmPlayGameRuntime()).catch(() => undefined);
-    void import("@/app/runtimeStyles").then((m) => m.preloadRuntimeStyles()).catch(() => undefined);
-  };
-  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-  if (typeof ric === "function") ric(run, { timeout: 2500 });
-  else if (typeof window.setTimeout === "function") window.setTimeout(run, 1200);
+  afterEditCanvasFirstPaint(() => {
+    const run = (): void => {
+      void import("@/player/createPlayGame").then((m) => m.warmPlayGameRuntime()).catch(() => undefined);
+      void import("@/app/runtimeStyles").then((m) => m.preloadRuntimeStyles()).catch(() => undefined);
+    };
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    if (typeof ric === "function") ric(run, { timeout: 2500 });
+    else if (typeof window.setTimeout === "function") window.setTimeout(run, 1200);
+  });
 }
 
 function onTestPlayWindowRequest(event: Event): void {
   const detail = event instanceof CustomEvent ? event.detail : undefined;
   if (isHereTestRequest(detail)) {
-    void openTestPlayModal({ mapId: detail.mapId, x: detail.x, y: detail.y });
+    void loadTestPlayModal().then((m) => m.openTestPlayModal({ mapId: detail.mapId, x: detail.x, y: detail.y }));
     return;
   }
   if (isMapTestRequest(detail)) {
     selectEditorMap(detail.mapId);
-    void openTestPlayModal();
+    void loadTestPlayModal().then((m) => m.openTestPlayModal());
     return;
   }
   if (isSelectedEventTestRequest(detail)) {
-    void openSelectedEventTestModal(detail.mapId, detail.eventId);
+    void loadTestPlayModal().then((m) => m.openSelectedEventTestModal(detail.mapId, detail.eventId));
     return;
   }
   if (isTroopBattleTestRequest(detail)) {
-    void openTroopBattleTestModal(detail.troopId);
+    void loadTestPlayModal().then((m) => m.openTroopBattleTestModal(detail.troopId));
     return;
   }
   if (isRandomBattleTestRequest(detail)) {
-    void openRandomTroopBattleTestModal();
+    void loadTestPlayModal().then((m) => m.openRandomTroopBattleTestModal());
     return;
   }
-  void openTestPlayModal();
+  void loadTestPlayModal().then((m) => m.openTestPlayModal());
 }
 
 function isHereTestRequest(value: unknown): value is { readonly kind: "here"; readonly mapId: string; readonly x: number; readonly y: number } {

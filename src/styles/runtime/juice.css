@@ -62,15 +62,15 @@
   animation: juice-menu-back-slide 160ms ease-out;
 }
 
-/* 열림 — 살짝 커지며 나타난다. */
+/* 열림 — 불투명도 깜빡임 없이 살짝 커지며 나타난다. */
 @keyframes juice-menu-open-pop {
-  0% { transform: scale(0.988); opacity: 0.82; }
+  0% { transform: scale(0.992); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
 
 .juice-menu-open,
 .juice-title-enter {
-  animation: juice-menu-open-pop 160ms ease-out;
+  animation: juice-menu-open-pop 110ms ease-out;
 }
 
 /*

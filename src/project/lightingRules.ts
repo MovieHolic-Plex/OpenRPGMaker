@@ -118,10 +118,13 @@ export function darkenChannel(channel: number, mask: number, alpha: number, blen
 }
 
 export function normalizeLightSource(value: LightSource): LightSource {
+  const rawRadius = Math.max(0, finiteOr(value.radius, 0));
+  // 광원 반경은 픽셀이 아니라 타일(칸) 단위다. 20을 넘는 큰 값(예: 100px 착각)은 타일로 환산해 화면 전체 백화를 막는다.
+  const radius = rawRadius > 20 ? Math.max(2, Math.min(12, Math.round(rawRadius / 16))) : rawRadius;
   return {
     id: value.id.trim() || "light",
     at: normalizeLightAnchor(value.at),
-    radius: Math.max(0, finiteOr(value.radius, 0)),
+    radius,
     ...(value.intensity !== undefined ? { intensity: clamp01(value.intensity) } : {}),
     ...(typeof value.color === "string" && value.color.trim() ? { color: value.color.trim() } : {}),
     ...(value.flicker === true ? { flicker: true } : {}),

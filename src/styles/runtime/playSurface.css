@@ -188,6 +188,12 @@
   min-height: min(var(--runtime-choice-panel-height, 26%), var(--play-visible-height));
   max-height: calc(var(--play-visible-height) - 8px);
 }
+.player-layout .play-stage > .dialogue-overlay:has(> .number-input-box.has-pad) {
+  bottom: auto;
+  min-height: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
 /* 고정 틀 선택지(dialogue.css 끝): 대사 상자와 같은 높이를 지키고, 선택지 칸만 그 위에 뜬다. */
 .player-layout .play-stage > .dialogue-overlay.choices-active.choices-framed.position-bottom,
 .player-layout .play-stage > .dialogue-overlay.choices-active.choices-framed.position-top {
@@ -580,14 +586,14 @@
    (에디터 core.part-1.css)이 없어서 무대 아래로 흘러 나갔고, 폰 세로 대사 독 옆에 첫 글자 「B」만 삐져나왔다(J33 실측). */
 .player-layout .play-stage > .runtime-overlay[data-testid="cutscene-skip-hint"] {
   position: absolute;
-  inset: calc(var(--play-crop-top, 0px) + 6px) calc(var(--play-crop-right, 0px) + 6px) auto auto;
+  inset: auto calc(var(--play-crop-right, 0px) + 8px) calc(var(--play-crop-bottom, 0px) + 6px) auto;
   display: block;
   padding: 2px 6px;
-  background: rgba(8, 10, 18, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 0;
-  color: rgba(255, 255, 255, 0.86);
-  font: 400 10px/12px var(--font-pixel-small);
+  background: rgba(8, 10, 18, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.68);
+  font: 400 9px/11px var(--font-pixel-small);
   font-synthesis: none;
   -webkit-font-smoothing: none;
   text-rendering: optimizeSpeed;
@@ -595,6 +601,11 @@
   cursor: pointer;
   white-space: nowrap;
   z-index: 39;
+  transition: opacity 150ms ease, background 150ms ease;
+}
+.player-layout .play-stage > .runtime-overlay[data-testid="cutscene-skip-hint"]:hover {
+  background: rgba(8, 10, 18, 0.72);
+  color: rgba(255, 255, 255, 0.94);
 }
 
 /* Show Picture 가 남기는 리소스 이름 배지는 검사용 표지다. 그림 자체는 picture-layer 가 그리므로 플레이 화면에는 띄우지 않는다. */

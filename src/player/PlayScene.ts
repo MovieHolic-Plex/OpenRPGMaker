@@ -1,3 +1,16 @@
+import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
+import { warmTransparentColorKeyBackground } from "@/assets/transparentColorKeyBackground";
+
+const PRELOADED_PARTY_FACE_IMAGES = new Map<string, HTMLImageElement>();
+
+function preloadPartyFaceImage(faceUrl: string): void {
+  if (typeof Image === "undefined" || PRELOADED_PARTY_FACE_IMAGES.has(faceUrl)) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = faceUrl;
+  PRELOADED_PARTY_FACE_IMAGES.set(faceUrl, img);
+  void img.decode?.().catch(() => undefined);
+}
 import { LOCALE_CHANGED_EVENT } from "@/i18n";
 import { RUNTIME_LOCALE_CHANGED_EVENT } from "@/player/runtimeUiStrings";
 import { syncSessionWithDeviceRecords } from "@/player/deviceRecords";
@@ -354,6 +367,15 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     // zoneFeedback 과 동일하게 update 에서 host 를 다시 해석해 붙인다.
     this.syncHandSlotChip();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
+    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트와 얼굴 초상화가 0ms 즉시 표시되도록 파티 이미지를 미리 워밍한다.
+    for (const actorId of this.session.partyActorIds) {
+      const sp = resolvePlayerSpriteResource(project, { ...this.session, vehicle: undefined, partyActorIds: [actorId] });
+      const spriteUrl = resolveAssetResourceUrl(sp.resourceId, { project });
+      if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
+      const actor = project.database.actors.find((entry) => entry.id === actorId);
+      const faceUrl = actor?.faceResourceId ? resolveAssetResourceUrl(actor.faceResourceId, { project }) : undefined;
+      if (faceUrl) preloadPartyFaceImage(faceUrl);
+    }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);
     this.tileX = this.session.x;
@@ -900,6 +922,15 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.input_.dropPendingEdgesOnNextUpdate();
     const project = store.getCurrent();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
+    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트와 얼굴 초상화가 0ms 즉시 표시되도록 파티 이미지를 미리 워밍한다.
+    for (const actorId of this.session.partyActorIds) {
+      const sp = resolvePlayerSpriteResource(project, { ...this.session, vehicle: undefined, partyActorIds: [actorId] });
+      const spriteUrl = resolveAssetResourceUrl(sp.resourceId, { project });
+      if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
+      const actor = project.database.actors.find((entry) => entry.id === actorId);
+      const faceUrl = actor?.faceResourceId ? resolveAssetResourceUrl(actor.faceResourceId, { project }) : undefined;
+      if (faceUrl) preloadPartyFaceImage(faceUrl);
+    }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);
     void this.syncMinimap();

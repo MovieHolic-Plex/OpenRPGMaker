@@ -15,6 +15,7 @@ export interface AiModelCatalogGroup {
  * 2026-11-04: 최신 우선으로 줄 세웠다. 끝의 둘(gpt-6-sol·gpt-5.6-sol)은 옛 모델이라 LEGACY_MODEL_IDS 에 있다. */
 const CODEX_MODELS: readonly string[] = [
   ASSISTANT_CHATGPT_MODEL,
+  "gpt-6.3-astra",
   "gpt-6.2-astra",
   "gpt-6.1-sol",
   "gpt-6-astra",
@@ -98,9 +99,9 @@ const PROVIDER_MODELS: Readonly<Record<string, readonly string[]>> = {
 /** 각 제공자에서 최신으로 치는 모델(2026-11-04 기준). 그 밖의 카탈로그 항목은 옛 모델이다. */
 const LATEST_MODEL_IDS: Readonly<Record<string, readonly string[]>> = {
   [ANTIGRAVITY_PROVIDER_ID]: ["gemini-4-argon", "gemini-3.8-flash"],
-  [CODEX_PROVIDER_ID]: [ASSISTANT_CHATGPT_MODEL, "gpt-6.2-astra", "gpt-6-astra", "gpt-6-luna"],
+  [CODEX_PROVIDER_ID]: [ASSISTANT_CHATGPT_MODEL, "gpt-6.3-astra", "gpt-6.2-astra", "gpt-6-astra", "gpt-6-luna"],
   anthropic: ANTHROPIC_MODELS,
-  "local-cli:codex": [ASSISTANT_CHATGPT_MODEL, "gpt-6.2-astra", "gpt-6-astra", "gpt-6-luna"],
+  "local-cli:codex": [ASSISTANT_CHATGPT_MODEL, "gpt-6.3-astra", "gpt-6.2-astra", "gpt-6-astra", "gpt-6-luna"],
   "local-cli:claude": ANTHROPIC_MODELS,
   "local-cli:agy": ["gemini-4-argon", "gemini-4-neon", "gemini-4-carbon", "gemini-4-hydrogen", "gemini-3.8-flash", "claude-sonnet-5-5", "claude-opus-5-5"],
 };

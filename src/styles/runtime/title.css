@@ -356,7 +356,7 @@
   padding: 5px 8px;
 }
 
-.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"]::after {
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"]:not([data-menu-style="plain"])::after {
   background: var(--oprn-title-menu-accent);
   content: "";
   height: 5px;
@@ -749,29 +749,29 @@
 /* ── 메뉴: 창 없는 글자 메뉴 (키아트 위에 떠 있는 형태) ────────────────────── */
 .player-layout.system-shell .rm-title-screen-editorial .rm-title-menu[data-menu-style="plain"],
 .rm-title-screen .rm-title-menu[data-menu-style="plain"] {
-  background: none;
+  background: radial-gradient(ellipse at center, rgb(6 8 16 / 74%) 0%, rgb(6 8 16 / 46%) 68%, transparent 100%);
   border: 0;
+  border-radius: 10px;
   box-shadow: none;
   gap: 3px;
-  padding: 0;
+  padding: 6px 18px 8px;
 }
 
 .player-layout.system-shell .rm-title-screen-editorial .rm-title-menu[data-menu-style="plain"] .rm-title-menu-button,
 .rm-title-screen .rm-title-menu[data-menu-style="plain"] .rm-title-menu-button {
   background: none;
   box-shadow: none;
-  color: rgb(226 232 240 / 78%);
   font-family: var(--font-pixel-small);
   font-size: 10px;
   font-synthesis: none;
   -webkit-font-smoothing: none;
   letter-spacing: 0.08em;
   text-rendering: optimizeSpeed;
-  padding: 1px 4px 1px 12px;
+  padding: 2px 6px 2px 12px;
   position: relative;
-  /* 1px 검은 테두리 + 넓은 그늘 — 밝은 키아트·빗줄기 위에서도 글자 획이 떨어져 보인다(장부 assembly #19·#21·#25). */
-  text-shadow: 1px 0 0 rgb(0 0 0 / 85%), -1px 0 0 rgb(0 0 0 / 85%), 0 1px 0 rgb(0 0 0 / 85%), 0 -1px 0 rgb(0 0 0 / 85%), 0 1px 3px rgb(0 0 0 / 90%), 0 0 10px rgb(0 0 0 / 75%);
-  color: rgb(236 240 246 / 92%);
+  /* 1px 검은 테두리 + 넓은 그늘 + 뒷배경 스크림 — 밝은 사막/설원/노을 키아트 위에서도 글자 획이 선명하게 읽힌다. */
+  text-shadow: 1px 0 0 rgb(0 0 0 / 92%), -1px 0 0 rgb(0 0 0 / 92%), 0 1px 0 rgb(0 0 0 / 92%), 0 -1px 0 rgb(0 0 0 / 92%), 0 2px 5px rgb(0 0 0 / 95%), 0 0 12px rgb(0 0 0 / 82%);
+  color: rgb(246 248 252 / 96%);
 }
 
 .player-layout.system-shell .rm-title-screen-editorial .rm-title-menu[data-menu-style="plain"] .rm-title-menu-button.selected,

@@ -516,7 +516,12 @@ function weatherCommandArg(value: unknown): Extract<Command, { kind: "setWeather
 }
 
 function weatherKindArg(value: unknown): WeatherKind {
-  if (value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog" || value === "meteor" || value === "petals") return value;
+  const raw = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (raw === "none" || raw === "rain" || raw === "storm" || raw === "snow" || raw === "fog" || raw === "meteor" || raw === "petals") return raw;
+  if (raw === "mist" || raw === "haze" || raw === "cloud") return "fog";
+  if (raw === "ash" || raw === "embers" || raw === "leaves" || raw === "blossom" || raw === "dust") return "petals";
+  if (raw === "drizzle" || raw === "shower") return "rain";
+  if (raw === "blizzard") return "snow";
   throw new ToolError("weather.kind는 none/rain/storm/snow/fog/meteor/petals 중 하나여야 합니다.", { code: "scene-mood-weather-kind" });
 }
 

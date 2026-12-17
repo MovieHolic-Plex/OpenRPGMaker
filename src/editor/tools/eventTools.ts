@@ -69,6 +69,8 @@ import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
 import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
+import { defaultActorFaceResourceId } from "@/project/actorFaceDefaults";
+import { reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { searchResources } from "@/assets/resourceSearch";
 import { pickNpcGraphic } from "@/assets/charsetQuery";
@@ -6123,6 +6125,7 @@ function resolveCutsceneActorTargets(map: GameMap, beats: readonly CutsceneBeat[
  * 판단한다 — 화자를 못 찾으면(나레이션·맵 밖 인물) 얼굴을 건드리지 않는다. 규칙은 reconcileFaceWithCharset.
  */
 function reconcileCutsceneSayFaces(project: Project, map: GameMap, beats: readonly CutsceneBeat[], warnings: string[]): CutsceneBeat[] {
+  const partySet = new Set(project.session?.partyActorIds ?? []);
   const lookOf = (speaker: string): { readonly id: string; readonly index: number } | undefined => {
     const events = map.events.filter((event) => event.name?.trim() === speaker || event.pages?.[0]?.name?.trim() === speaker);
     const actors = project.database.actors.filter((actor) => actor.name.trim() === speaker);
@@ -6133,13 +6136,42 @@ function reconcileCutsceneSayFaces(project: Project, map: GameMap, beats: readon
     if (!graphic?.sprite?.id || graphic.sprite.type !== "bundled") return undefined;
     return { id: graphic.sprite.id, index: decodeCharsetFrameIndex(graphic.pattern ?? 0).characterIndex };
   };
+  const autoFaceFor = (speaker: string): { readonly resourceId: string } | undefined => {
+    const actors = project.database.actors.filter((actor) => actor.name.trim() === speaker);
+    const partyMatch = actors.find((actor) => partySet.has(actor.id));
+    const actor = partyMatch ?? (actors.length === 1 ? actors[0] : undefined);
+    if (actor) {
+      const candidate = actor.faceResourceId ?? defaultActorFaceResourceId(actor);
+      if (candidate) {
+        const checked = actor.characterResourceId
+          ? reconcileFaceWithCharset(candidate, actor.characterResourceId, actor.characterIndex ?? 0).faceResourceId
+          : candidate;
+        if (checked) return { resourceId: checked };
+      }
+    }
+    const events = map.events.filter((event) => event.name?.trim() === speaker || event.pages?.[0]?.name?.trim() === speaker);
+    if (events.length === 1) {
+      const graphic = events[0]!.pages?.find((page) => page.graphic && !page.graphic.transparent)?.graphic;
+      if (graphic?.sprite?.id && graphic.sprite.type === "bundled") {
+        const mapped = reviewedFaceIdForCharset(graphic.sprite.id, decodeCharsetFrameIndex(graphic.pattern ?? 0).characterIndex);
+        if (mapped) return { resourceId: mapped };
+      }
+    }
+    return undefined;
+  };
   const fix = (items: readonly CutsceneBeat[]): CutsceneBeat[] => items.map((beat): CutsceneBeat => {
     if (beat.kind === "parallel") return { ...beat, beats: fix(beat.beats) };
-    if (beat.kind !== "say" || typeof beat.face?.resourceId !== "string" || !beat.speaker?.trim()) return beat;
-    const look = lookOf(beat.speaker.trim());
+    if (beat.kind !== "say" || !beat.speaker?.trim()) return beat;
+    const speaker = beat.speaker.trim();
+    if (beat.face === undefined) {
+      const resolved = autoFaceFor(speaker);
+      return resolved ? { ...beat, face: resolved } : beat;
+    }
+    if (typeof beat.face?.resourceId !== "string") return beat;
+    const look = lookOf(speaker);
     if (!look) return beat;
     const reconciled = reconcileFaceWithCharset(beat.face.resourceId, look.id, look.index);
-    if (reconciled.warning) warnings.push(`컷신 화자 '${beat.speaker.trim()}': ${reconciled.warning}`);
+    if (reconciled.warning) warnings.push(`컷신 화자 '${speaker}': ${reconciled.warning}`);
     if (reconciled.faceResourceId === beat.face.resourceId) return beat;
     const { face: _face, ...rest } = beat;
     return reconciled.faceResourceId === null ? rest : { ...beat, face: { ...beat.face, resourceId: reconciled.faceResourceId } };

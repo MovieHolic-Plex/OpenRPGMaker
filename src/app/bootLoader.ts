@@ -9,7 +9,7 @@
 //
 // 로더가 없는 환경(플레이어·테스트·두 번째 부팅)에서는 모든 호출이 마크만 새기고 아무것도 안 한다.
 
-import { markBootSettled } from "@/util/bootSettled";
+import { markBootSettled, markEditCanvasFirstPaint } from "@/util/bootSettled";
 import { bootMark } from "@/util/bootMarks";
 
 const BOOT_LOADER_ID = "oprn-boot-loader";
@@ -47,6 +47,7 @@ export function reportBootStage(stage: BootStage): void {
 export function failBootLoader(error: unknown, kind: BootFailureKind = "unknown"): void {
   bootMark(`failed-${kind}`);
   markBootSettled();
+  markEditCanvasFirstPaint();
   const loader = loaderElement();
   if (!loader || loader.dataset.leaving !== undefined) return;
   const detail = error instanceof Error ? `${error.message}${error.stack ? `\n${error.stack.split("\n").slice(1, 4).join("\n")}` : ""}` : String(error);

@@ -1,0 +1,231 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-galleon-4dir-v1-2026-12-16",
+  "owner": "4방향(동·서·북·남) 곡선 3/4 갤리온 선체·돛대 파츠 확장 (2026-12-16)",
+  "decidedAt": "2026-12-16",
+  "recordedBy": "Antigravity — 사용자 직접 지시 (배 방향 다양화, 2026-12-16)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "pirate-isles 잠금 팔레트(pv=0/av=0/blk=0) 기반 서향/북향/남향 곡선 3/4 갤리온 31파츠 (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "1c7e81af9e8c7b86bde65e87aead15543bc425e0ba21ea996b2e0ffae2a82901",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-stern-ne",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f5094e63b51de72402437ce46ea07acab502c3904e9753686cea6a53b29d42cb",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-stern-mid",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "6f4d33c0f8f9bdc0a84a9408afba0a38d8d95891795d983821ac58c21b0d2ee1",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-stern-se",
+      "width": 64,
+      "height": 96
+    },
+    {
+      "pixelSha256": "37fd495354f79c5c7ff8f315cb2eebc2965447f97e36aa0c8c8e325a7161a616",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-bow-north",
+      "width": 160,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6911caff5476cceae3327547cf7b327e1f4cc79dd0643a66d3e13cec076df72d",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-bow-prow",
+      "width": 160,
+      "height": 64
+    },
+    {
+      "pixelSha256": "32e56a8d4a63ad2697a3974ec236b677b222a2ce4a2eef2edf6eb392ee06eee4",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-bow-south",
+      "width": 128,
+      "height": 80
+    },
+    {
+      "pixelSha256": "1a3770bffb2a60960bd5c49a7df8f39c2ea33c3e86db599c3c1a3c4f84c0c1ba",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-w-bulk-n",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e64e8627d2dc78ddffda991827e49512bbef0f96caea69764b26e2959ce5857a",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-w-bulk-stairs",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5194fdcc07088141c449c931d84e66fc3ff0082f8dd687ebfb72c70e7e34f5a4",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-w-bulk-door",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e88eb73f6c9a292ebc0b5d5a6b8d406d58d86e42255d0f872922e930af28b71e",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-w-bulk-stairs-s",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2bd8dad148815131404f99ab27104ed9cdbfdb8327e389378eba1c9324198e90",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-w-bulk-s",
+      "width": 32,
+      "height": 80
+    },
+    {
+      "pixelSha256": "9da963b495b95ce56853cfd8541e7a032faaf90bc24f2ca5baa86c85baeb29e4",
+      "kind": "structure",
+      "label": "pirate_isles/pi-qd-w-helm",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c1223a186ee2cb617027b3a050ff36a47a53c99afaee02357fd6c1e18c0759be",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-mast",
+      "width": 96,
+      "height": 144
+    },
+    {
+      "pixelSha256": "004977a53d2abff108c24ed5e53d4737a7ce725b1745183ed93f0dbd5933f184",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-w-foremast",
+      "width": 64,
+      "height": 128
+    },
+    {
+      "pixelSha256": "4d26dcd2c31e16dc8e55e124d8be8bf8180453c90c75bdca12b48f11db96345c",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-v-deck-planks",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "36f4c52754014aeb732700456b124d80a15e7c6a33fdc5fde1855bd5c87f6461",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-v-rail-w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "072615f6f63dcb3091af34a154a2aa995354fd2d8acddf5e8493463cf7a16549",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-v-rail-e",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4d800b9d951a70d16d8ba64380fdad1b406206e4c2125296f7efcde7198b4757",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-v-qd-w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "650e11436957ed829762b815ee13da0bd1984a3de11ea1e1b1dfc86a95be7a30",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-v-qd-e",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3480cbe001f9c1aa3e2678f1e0678a642cf9e481e199eb8a2ab48f5d1d08f806",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-v-cannon-w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4c39f0d6897a39443c481c4d9ef397ba8c14d2ee5279f515cfa7e033fe9540d9",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-v-cannon-e",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ae6fedc0bec6d2c10ef252f3f9f639f2794fe81acd16a980f89553962cea3f98",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-n-bow",
+      "width": 256,
+      "height": 128
+    },
+    {
+      "pixelSha256": "193abe1d16da091762541c82607a2f30c0e7f7dade8a0583b436d22561291943",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-n-bulk",
+      "width": 256,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7e9feaa7be62dfc6c52c4d6c9e511c251f544e276768be9b538a4c8ede9825e7",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-n-stern",
+      "width": 256,
+      "height": 112
+    },
+    {
+      "pixelSha256": "4bbd64595790c176bcb1a8a5d68928c4f376624f981cfeefb10c73e4636e6f71",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-n-mast",
+      "width": 256,
+      "height": 128
+    },
+    {
+      "pixelSha256": "098086a10799afd569b7e5a897df29f72594346f480884aa34ac1d0929eedcc3",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-n-foremast",
+      "width": 256,
+      "height": 96
+    },
+    {
+      "pixelSha256": "69ed56fd4c84b21fd8853403bdfcad0c9e6499f469109781cd243e98b287d826",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-s-stern",
+      "width": 256,
+      "height": 80
+    },
+    {
+      "pixelSha256": "7ecb548f90b86cf5ecf72cb1747e82831ac6b4a50439b33d09e833413f0b1b5d",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-s-bulk",
+      "width": 256,
+      "height": 48
+    },
+    {
+      "pixelSha256": "37e74003969d7e3b37db8a49dd70b0f9f7b3b83a6e0148ed04b06e4bbd832f63",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-s-bow",
+      "width": 256,
+      "height": 144
+    },
+    {
+      "pixelSha256": "41744fc9638de1943fc05b6ed71103d9c28c1a55f80b40323b44c210b05a59b4",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-s-mast",
+      "width": 256,
+      "height": 128
+    },
+    {
+      "pixelSha256": "2b1fb73a4f3ceca76709a9b4cd977991034d0938059f60de8d6c5d568706c74d",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-s-foremast",
+      "width": 256,
+      "height": 96
+    }
+  ]
+}

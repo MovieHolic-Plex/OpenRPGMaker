@@ -1,4 +1,5 @@
 import { stateBadgeLabel } from "@/player/battleStatusLabel";
+import { isFieldBattleBackdrop } from "@/battle/battleBackdrop";
 import { enemyHidesHp } from "@/project/enemyHpVisibility";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
 import { STAT_STAGE_ABBREVIATIONS, STAT_STAGE_KEYS, STAT_STAGE_LABELS } from "@/battle/statStages";
@@ -179,7 +180,10 @@ function applyIdleAnimationToImage(image: HTMLImageElement, resourceId: string |
  * idle 스트립과 같은 방식으로 내용 이미지를 상자 밖으로 밀고 배경으로 3×3 칸을 그린다(27-retro-motion.css).
  * 칸 선택은 applyBattlerPose → retroPixelEnemyCell 이 맡는다. 대기 칸은 CSS 루프가 돈다.
  */
-function applyPixelEnemySheet(node: HTMLElement, image: HTMLImageElement, resourceId: string | undefined): void {
+const HUMANOID_MOB_SHEET_RE = /(?:pirate-deckhand|pirate-gunner|corsair|bandit|raider|soldier|guard|archer|assassin|knight|mage|wizard|sorcerer|warlock|witch|acolyte|apprentice|pupil|monk|priest|cleric|warden|scholar|alchemist|necromancer|cultist|thief|rogue|scout|sailor|mercenary|samurai|ronin|ninja|baram-bandit)/i;
+const BOSS_ENEMY_NAME_RE = /(?:boss|보스|우두머리|군주|대장|여왕|왕|수호자|마왕|드래곤|고룡|키메라|골렘|타이탄|선장|총독|사신|현자|마도사장)/iu;
+
+function applyPixelEnemySheet(node: HTMLElement, image: HTMLImageElement, resourceId: string | undefined, isBoss = false): void {
   // A project upload owns its pixels even when it reuses a bundled resource ID — unless that upload is
   // itself an authored 9-cell sheet portrait (도트 몬스터 공방), which animates exactly like a bundled sheet.
   const project = store.getCurrent();
@@ -193,7 +197,12 @@ function applyPixelEnemySheet(node: HTMLElement, image: HTMLImageElement, resour
   const previousDimensions = dimensions.map((key) => image.style.getPropertyValue(key));
   node.dataset.pixelEnemy = sheet.motion;
   node.dataset.pixelEnemyCell = String(cell);
-  for (const key of dimensions) image.style.setProperty(key, `${cell * 2}px`);
+  // 일반 인간형 잡몹(해적 척후병·산적·병사 등)이 24×32 아군에 비해 2.5배 거인으로 보이는 스케일 믹셀을 방지한다.
+  // 대형 보스·괴수(구미호·골렘·드래곤·크라켄)는 본래 cell * 2 위용을 그대로 유지한다.
+  const displayPx = !isBoss && cell >= 48 && HUMANOID_MOB_SHEET_RE.test(sheet.resourceId)
+    ? Math.round(cell * 1.42)
+    : cell * 2;
+  for (const key of dimensions) image.style.setProperty(key, `${displayPx}px`);
   image.dataset.pixelSheet = sheet.resourceId;
   // 16칸(4×4) 시트: 배경 400%, 대기 루프는 한 칸이 33.3% 인 키프레임(27-retro-motion.css). 3×3 은 표식 없음 = 예전 그대로.
   if (isExtendedPixelGrid(sheet.grid)) node.dataset.pixelGrid = sheet.grid;
@@ -312,7 +321,7 @@ function clearIdleAnimationOnSheetSprite(sprite: HTMLElement): void {
 }
 
 
-export function battleField(snapshot: BattleSnapshot): HTMLElement {
+export function battleField(snapshot: BattleSnapshot, options?: { readonly mapAmbient?: number }): HTMLElement {
   const field = document.createElement("div");
   field.className = "battle-field";
   field.dataset.testid = "battle-field";
@@ -335,6 +344,19 @@ export function battleField(snapshot: BattleSnapshot): HTMLElement {
   // 배경 겹(안개·구름·비 …)은 스킨과 무관하게 깐다 — 겹 배경 스킨에서도 지형 카메라 위(z 1)에 놓인다.
   const troop = project.database.troops.find((entry) => entry.id === snapshot.troopId);
   syncBattleBackdropLayers(field, troop?.backdropLayers, project);
+  // 황혼/야간 맵(defaultLighting.ambient < 0.72)에서 낮 전투 배경(battle-scenery-beach 등)으로 진입할 때
+  // 대낮 햇살로 튀는 분위기 단절을 막기 위해 맵 조명에 맞는 야간/황혼 색보정을 배경에만 자동 상속한다.
+  const ambient = options?.mapAmbient;
+  if (typeof ambient === "number" && Number.isFinite(ambient) && ambient < 0.72 && !isFieldBattleBackdrop(snapshot.backdropResourceId) && !(troop?.backdropLayers?.length)) {
+    const dim = Math.max(0.45, Math.min(0.85, ambient + 0.14));
+    backdrop.style.filter = `brightness(${dim.toFixed(2)}) saturate(0.82) contrast(1.06)`;
+    const scrim = document.createElement("div");
+    scrim.className = "battle-backdrop-ambient-scrim";
+    scrim.setAttribute("aria-hidden", "true");
+    const alpha = Math.max(0.18, Math.min(0.48, (0.76 - ambient) * 0.85));
+    scrim.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg, rgba(10,16,38,${alpha.toFixed(2)}) 0%, rgba(16,24,54,${(alpha * 0.72).toFixed(2)}) 100%);`;
+    field.insertBefore(scrim, backdrop.nextSibling);
+  }
   return field;
 }
 
@@ -1235,8 +1257,10 @@ function showDamageFeedback(field: HTMLElement, feedback: DamageFeedback): void 
         // zoom 1.33 에서 큰 적 머리 위 숫자가 배너 뒤로 잘렸다).
         const layerScale = layer.offsetHeight > 0 ? layerRect.height / layer.offsetHeight : 1;
         // 꼬리표(「약점 발견!」·「치명타!」)가 붙으면 숫자가 두 줄(높이 ~55px)이라 튀는 정점이 ~1.4배 위다 — 한 줄 기준 64 로는 윗줄이 걸렸다.
-        const lines = popup.querySelector(".battle-damage-popup-tag") ? 84 : 64;
-        const clearance = lines * layerScale * (POP_SCALE[anchor.dataset.hitIntensity ?? ""] ?? 1);
+        // 치명타 팝업(.battle-damage-popup-critical)은 자체 폰트 확대 + 바운스 정점이 높아 114px 여유를 확보해 상단 배너 잘림을 방지한다.
+        const hasTag = Boolean(popup.querySelector(".battle-damage-popup-tag"));
+        const lines = feedback.critical ? 114 : hasTag ? 92 : 68;
+        const clearance = lines * layerScale * Math.max(1, POP_SCALE[anchor.dataset.hitIntensity ?? ""] ?? 1);
         topPx = Math.max(topPx, bannerRect.bottom - layerRect.top + clearance);
       }
       if (topPx > headTopPx) popup.dataset.underBanner = "true";
@@ -1533,7 +1557,9 @@ function enemyButton(
     image.style.setProperty("--breathe-delay", `-${index * 730}ms`);
     // 도트 측면 전투: 도트 시트가 있는 적은 시트 칸으로 그린다(대기 루프·예비동작·돌진·착탄·피격·녹음).
     // src 는 원본 그대로 두고 배경으로 칸을 그린다 — 시트를 못 읽으면 표시를 걷어 원본이 다시 보인다.
-    if (activeSkin().motionStyle === "retro") applyPixelEnemySheet(enemyNode, image, resourceId);
+    const enemyRecord = store.getCurrent().database.enemies.find((entry) => entry.id === enemy.recordId);
+    const isBossEnemy = enemyRecord?.role === "boss" || BOSS_ENEMY_NAME_RE.test(`${enemy.recordId} ${enemy.name}`);
+    if (activeSkin().motionStyle === "retro") applyPixelEnemySheet(enemyNode, image, resourceId, isBossEnemy);
     // 도트 시트가 없는 적은 대기 스트립이 등록돼 있으면 그것으로 숨쉰다(몬스터 수집 하네스 번들 종 그림). 미등록이면 아무 일도 없다.
     if (!image.dataset.pixelSheet) applyIdleAnimationToImage(image, resourceId);
     enemyNode.append(image);
@@ -1547,10 +1573,11 @@ function enemyButton(
   // 이름·순번·상태·HP 는 스프라이트 **아래에 겹쳐** 놓는다(.battle-enemy-chrome 이 절대 배치).
   // 흐름에 두면 HUD 를 펼칠 때 노드 높이가 변하고, 그 높이로 스프라이트 top 을 보정하던
   // 옛 코드(alignEnemyFeetToAuthoredY) 때문에 몬스터가 눈에 보이게 튀었다.
+  const weaknesses = enemyWeaknessRow(enemy);
   if (enemyIconsOutsideChrome()) {
-    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), enemyHpHud(enemy)), statusIconCluster(enemy));
+    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), enemyHpHud(enemy), ...(weaknesses ? [weaknesses] : [])), statusIconCluster(enemy));
   } else {
-    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), statusIconCluster(enemy), enemyHpHud(enemy)));
+    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), statusIconCluster(enemy), enemyHpHud(enemy), ...(weaknesses ? [weaknesses] : [])));
   }
   if (snapshot.targetSelection?.side === "enemy" && snapshot.targetSelection.selectedTargetId === enemy.id) {
     const brackets = document.createElement("span");
@@ -1592,6 +1619,11 @@ function enemyIndexBadge(index: number): HTMLElement {
   badge.setAttribute("aria-hidden", "true");
   badge.textContent = String(index + 1);
   return badge;
+}
+
+function enemyWeaknessRow(_enemy: BattleBattlerSnapshot): HTMLElement | null {
+  // 적 약점을 HP바 아래 상시 노출하지 않는다(고전 FF6식 클린 HUD — 약점은 실제 속성 공격/간파로 체감).
+  return null;
 }
 
 function enemyHpHud(enemy: BattleBattlerSnapshot): HTMLElement {

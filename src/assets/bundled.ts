@@ -385,7 +385,7 @@ export function findBundledImageAsset(textureKey: string): BundledImageAsset | u
 
 const RAW_CHARSET_TEXTURE_SUFFIX = "__raw";
 export function loadBundledAssets(scene: { readonly load: Pick<Phaser.Loader.LoaderPlugin, "image" | "on"> }, project?: Project, options: { readonly onlyMapTilesets?: boolean } = {}): void {
-  const usedTextures = project ? projectBundledTextureKeys(project) : null;
+  const usedTextures = project ? projectBundledTextureKeys(project, { skipActorPoses: options.onlyMapTilesets }) : null;
   loadUploadedTilesets(scene, project, options);
   loadUploadedEventSprites(scene, project, project ? collectPlayReferencedStrings(project) : undefined);
   markChipsetTextureKey(TEX_TILESET, bundledChipsetTileSize(TEX_TILESET));
@@ -460,8 +460,8 @@ export function loadBundledAssets(scene: { readonly load: Pick<Phaser.Loader.Loa
   });
 }
 
-export function registerBundledFrames(scene: Phaser.Scene, project?: Project): void {
-  const usedTextures = project ? projectBundledTextureKeys(project) : null;
+export function registerBundledFrames(scene: Phaser.Scene, project?: Project, options: { readonly onlyMapTilesets?: boolean } = {}): void {
+  const usedTextures = project ? projectBundledTextureKeys(project, { skipActorPoses: options.onlyMapTilesets }) : null;
   if (!scene.textures.exists(TEX_TILESET)) {
     console.error(
       `[assets] ${TEX_TILESET} 가 로드되지 않았습니다. 에셋 파일을 확인하세요.`
@@ -1121,7 +1121,7 @@ export function ensureBundledProjectTextures(
   scene: Phaser.Scene,
   project: Project,
   onRegistered?: () => void,
-  options?: { readonly onlyChipsetKeys?: readonly string[] }
+  options?: { readonly onlyChipsetKeys?: readonly string[]; readonly skipActorPoses?: boolean }
 ): void {
   const onlyKeys = options?.onlyChipsetKeys;
   const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
@@ -1161,7 +1161,7 @@ export function ensureBundledProjectTextures(
       onRegistered?.();
     }
   } else {
-  const used = projectBundledTextureKeys(project);
+  const used = projectBundledTextureKeys(project, { skipActorPoses: options?.skipActorPoses });
   const syncRegisteredKeys = new Set<string>();
 
   for (const asset of [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS]) {
@@ -1491,9 +1491,22 @@ function uploadedSourceHeight(source: HTMLImageElement | HTMLCanvasElement): num
 }
 
 const bundledTextureKeyCache = new WeakMap<Project, Set<string>>();
+const bundledTextureKeyNoPoseCache = new WeakMap<Project, Set<string>>();
 
-function projectBundledTextureKeys(project: Project): Set<string> {
-  const cached = bundledTextureKeyCache.get(project);
+function reachableActorIdSet(project: Project, nonActorStrings: ReadonlySet<string>): Set<string> {
+  const ids = new Set<string>();
+  for (const id of project.session?.partyActorIds ?? []) ids.add(id);
+  const lead = project.database.actors?.[0]?.id;
+  if (lead) ids.add(lead);
+  for (const actor of project.database.actors ?? []) {
+    if (nonActorStrings.has(actor.id)) ids.add(actor.id);
+  }
+  return ids;
+}
+
+function projectBundledTextureKeys(project: Project, options: { readonly skipActorPoses?: boolean } = {}): Set<string> {
+  const cache = options.skipActorPoses ? bundledTextureKeyNoPoseCache : bundledTextureKeyCache;
+  const cached = cache.get(project);
   if (cached) return cached;
   const strings = collectPlayReferencedStrings(project);
   const keys = new Set<string>([TEX_TILESET, TEX_DIALOGUE_FRAME]);
@@ -1518,10 +1531,13 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   for (const asset of [...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
-  // Actor1(0~7) 파티 인물을 쓰는 프로젝트는 해당 인물의 런타임 자동 포즈(액션 전투·점프·밀기·빙판 슬라이드) 시트를 함께 적재한다.
-  if (keys.has("tex_easyrpg_charset_actor1")) {
-    const actor1Indices = new Set<number>([0]);
+  // Actor1(0~7) 파티 인물을 쓰는 프로젝트는 실제 파티·맵 이벤트에서 쓰이는 인물만 런타임 자동 포즈 시트를 적재한다.
+  // 136명 기본 DB 전체를 순회해 32장 미사용 포즈 시트를 부팅에 싣던 병목을 제거하고, 맵 에디터(skipActorPoses)는 포즈 시트를 건너뛴다.
+  if (!options.skipActorPoses && keys.has("tex_easyrpg_charset_actor1")) {
+    const reachableActors = reachableActorIdSet(project, strings);
+    const actor1Indices = new Set<number>();
     for (const actor of project.database.actors ?? []) {
+      if (!reachableActors.has(actor.id)) continue;
       const resId = actor.characterResourceId;
       if (!resId || resId === "easyrpg-charset-actor1" || resId === "tex_easyrpg_charset_actor1") {
         actor1Indices.add(actor.characterIndex ?? 0);
@@ -1544,6 +1560,7 @@ function projectBundledTextureKeys(project: Project): Set<string> {
         }
       }
     }
+    if (actor1Indices.size === 0) actor1Indices.add(0);
     for (const idx of actor1Indices) {
       const sheets = actor1PoseSheetsForIndex(idx);
       if (!sheets) continue;
@@ -1603,7 +1620,7 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   // Rock/gem charset + tree chipset frames are hardcoded by the placeable overlay renderer,
   // so they are not always present as project strings even when rocks/trees exist in session.
   for (const textureKey of PLACEABLE_OVERLAY_TEXTURE_KEYS) keys.add(textureKey);
-  bundledTextureKeyCache.set(project, keys);
+  cache.set(project, keys);
   return keys;
 }
 
@@ -1839,7 +1856,14 @@ function collectProjectStrings(value: unknown, out: Set<string>, parentKey = "")
  */
 export function collectPlayReferencedStrings(project: Project): Set<string> {
   const strings = new Set<string>();
-  collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, strings);
+  // 기본 DB 136명 전체 배우를 무조건 순회하면 미사용 캐릭셋 15종+포즈 시트 32장이 부팅에 전부 실린다.
+  // 파티·맵 이벤트·공통 이벤트·트룹·시스템 등에서 실제 도달 가능한 배우만 문자열 수집에 포함한다.
+  const dbWithoutActors = project.database ? { ...project.database, actors: [] } : project.database;
+  collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {}, database: dbWithoutActors }, strings);
+  const reachableActors = reachableActorIdSet(project, strings);
+  for (const actor of project.database?.actors ?? []) {
+    if (reachableActors.has(actor.id)) collectProjectStrings(actor, strings, "actors");
+  }
   for (const id of Object.keys(project.tilesets)) {
     if (!strings.has(id)) continue;
     const tileset = project.tilesets[id];

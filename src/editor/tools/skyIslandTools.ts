@@ -11,6 +11,7 @@ import { extractTreeNode, insertTreeNode } from "@/project/mapTree";
 import { SKY_MIN_SIZE, composeSkyIsland, skyPaletteFromTileset, type SkyComposeStyle, type SkyRoomFurnishSpec } from "@/project/skyIslandComposer";
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
 import { requireMap } from "./mapHelpers";
+import { resolveComposerSeed } from "./composerSeed";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 type Cell = { readonly x: number; readonly y: number };
@@ -107,7 +108,7 @@ export const COMPOSE_SKY_ISLAND_MAP_TOOL: ToolDefinition = {
     if (W < min.w || H < min.h) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${style} 는 ${min.w}×${min.h} 이상이어야 한다. resize_map 한 뒤 부른다`, { code: "map-too-small", mapId });
     const outEvents = (map.events ?? []).filter((e) => e.x >= W || e.y >= H);
     if (outEvents.length) throw new ToolError(`맵을 ${W}×${H} 로 맞추면 이벤트 ${outEvents.length}개가 밖으로 나간다 — 먼저 옮긴다`, { code: "events-out-of-bounds", mapId });
-    const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 0;
+    const seed = resolveComposerSeed(draft, map, args.seed, style);
     const rawFurnish = args.furnish && typeof args.furnish === "object" ? (args.furnish as Record<string, unknown>) : undefined;
     const furnish: SkyRoomFurnishSpec | undefined = rawFurnish
       ? {

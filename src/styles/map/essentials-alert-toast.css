@@ -16,7 +16,8 @@
   body.has-assistant-open .canvas-essentials-host {
     bottom: auto;
     right: 420px;
-    top: 14px;
+    /* 상단 중앙 .toast-stack(viewport top: 64px ≈ 캔버스 top: 12..48px)과 겹치지 않도록 64px 아래로 비킨다. */
+    top: 64px;
   }
 }
 

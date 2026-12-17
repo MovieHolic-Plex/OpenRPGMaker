@@ -481,10 +481,11 @@ export function createPlayerStatusMenuController(options: PlayerStatusMenuContro
         ...(liveStageRes ? { stageResolution: liveStageRes } : {}),
       });
     panel.dataset.detailState = detailStateKey();
-    const changedPage = currentMenu()?.dataset.detailState !== panel.dataset.detailState;
+    const prevMenu = currentMenu();
+    const changedPage = prevMenu !== null && prevMenu.dataset.detailState !== panel.dataset.detailState;
     const live = replaceMenu(panel);
     attachPluginMenuTabs(live, project, session, viewport);
-    if (changedPage && currentMenu()) animateStatusMenuPage(live);
+    if (changedPage) animateStatusMenuPage(live);
     // 새로 그린 패널이다. 저장된 스크롤이 있으면 아래에서 그대로 되돌리고, 없으면 목록이 맨 위라 첫 행은 이미
     // 보인다 — 어느 쪽이든 scrollIntoView 로 방금 만든 DOM 의 레이아웃을 강제할 이유가 없다(메뉴 첫 개방 83ms,
     // 브라우저 실측). 저장된 스크롤이 없는데 선택이 첫 행이 아니면(되돌아온 커서) 그때만 스크롤한다.

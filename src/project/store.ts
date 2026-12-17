@@ -35,7 +35,7 @@ import { committedEventView, eventWithoutDraft, projectViewWithoutEventDrafts, p
 import { forgetTrustedSharedEntries, jsonContentDigest, primeSharedEntryDigests, shareContentDigests, sharedEntryDigest, trustSharedProjectEntries, withContentDigestEpoch, withTrustedSharedEntries, type ContentDigestEpoch } from "./persistence/core/contentDigest";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "./defaults/lazyDefaultTilesets";
 import { isPendingLazyTileset } from "./bundledTilesetLazy";
-import { afterBootSettled } from "@/util/bootSettled";
+import { afterEditCanvasFirstPaint } from "@/util/bootSettled";
 import { yieldToIdleSlice, yieldToTask } from "@/util/yieldToTask";
 import { applyCleanedProjection, cloneCommandContainersForMove, projectWithEventRevision, cloneProjectForUpdate, cloneProjectSharingReferenceDocuments, finishProjectUpdate, trustStoreOwnedEntries } from "./projectClone";
 import { assertCanonicalReplacement, ProjectRoutingError } from "./spatial/saveRouting";
@@ -455,7 +455,7 @@ class ProjectStore {
         const pending = { lineage: this.contentLineage, promise: null, failed: undefined };
         this.deferredBootNormalization = pending;
         bootMark("project-normalization-deferred");
-        afterBootSettled(() => { void this.whenBootNormalized().catch(() => undefined); });
+        afterEditCanvasFirstPaint(() => { void this.whenBootNormalized().catch(() => undefined); });
       } else {
         await this.normalizeCurrentProject({ persistIfChanged: false });
       }
@@ -1434,7 +1434,7 @@ class ProjectStore {
       }
     };
     // 첫 화면 뒤에 시작한다 — requestIdleCallback 의 3초 상한이 부팅 중에도 이 일을 끼워 넣어 첫 화면을 3~5초 늦췄다(src/util/bootSettled.ts).
-    afterBootSettled(() => scheduleIdleWork(() => { void warm(); }));
+    afterEditCanvasFirstPaint(() => scheduleIdleWork(() => { void warm(); }));
     return baseline;
   }
 

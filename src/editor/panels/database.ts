@@ -1,4 +1,6 @@
 import { renderGrowthTreeTab } from "@/editor/panels/growthTree/studio";
+import { pendingLazyBundledTilesetIds } from "@/project/bundledTilesetDiff";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import type { DatabaseCollection } from "@/editor/databaseActions";
 import { renderCommonEventsTab } from "@/editor/panels/databaseCommonEventViews";
 import { renderSchedulesTab } from "@/editor/panels/databaseScheduleView";
@@ -948,11 +950,16 @@ function databaseTabCount(tab: DatabaseTab): number | null {
       return project.world?.entities.length ?? 0;
     case "bestiary":
       return bestiaryEntryCount(project);
-    case "structureKits":
-      return Object.values(project.tilesets).reduce(
-        (sum, tileset) => sum + (tileset.structureKits?.length ?? 0),
-        0,
-      );
+    case "structureKits": {
+      const hasPendingDefaults = hasPendingDefaultTilesets(project.tilesets);
+      const pendingLazyIds = new Set(pendingLazyBundledTilesetIds(project.tilesets));
+      let total = 0;
+      for (const id of Object.keys(project.tilesets)) {
+        if ((hasPendingDefaults && pendingDefaultTilesetBuilder(project.tilesets, id)) || pendingLazyIds.has(id)) continue;
+        total += project.tilesets[id]?.structureKits?.length ?? 0;
+      }
+      return total;
+    }
     default:
       return null;
   }

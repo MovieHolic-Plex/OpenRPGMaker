@@ -69,6 +69,8 @@ export type RuntimeDebugHook = {
   startTroopBattle?: (troopId: string) => void;
   /** 현재 맵의 특정 이벤트를 즉시 실행한다. */
   runEvent?: (eventId: string) => void;
+  /** 저작된 엔딩 화면을 QA 검증용으로 즉시 표시한다(endingId 생략 시 첫 번째 엔딩). */
+  showEnding?: (endingId?: string) => boolean;
   /**
    * 몬스터 파티의 지금 HP/최대 HP(라이브 세션) — readState 는 동기화 시점 사본이라 전투 직후엔 낡았다.
    * battleStamp = 마지막 전투 보고 표식 — 전투가 세션에 결과(HP·경험치)를 되쓴 뒤에 바뀐다(전투 화면이 사라진 직후는 아직 아니다).
@@ -447,6 +449,17 @@ export function installPlaySceneTestHooks(
       const host = scene as unknown as Partial<PlaySceneContext>;
       if (!eventId || typeof host.runEvent !== "function") return;
       void host.runEvent(eventId);
+    },
+    showEnding: (endingId) => {
+      const host = scene as unknown as Partial<PlaySceneContext>;
+      if (typeof host.showEndingScreen !== "function") return false;
+      const endings = store.getCurrent().endings ?? [];
+      const chosen = (endingId ? endings.find((e) => e.id === endingId) : undefined) ?? endings[0];
+      if (!chosen) return false;
+      const firstText = chosen.epilogue?.find((step) => step.kind === "text");
+      const fallbackMessage = firstText && firstText.kind === "text" && typeof firstText.text === "string" ? firstText.text : "";
+      host.showEndingScreen(chosen.name, fallbackMessage, chosen.presentation, chosen.id, chosen.continueTo, false);
+      return true;
     },
     monsterPartyHp: () => {
       const session = getSession(), project = store.getCurrent();

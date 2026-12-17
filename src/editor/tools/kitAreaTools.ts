@@ -44,7 +44,7 @@ export const KIT_AREA_TOOLS: readonly ToolDefinition[] = [{
     + "region(사용자가 말한 쪽)을 주면 그 구역 안에서만 찾고 구역 사각형(regionRect)과 맨땅 비율도 돌려준다. 채우기는 furnish_outdoor_area 에 같은 region 을 주면 된다.",
   parameters: { type: "object", properties: {
     mapId: { type: "string" },
-    limit: { type: "integer", minimum: 1, maximum: 8 },
+    limit: { type: "integer", minimum: 1, maximum: 50 },
     region: { type: "string", enum: [...REGIONS], description: "all|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right|center (기본 all)" },
     area: { ...RECT_SCHEMA, description: "{x,y,w,h} 찾을 정확한 사각형(선택 영역 등). 주면 region 대신 이 사각형 안에서만 찾는다." },
   }, required: ["mapId"], additionalProperties: false },
@@ -59,7 +59,8 @@ export const KIT_AREA_TOOLS: readonly ToolDefinition[] = [{
     const region = (REGIONS as readonly string[]).includes(String(args.region)) ? args.region as Region : "all";
     const zone = given ?? regionRect(map, region);
     const scopedZone = given !== undefined || region !== "all";
-    const areas = findEmptyGround(project, map, Number.isInteger(args.limit) ? Number(args.limit) : 4, 6, scopedZone ? zone : undefined);
+    const clampedLimit = Number.isInteger(args.limit) ? Math.max(1, Math.min(16, Number(args.limit))) : 4;
+    const areas = findEmptyGround(project, map, clampedLimit, 6, scopedZone ? zone : undefined);
     const bare = measureBareGround(project, map, zone);
     const head = `${map.name}${!scopedZone ? "" : ` ${given ? "area" : region} (${zone.x},${zone.y}) ${zone.w}×${zone.h}`} 맨땅 ${Math.round(bare.bareShare * 100)}%`;
     // 이름표를 모르는 칩셋(OPEN_GROUND)이면 그 칩셋의 야외 소품 이름을 같이 준다 — furnish_outdoor_area 의 props 로 고를 수 있게.

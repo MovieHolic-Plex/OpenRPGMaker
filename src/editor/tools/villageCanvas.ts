@@ -8,7 +8,7 @@ import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { autotileEditTriggersGroup, autotileLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
 import { tilesetStand } from "@/assets/tilesetStands";
 import { activeTilesetLook, lookKit } from "@/project/kitLook";
-import { compactMapLayers, layerTileAt, setLayerTileAt } from "@/project/mapLayers";
+import { compactMapLayers, layerTileAt, setLayerTileAt, setShadowAt, shadowAt } from "@/project/mapLayers";
 import { addMapLocation } from "@/project/mapNamedLocations";
 import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
 import { BEODEUL_BIOME_PRESETS, projectTilesetLook, resolvePerMapTilesetLook, withTilesetLookView } from "@/project/tilesetLook";
@@ -103,8 +103,9 @@ export interface CanvasForest {
 }
 
 export interface CanvasScatter {
-  /** 섞어 놓을 나무·덤불·꽃·바위 키트 id 목록. */
-  readonly kitIds: readonly string[];
+  /** 섞어 놓을 나무·덤불·꽃·바위 키트 id 목록 (단일 kitId 별칭도 허용). */
+  readonly kitIds?: readonly string[];
+  readonly kitId?: string;
   /** 'border'=맵 외곽 방풍림/수풀 마감 · 'rects'=지정 영역 · 'all'=맵 전체 빈 잔디. */
   readonly region?: "border" | "rects" | "all";
   /** region:'border' 일 때 외곽 깊이(칸, 기본 4). */
@@ -357,8 +358,8 @@ export const VILLAGE_CANVAS_SCHEMA = {
     mode: { type: "string", enum: ["replace", "patch"], description: "replace (default): build fresh map; patch: preserve existing map & events and layer surfaces/lines/buildings/stamps on top" },
     name: { type: "string" },
     tilesetId: { type: "string", description: "chipset id (inferred from spec.style or target map if omitted)" },
-    width: { type: "integer", description: "map width in tiles (20–80; typical 44–54 villages, 56–64 large walled capitals/ports; optional in patch mode)" },
-    height: { type: "integer", description: "map height in tiles (16–80; typical 34–42 villages, 44–50 large towns/cities; optional in patch mode)" },
+    width: { type: "integer", description: "map width in tiles (20–160; VARY sizes & aspect ratios per map! Compact hamlet 48×36, standard town 64×48, sprawling multi-district capital/port 84×62..112×76, wide coastal/canyon highway 108×44, tall mountain/cathedral ascent 54×88; optional in patch mode)" },
+    height: { type: "integer", description: "map height in tiles (16–160; VARY aspect ratios instead of repeating 46×34! Wide routes 108×44, grand capitals 92×68, tall ascents 54×88; optional in patch mode)" },
     biome: {
       type: "string",
       enum: Object.keys(BEODEUL_BIOME_PRESETS),
@@ -594,6 +595,7 @@ export const VILLAGE_CANVAS_SCHEMA = {
         type: "object",
         properties: {
           kitIds: { type: "array", items: { type: "string" } },
+          kitId: { type: "string", description: "single-kit alias for kitIds:[kitId]" },
           region: { type: "string", enum: ["border", "rects", "all"] },
           borderDepth: { type: "integer" },
           sides: { type: "array", items: { type: "string", enum: ["N", "S", "E", "W"] } },
@@ -605,7 +607,6 @@ export const VILLAGE_CANVAS_SCHEMA = {
           grassOnly: { type: "boolean" },
           seed: { type: "integer" },
         },
-        required: ["kitIds"],
       },
     },
   },
@@ -619,7 +620,7 @@ const DEFAULT_BASE_MATERIAL: Readonly<Record<string, string>> = {
   desert_east: "de:de-sand",
   pirate_isles: "pi:floor:sand",
   sky_island: "si:si-grass",
-  steampunk_city: "sp:sp-v2-ter-cinder-yard",
+  steampunk_city: "sp:sp-v2-ter-soot-turf",
   prehistoric: "ph:ph-grass",
   sengoku_edo: "se:se-grass",
   sf_station: "sf:floor:deck-plate",
@@ -2221,8 +2222,8 @@ function genericCanvasCatalog(ts: TilesetDef): string {
       ? `# Dense Urban Streetscape Canvas Catalog (chipset ${ts.id}, 16px cells) — direct LLM authoring`
       : `# Outdoor Village Canvas Catalog (chipset ${ts.id}, 16px cells) — direct LLM authoring`,
     isUrban
-      ? "Build a DENSE, WALL-TO-WALL CITY DISTRICT — NOT a sparse village with wavy blobs and empty tarmac voids! Pack 10–18 buildings shoulder-to-shoulder using `buildingRows[]` (gap: 0, auto-aligned baselineY & sidewalk, optional `background: true` rear skyline row!) or tight `buildings[]` along crisp orthogonal sidewalk `rects` framing 2–4 tile alleys and 4–6 tile avenues (~45–60% building coverage). Layer rich vertical & street-level density: overhead cables/holo-ribbons/pipe-arches spanning across streets & alleys, streetlamps (`lines[]`), vending/stall banks, lanterns, wall-mounted signs/banners (`wallMount: true`), and vehicles in road lanes. Vary the macro layout so every district is genuinely distinct."
-      : "Design a genuinely distinct outdoor map tailored to the user's request — DO NOT fall back to a generic centered box + straight vertical main road! Vary the road topology (winding trails, diagonal avenues, oasis/riverbanks, terraced clusters, walled compounds, cul-de-sacs), use 47-blob autotiles with `organic: true` + `feather: 1..2`, use `vignettes[]` (focal building + tightly grouped props) / `buildingRows[]` / `lines[]` (fences, lanterns, trees) / `scatter[]` (perimeter groves with `overlap: true`), and frame every district richly.",
+      ? "Build a DENSE, GRAND, WALL-TO-WALL CITY DISTRICT — NOT a tiny 46×34 postage stamp or sparse village! VARY MAP SIZES AND ASPECT RATIOS: build sprawling multi-district cities (`84×62`..`108×74`), wide canal boulevards (`104×44`), or terraced hillside quarters (`56×84`). Pack 10–24 DISTINCT buildings (NEVER repeat the same building kit 3+ times — hard rejected!) along crisp orthogonal sidewalk `rects` framing 2–4 tile alleys and 4–6 tile avenues, leaving clean breathing plazas/gardens instead of flat brick voids. Connect EVERY building door front `(x+dx, y+H)` to walkable streets (unreachable doors are hard-rejected!)."
+      : "Design a genuinely distinct outdoor map tailored to the user's request — VARY MAP SIZES AND ASPECT RATIOS (build large multi-district capitals/villages `80×60`..`104×72`, wide coastal/mountain highways `104×44`, tall cathedral/mountain ascents `56×88`, NOT repetitive 46×34 boxes!). NEVER place just 1 lone building in a field (hard-rejected — place ≥3–12+ distinct buildings with ≤2 repeats per kit!), NEVER line up 20 clone trees along edges (use multi-species `scatter[]` with `overlap:true` or `forests[]`), use 47-blob autotiles with `organic:true` + `feather:1..2`, and ensure EVERY building door reaches a walkable road.",
     "",
     "## 1. Ground & Autotile Materials (pass exact `id` in surfaces[].material or baseMaterial)",
     ...(autotiles.length ? autotiles.map((m) => `- \`${m.id}\` (${m.tag}) — ${m.name}`) : []),
@@ -2244,7 +2245,7 @@ function genericCanvasCatalog(ts: TilesetDef): string {
     "## 4. Layout Rules (validated automatically)",
     isUrban
       ? "- Use crisp orthogonal `rects` for city sidewalk blocks, straight/stepped avenues, tight 2–4 tile cross-alleys, and recessed plazas; reserve `paths`/`ellipses` with `organic: true` for canals or parks — avoid wavy rural blobs or empty voids."
-      : "- Use multi-point stepped/curving `paths` (`width: 2–3`, gentle lateral jogs, `organic: true` on 47-blob autotiles — NOT rigid straight crossbars!) and `ellipses` (ponds, oases, plazas, groves, yards) alongside `rects` so the map feels handcrafted, not boxy.",
+      : "- Use multi-point stepped/curving `paths` (`width: 2–3`, gentle lateral jogs, `organic: true` on 47-blob autotiles — NEVER carve ruler-straight vertical ditches or sterile grid blocks!) and `ellipses` (ponds, oases, plazas, groves, yards) alongside `rects` so rivers, roads, and districts feel handcrafted, not boxy.",
     isUrban
       ? "- Pack buildings tightly along both sides of streets & alleys (use `buildingRows[]` with `gap: 0` and optional `background: true` skyline row, 10–18 buildings total) and dress streets richly with overhead cables/pipes, lamps (`lines[]`), stalls, wall-mounts (`wallMount: true`), and vehicles."
       : "- Cluster buildings tightly along streets/squares (`buildingRows[]` or `vignettes[]`, 0–2 tile side gaps, staggered 3/4 depth rows — the 4-layer engine auto Y-sorts buildings/trees north-to-south and composites front roofs & canopies onto Layer 4 cleanly) and frame perimeters with `scatter:[{region:'border', overlap:true, kitIds:[...]}]`.",
@@ -2314,7 +2315,7 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
 
   return [
     "# Medieval Fantasy Village, Town & Grand City Canvas Catalog (chipset beodeul_city, 16px cells) — direct LLM authoring",
-    "Design a DENSE, COHESIVE, HANDCRAFTED medieval fantasy settlement tailored to the user's request! Right-size the canvas so buildings pack tightly with ZERO empty wasteland: **rural/riverside/farm/forest villages `44×34–52×40`** (8–14 cottages/farmhouses/mills + fields/rivers/bridges), **large walled capitals / port trade cities `56×44–64×50`** (16–24 buildings — DO NOT oversize to `76×56` with sparse scattered kits!).",
+    "Design a DENSE, COHESIVE, HANDCRAFTED medieval fantasy settlement tailored to the user's request — VARY MAP SIZES AND ASPECT RATIOS (never stamp every map as 46×34)! Scale naturally to the location's ambition: **compact hamlet `50×38`** (6–10 cottages), **sprawling multi-district walled capital or trade port `84×62–108×74`** (16–28 distinct buildings across 3–4 quarters: royal keep/cathedral, market square, craft lane, waterfront dock, residential alleys + parks/canals!), **wide highway/coastline `104×44`**, or **tall mountain climb `54×88`**! Fill large maps richly using `buildingRows[]`, `wallRings[]`, `forests[]`, `scatter[]`, and `vignettes[]` so bare flat ground stays < 60% and no building kit repeats 3+ times.",
     "",
     "## 1. Per-Map Biome & Organic Ground, Road & Plaza Blending (NEVER make identical maps or rigid rectangular Lego slabs!)",
     "- **Per-Map Biome (`biome` / `look` — vary across every map in a game!)**: Pass `biome: \"meadow\" | \"steppe\" | \"mosswood\" | \"autumn\" | \"birch\" | \"highland\" | \"coast\" | \"frontier\" | \"terra\" | \"brickrow\"` (or fine-grained `look: { surface: \"mosswood\"|\"steppe\"|\"coast\"|\"heath\"|\"frontier\"|\"terra\"|\"brickrow\", stand: \"oakwood\"|\"maplewood\"|\"birchwood\"|\"pinewood\"|\"willowbank\"|\"olivegrove\"|\"cypresshill\"|\"oldforest\"|\"sunnyslope\", meadow: \"flowers\"|\"clover\"|\"lush\"|\"rough\"|\"dry\"|\"heath\", water: \"clear\"|\"jade\"|\"deep\"|\"tarn\", grain: \"flowery\"|\"tufted\"|\"drift\"|\"stony\", houses: \"white\"|\"stone\"|\"timber\"|\"brick\" }`) so every village, forest clearing, mountain town, oasis post, and harbour port has its own distinct ground palette, road stone, meadow bloom, water hue, and forest species!",
@@ -2322,7 +2323,7 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
     "- **Curbed Focal Plazas & Harbour Quays (`beodeul_plaza_autotile`, alias `beodeul_stone_court`)**: 4×4 varied flagstones with rounded 47-blob curbed edges! Use ONLY for genuine gathering squares (royal forecourt, cathedral parvis, market plaza `12×7–18×9`, village well square `6×5–9×6`, and the harbour stone wharf strip along the water) — compose stepped/chamfered shapes rather than one huge monotonous box!",
     "- **Stepped Medieval Stone Avenues (`beodeul_road_autotile`, width `2`)**: curbed stone streets that seamlessly open into `beodeul_plaza_autotile` squares! Use `width: 2` and multi-point stepped/gently-jogging paths (`1–2` tile lateral jogs around blocks/corners) so avenues read like authentic medieval streets.",
     "- **Organic Wavy Dirt/Sand Lanes, Yards & Snowy Trails (`beodeul_sand_autotile`, `beodeul_yard_dirt`, `beodeul_yard_cobble`, `beodeul_yard_flag`, `beodeul_snow_road`, width `2`)**: feathered wavy-edged earthen lanes, cobbled/flagged house yards, and snow-dusted mountain roads! ALWAYS use `beodeul_sand_autotile` (or `beodeul_yard_*` / `beodeul_snow_road`) for rural/riverside village lanes, outer countryside exits, hillside trails, residential back-alleys, smithy/service yards, and coastal fringes (list earthen/yard surfaces BEFORE stone roads/plazas in `surfaces[]`).",
-    "- **Water / Harbour / River / Canal (`beodeul_canal_lake_47`, blocked unless bridged)**: engine auto-renders crisp 3/4 stone quay embankment walls wherever it borders `beodeul_plaza_autotile`/`beodeul_road_autotile`, organic rounded biome banks wherever it borders `beodeul_grass`, and 3-band shimmering water depth in the map's `water` hue (`clear` | `jade` | `deep` | `tarn`)!",
+    "- **Water / Harbour / River / Canal (`beodeul_canal_lake_47`, blocked unless bridged)**: engine auto-renders crisp 3/4 stone quay embankment walls wherever it borders `beodeul_plaza_autotile`/`beodeul_road_autotile`, organic rounded biome banks wherever it borders `beodeul_grass`, and 3-band shimmering water depth in the map's `water` hue (`clear` | `jade` | `deep` | `tarn`)! Curve rivers & canals gently across 3–5 waypoints (avoid ruler-straight vertical channels) and vary building Y-baselines by ±1–3 tiles so districts feel organic rather than a rigid checkerboard.",
     "- **Rural Farmland & Fields**: `farmland` (tilled brown crop fields), `farmland_watered` (dark watered furrows), `beodeul_farm_lane` (farm dirt path) — dress fields with `bd-c-wheat-patch`, `bd-pick-riverside-mill-haystack`, `bd-pick-riverside-mill-scarecrow`, `bd-pick-riverside-mill-wheat-stooks-a/b`, and paddock rails!",
     "",
     "## 2. Official 3/4 Stone Town Walls (`wallRings`) — for Walled Capitals & Citadel Cities",
@@ -3121,11 +3122,12 @@ function stampScatter(
 ): { stamped: number; skipped: number } {
   const W = map.width;
   const H = map.height;
-  const resolvedKits = (sc.kitIds ?? [])
+  const rawKitIds = sc.kitIds?.length ? sc.kitIds : sc.kitId ? [sc.kitId] : [];
+  const resolvedKits = rawKitIds
     .map((raw) => kits.get(normKitId(tilesetId, raw)))
     .filter((k): k is StructureKitDef => Boolean(k));
   if (!resolvedKits.length) {
-    warnings.push(`scatter has no valid kitIds (${(sc.kitIds ?? []).join(", ")})`);
+    warnings.push(`scatter has no valid kitIds (${rawKitIds.join(", ")})`);
     return { stamped: 0, skipped: 0 };
   }
 
@@ -5278,8 +5280,8 @@ export function layVillageCanvasInDraft(
   const ts = draft.tilesets[tilesetId];
   if (!ts) throw new ToolError(`tileset "${tilesetId}" is not in this project.`, { code: "tileset-missing" });
 
-  const reqW = Math.max(16, Math.min(80, Math.floor(Number(layout.width) || 48)));
-  const reqH = Math.max(16, Math.min(80, Math.floor(Number(layout.height) || 40)));
+  const reqW = Math.max(16, Math.min(160, Math.floor(Number(layout.width) || 64)));
+  const reqH = Math.max(16, Math.min(160, Math.floor(Number(layout.height) || 48)));
   const { map } = options.prepare(reqW, reqH, tilesetId, mode);
   const W = map.width;
   const H = map.height;
@@ -6138,38 +6140,70 @@ export function layVillageCanvasInDraft(
     }
   }
 
-  // Pick entrance: prefer south-center edge road, else any edge road, else south-center passable cell
+  // Pick entrance belonging to the LARGEST connected walkable component (preferring south-center edge road on ties).
+  // Previously picking edgeRoads[0] blindly could seed BFS on a small coastal sandbar at y=H-1 and mark all highway doors 0/N unreachable.
   const cx = Math.floor(W / 2);
   edgeRoads.sort((a, b) => (b.y === H - 1 ? 1 : 0) - (a.y === H - 1 ? 1 : 0) || Math.abs(a.x - cx) - Math.abs(b.x - cx));
-  let entrance: { x: number; y: number } | null = edgeRoads[0] ?? null;
-  if (!entrance) {
-    outer: for (let y = H - 1; y >= 0; y--) {
-      for (let d = 0; d < W; d++) {
-        for (const x of [cx + d, cx - d]) {
-          if (x >= 0 && x < W && isPassable(draft, map, x, y)) { entrance = { x, y }; break outer; }
-        }
-      }
-    }
-  }
-
-  const visited = new Uint8Array(W * H);
-  let reachableCells = 0;
-  if (entrance) {
-    const q: number[] = [entrance.y * W + entrance.x];
-    visited[entrance.y * W + entrance.x] = 1;
+  const bfsFrom = (seedX: number, seedY: number): { visited: Uint8Array; count: number } => {
+    const v = new Uint8Array(W * H);
+    let count = 0;
+    const startIdx = seedY * W + seedX;
+    const q: number[] = [startIdx];
+    v[startIdx] = 1;
     let head = 0;
     while (head < q.length) {
       const cur = q[head++]!;
-      reachableCells++;
+      count++;
       const ux = cur % W, uy = Math.floor(cur / W);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
         const nx = ux + dx, ny = uy + dy;
         if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
         const ni = ny * W + nx;
-        if (visited[ni] || !canMove(draft, map, ux, uy, nx, ny)) continue;
-        visited[ni] = 1;
+        if (v[ni] || !canMove(draft, map, ux, uy, nx, ny)) continue;
+        v[ni] = 1;
         q.push(ni);
       }
+    }
+    return { visited: v, count };
+  };
+
+  let entrance: { x: number; y: number } | null = null;
+  let visited: Uint8Array = new Uint8Array(W * H);
+  let reachableCells = 0;
+  const tested = new Uint8Array(W * H);
+
+  // Try distinct edge roads first so any connected highway entrance (W/E/N/S) wins over a trapped edge pocket.
+  const candidates: { x: number; y: number }[] = [...edgeRoads];
+  // Also include up to 1 road/passable interior fallback in case no edge road touches the main playable district.
+  for (let y = Math.floor(H / 2), step = 0; step < H && candidates.length < edgeRoads.length + 3; step++) {
+    const ry = step % 2 === 0 ? Math.min(H - 1, y + Math.floor(step / 2)) : Math.max(0, y - Math.ceil(step / 2));
+    for (let x = 0; x < W; x += Math.max(1, Math.floor(W / 12))) {
+      if (isPassable(draft, map, x, ry) && isRoadOrYardTile(ts, map.lowerTiles[ry * W + x] ?? -1)) {
+        candidates.push({ x, y: ry });
+        break;
+      }
+    }
+  }
+  if (!candidates.length) {
+    outer: for (let y = H - 1; y >= 0; y--) {
+      for (let d = 0; d < W; d++) {
+        for (const x of [cx + d, cx - d]) {
+          if (x >= 0 && x < W && isPassable(draft, map, x, y)) { candidates.push({ x, y }); break outer; }
+        }
+      }
+    }
+  }
+
+  for (const cand of candidates) {
+    const cIdx = cand.y * W + cand.x;
+    if (tested[cIdx] || !isPassable(draft, map, cand.x, cand.y)) continue;
+    const run = bfsFrom(cand.x, cand.y);
+    for (let i = 0; i < run.visited.length; i++) if (run.visited[i]) tested[i] = 1;
+    if (run.count > reachableCells) {
+      visited = run.visited;
+      reachableCells = run.count;
+      // Prefer the first edge road inside this winning component as the official entrance.
+      entrance = edgeRoads.find((er) => run.visited[er.y * W + er.x]) ?? cand;
     }
   }
 
@@ -6403,10 +6437,85 @@ export function layVillageCanvasInDraft(
     });
   }
 
+  // 자동 건물 접지·처마 그림자(shadowBits): 바운딩 박스 사각형이 아닌 실제 건물 실루엣(점유 셀) 기준으로
+  // 동쪽 벽 옆(왼반 0b0101), 남동 모서리(좌상 ¼ 0b0001), 남쪽 기단 앞(윗반 0b0011, 출입문 칸 제외)에 8px 반투명 그림자를 깔아
+  // L자·ㄷ자·단차 건물에서도 뜬 그림자 없이 입체 접지를 만든다.
+  const doorFrontByBuilding = new Map<string, Set<number>>();
+  for (const rec of placedBuildingRecords) {
+    if (rec.door) {
+      const k = `${rec.x},${rec.y},${rec.kitId}`;
+      const set = doorFrontByBuilding.get(k) ?? new Set<number>();
+      set.add(rec.door[0]);
+      set.add(rec.door[0] - 1);
+      set.add(rec.door[0] + 1);
+      doorFrontByBuilding.set(k, set);
+    }
+  }
+  const addShadowBits = (sx: number, sy: number, bits: number): void => {
+    if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
+    const idx = sy * W + sx;
+    if (buildingBodyCells.has(idx)) return;
+    if (isWaterTile(ts, map.lowerTiles[idx] ?? -1)) return;
+    setShadowAt(map, idx, shadowAt(map, idx) | bits);
+  };
+  for (const ba of placedBuildings) {
+    if (ba.background || ba.kitId === "bd-object:sig_stilt_boathouse") continue;
+    const bw = ba.kit.width;
+    const bh = ba.kit.height;
+    if (bw < 3 || bh < 3) continue;
+    const doorXs = doorFrontByBuilding.get(`${ba.x},${ba.y},${ba.kitId}`);
+    const occ = new Uint8Array(bw * bh);
+    const hasKitRows = Array.isArray(ba.kit.rows) && ba.kit.rows.length > 0;
+    for (let dy = 0; dy < bh; dy++) {
+      const row = hasKitRows ? ba.kit.rows[dy] : undefined;
+      for (let dx = 0; dx < bw; dx++) {
+        const gx = ba.x + dx;
+        const gy = ba.y + dy;
+        if (gx < 0 || gy < 0 || gx >= W || gy >= H) continue;
+        if (hasKitRows) {
+          if ((row?.tiles?.[dx] ?? -1) >= 0 || (row?.upperTiles?.[dx] ?? -1) >= 0) {
+            occ[dy * bw + dx] = 1;
+          }
+        } else {
+          const idx = gy * W + gx;
+          if ((map.upperTiles[idx] ?? -1) >= 0 || (map.upperOverlayTiles?.[idx] ?? -1) >= 0) {
+            occ[dy * bw + dx] = 1;
+          }
+        }
+      }
+    }
+    const hasOcc = (dx: number, dy: number): boolean => dx >= 0 && dy >= 0 && dx < bw && dy < bh && occ[dy * bw + dx] === 1;
+    for (let dy = 0; dy < bh; dy++) {
+      for (let dx = 0; dx < bw; dx++) {
+        if (!hasOcc(dx, dy)) continue;
+        const gx = ba.x + dx;
+        const gy = ba.y + dy;
+        const rightEmpty = !hasOcc(dx + 1, dy);
+        const downEmpty = !hasOcc(dx, dy + 1);
+        // East cast shadow (skip topmost roof ridge cell where cell above is empty so eaves start 1 tile below ridge)
+        if (rightEmpty && hasOcc(dx, dy - 1)) {
+          addShadowBits(gx + 1, gy, 0b0101);
+        }
+        // South foundation shadow (skip doorway columns)
+        if (downEmpty && !doorXs?.has(gx)) {
+          addShadowBits(gx, gy + 1, 0b0011);
+        }
+        // SE corner shadow
+        if (rightEmpty && downEmpty && !hasOcc(dx + 1, dy + 1) && !doorXs?.has(gx + 1)) {
+          addShadowBits(gx + 1, gy + 1, 0b0001);
+        }
+      }
+    }
+  }
+
   let duplicateBuildingMax = 0;
+  const repeatedBuildingIds: string[] = [];
   for (const [kid, cnt] of bldCounts) {
     if (cnt > duplicateBuildingMax) duplicateBuildingMax = cnt;
-    if (cnt >= 3) warnings.push(`building kit "${kid}" repeated ${cnt} times — vary building silhouettes so facilities look distinct.`);
+    if (cnt >= 3) {
+      repeatedBuildingIds.push(`${kid} (×${cnt})`);
+      warnings.push(`building kit "${kid}" repeated ${cnt} times — vary building silhouettes so facilities look distinct.`);
+    }
   }
 
   if (unreachableDoors.length) warnings.push(`Unreachable building door(s): ${unreachableDoors.join(", ")}`);
@@ -6420,6 +6529,176 @@ export function layVillageCanvasInDraft(
   }
   if (skippedOverlaps > 0) {
     warnings.push(`${skippedOverlaps} prop/line stamp(s) skipped to avoid overlapping existing upper objects.`);
+  }
+
+  // 타일 깨짐(범위 밖/비정상 타일 ID) 무결성 검사 — 4개 레이어에 칩셋 범위를 벗어난 타일 번호가 찍히면 즉시 차단한다.
+  let brokenTileCells = 0;
+  let maxValidTile = Math.max(ts.passability?.length ?? 0, ts.priority?.length ?? 0);
+  for (const g of ts.tileGrafts ?? []) {
+    const end = (g.targetTile ?? 0) + 1;
+    if (end > maxValidTile) maxValidTile = end;
+  }
+  if (maxValidTile > 0) {
+    for (const arr of [map.lowerTiles, map.lowerOverlayTiles, map.upperTiles, map.upperOverlayTiles]) {
+      if (!arr) continue;
+      for (let i = 0; i < arr.length; i++) {
+        const tid = arr[i];
+        if (typeof tid !== "number" || !Number.isInteger(tid) || tid < -1 || tid >= maxValidTile) {
+          brokenTileCells++;
+        }
+      }
+    }
+  }
+  if (brokenTileCells > 0) {
+    warnings.push(`${brokenTileCells} cell(s) contain out-of-range/corrupt tile IDs (max valid ${maxValidTile - 1}).`);
+  }
+
+  // 안티슬롭 하드 게이트(mode:"replace"): 문 도달 0/11, 건물 3회+ 복붙, 건물 1채 황량한 마을, 물 위/겹친 건물, 빈땅 >68% 를
+  // 소프트 경고로 흘려보내지 않고 즉시 거절해 모델이 다음 호출에서 구조를 제대로 고쳐 짓게 한다.
+  if (mode === "replace") {
+    const hardGateIssues: string[] = [];
+    if (brokenTileCells > 0) {
+      hardGateIssues.push(`${brokenTileCells} broken out-of-range tile cell(s) detected across layers — use only valid catalog kitIds/materials for "${ts.id}".`);
+    }
+    if (doorsTotal > 0 && doorsReachable < doorsTotal) {
+      hardGateIssues.push(
+        `Unreachable building doors (${doorsReachable}/${doorsTotal} reachable): ${unreachableDoors.slice(0, 6).join(", ")} — connect walkable road/sidewalk surfaces directly to every door front (x+dx, y+H) and link it to your main entrance road!`,
+      );
+    }
+    if (buildingOverlaps > 0) {
+      hardGateIssues.push(`${buildingOverlaps} overlapping building footprint(s) — space buildings cleanly with 0 overlap.`);
+    }
+    if (buildingsOnWater > 0) {
+      hardGateIssues.push(`${buildingsOnWater} dry building(s) placed on water — move them onto solid land or use water-borne pier/ship kits.`);
+    }
+    const availableBuildingFamilies = new Set(
+      (ts.structureKits ?? [])
+        .filter((k) => !isIndoorKit(k) && !isRetiredKit(k) && Boolean(entrancePartOf(k)))
+        .map((k) => k.id.replace(VARIANT_SUFFIX_RE, "")),
+    ).size;
+    if (duplicateBuildingMax >= 3 && availableBuildingFamilies >= 4) {
+      hardGateIssues.push(
+        `Copy-paste building slop detected: ${repeatedBuildingIds.join(", ")} (each building kit may appear at most 2 times; ${availableBuildingFamilies} distinct building families are available in ${tilesetId} — diversify silhouettes!).`,
+      );
+    }
+    if (placedBuildings.length >= 6) {
+      const colBuckets = new Set(placedBuildings.map((b) => Math.round(b.x / 3)));
+      const rowBuckets = new Set(placedBuildings.map((b) => Math.round(b.y / 3)));
+      if (colBuckets.size <= 4 && rowBuckets.size <= 4 && colBuckets.size * rowBuckets.size <= placedBuildings.length + 2) {
+        hardGateIssues.push(
+          `Mechanical spreadsheet-grid slop detected (${placedBuildings.length} buildings aligned into a rigid ${colBuckets.size}×${rowBuckets.size} grid) — break up rows/columns with asymmetric clusters, a central plaza, staggered courtyards, varied yard sizes, and organic curved lanes!`,
+        );
+      }
+    }
+    const hasWildFeature = (layout.forests?.length ?? 0) > 0 || (layout.plateaus?.length ?? 0) > 0 || waterCells >= totalCells * 0.25;
+    if (placedBuildings.length > 0 && placedBuildings.length < 3 && totalCells >= 1600 && !hasWildFeature) {
+      hardGateIssues.push(
+        `Sparse settlement slop: only ${placedBuildings.length} building(s) on a ${W}×${H} map — place at least 4–12+ distinct buildings (clustered into yards/streets with props & border woods) or add forests[]/plateaus[]/water.`,
+      );
+    }
+    if (bareGrassPct > 62 && totalCells >= 1600) {
+      hardGateIssues.push(
+        `Empty wasteland (${bareGrassPct}% bare uniform ground on ${W}×${H}) — fill out districts with curving roads, yards/plazas, buildingRows[]/vignettes[], ground decals/shade patches, water/canals, and multi-species border forests[]/scatter[] so bare ground is <= 60%.`,
+      );
+    }
+    // 자로 잰 듯한 수직/수평 일자 바다·운하 틈새(직선 도랑 슬롭) 차단: 맵 높이/너비의 85% 이상을 좌우(또는 상하) 육지 사이에서
+    // 굴곡 없이 똑같은 폭(2~5칸)으로 수직 절단하는 좁은 직선 수로는 자연 해안/하천이 아니므로 거절한다.
+    if (waterCells > 0 && W >= 24 && H >= 24) {
+      let straightVerticalTrenchCols = 0;
+      for (let x = 3; x <= W - 4; x++) {
+        let waterRows = 0;
+        let borderedByLandRows = 0;
+        for (let y = 0; y < H; y++) {
+          if (isWaterTile(ts, map.lowerTiles[y * W + x] ?? -1)) {
+            waterRows++;
+            // Check narrow 1..5 tile horizontal water span bounded by land on both left & right
+            let lx = x;
+            while (lx > 0 && isWaterTile(ts, map.lowerTiles[y * W + (lx - 1)] ?? -1)) lx--;
+            let rx = x;
+            while (rx < W - 1 && isWaterTile(ts, map.lowerTiles[y * W + (rx + 1)] ?? -1)) rx++;
+            const span = rx - lx + 1;
+            if (span <= 5 && lx > 0 && rx < W - 1) borderedByLandRows++;
+          }
+        }
+        if (waterRows >= Math.floor(H * 0.85) && borderedByLandRows >= Math.floor(H * 0.78)) {
+          straightVerticalTrenchCols++;
+        }
+      }
+      if (straightVerticalTrenchCols > 0) {
+        hardGateIssues.push(
+          `Ruler-straight vertical water trench detected (${straightVerticalTrenchCols} full-height narrow water column(s) slicing straight across ${W}×${H}) — carve organic curved coastlines, coves, or stepped winding rivers instead of a straight vertical slit!`,
+        );
+      }
+    }
+    // pirate_isles: pi:auto:at-quay 는 남쪽 벽면이 바다를 향하는 부두 난간용 오토타일이다.
+    // 물과 맞닿지 않은 내륙 광장 바닥으로 칠하면 벽돌 담장처럼 깨져 보이므로 즉시 차단해 pi:floor:cobble / pi:floor:sand 로 유도한다.
+    if (tilesetId === "pirate_isles" && Array.isArray(layout.surfaces)) {
+      const hasInlandQuay = layout.surfaces.some((s) => typeof s.material === "string" && s.material.includes("at-quay"));
+      if (hasInlandQuay) {
+        const quayTiles = new Set<number>();
+        for (const t of ts.autotileGroups ?? []) {
+          if (t.id.includes("at-quay")) {
+            for (const tid of t.memberTileIds ?? []) {
+              if (typeof tid === "number" && tid >= 0) quayTiles.add(tid);
+            }
+          }
+        }
+        let quayTotal = 0;
+        let quayNearWater = 0;
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const tid = map.lowerTiles[y * W + x] ?? -1;
+            if (!quayTiles.has(tid)) continue;
+            quayTotal++;
+            let near = false;
+            for (let dy = -2; dy <= 2 && !near; dy++) {
+              for (let dx = -2; dx <= 2 && !near; dx++) {
+                const nx = x + dx;
+                const ny = y + dy;
+                if (nx >= 0 && ny >= 0 && nx < W && ny < H && isWaterTile(ts, map.lowerTiles[ny * W + nx] ?? -1)) {
+                  near = true;
+                }
+              }
+            }
+            if (near) quayNearWater++;
+          }
+        }
+        if (quayTotal >= 12 && quayNearWater < quayTotal * 0.35) {
+          hardGateIssues.push(
+            `pi:auto:at-quay used as inland plaza floor (${quayTotal} cells, only ${quayNearWater} near water) — at-quay renders brick seawall parapets! Use pi:floor:cobble or pi:floor:sand for inland plazas/streets and reserve at-quay strictly for waterfront piers.`,
+          );
+        }
+      }
+    }
+    // 단조로운 동일 프롭 복붙 슬롭(예: 야자수 2그루+바위 1개 조합만 20곳 도배) 경고/차단
+    if (totalCells >= 1600 && Array.isArray(layout.scatter) && layout.scatter.length > 0) {
+      const scatterKits = new Set<string>();
+      let scatterRequested = 0;
+      for (const sc of layout.scatter) {
+        scatterRequested += Math.max(0, Number(sc.count ?? 0));
+        for (const k of sc.kits ?? []) {
+          if (typeof k === "string" && k.trim()) scatterKits.add(k.trim());
+        }
+      }
+      if (scatterRequested >= 18 && scatterKits.size <= 2) {
+        hardGateIssues.push(
+          `Copy-paste scatter slop (${scatterRequested} scatter stamps using only ${scatterKits.size} kit(s): ${[...scatterKits].join(", ")}) — diversify scatter[].kits with at least 4–6 distinct trees, bushes, flowers, rocks, crates, lamps, or ground-shade decals!`,
+        );
+      }
+    }
+    // 대형 야외 맵 황량한 빈 들판 슬롭 방지: scatter[]를 8개만 넣어 게이트를 우회하지 못하도록 실제 stampedProps 및 upperCoveragePct로 검사한다.
+    const minRequiredProps = Math.min(75, Math.max(36, Math.round(totalCells / 48)));
+    if (totalCells >= 1600 && upperCoveragePct < 14 && stampedProps < minRequiredProps && waterCells < totalCells * 0.45) {
+      hardGateIssues.push(
+        `Barren outdoor map slop (${stampedProps} environmental props, upper coverage ${upperCoveragePct}% across ${W}×${H} = ${totalCells} cells; need >= ${minRequiredProps} props or >= 14% upper canopy/foliage) — frame map borders with dense forests[]/lines[] (tree rows, hedges, fences, stone walls) and populate roadsides & plazas with varied multi-species scatter[] groves, flowerbeds, benches, lamps, statues, and rocks!`,
+      );
+    }
+    if (hardGateIssues.length > 0) {
+      throw new ToolError(
+        `lay_village_canvas quality gate rejected ${W}×${H} «${map.name}»:\n- ${hardGateIssues.join("\n- ")}`,
+        { code: "canvas-quality-gate", mapId },
+      );
+    }
   }
 
   const stats: VillageCanvasStats = {

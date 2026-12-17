@@ -2,6 +2,7 @@ import { applyTransparentColorKey } from "@/assets/transparentColorKey";
 import { canvasPngDataUrl } from "@/util/canvasPngDataUrl";
 
 const transparentImageCache = new Map<string, Promise<string>>();
+const resolvedTransparentImageCache = new Map<string, string>();
 
 class TransparentColorKeyBackgroundError extends Error {
   constructor(readonly imagePath: string, message: string) {
@@ -15,10 +16,25 @@ function hasNativeCharsetAlpha(imagePath: string): boolean {
   return /(?:^|\/)assets\/generated\/charsets\/[^/?#]+\.png(?:[?#]|$)/iu.test(imagePath);
 }
 
+/**
+ * 필드 진입 시 파티 걷기 칩을 미리 키아웃해 동기 캐시에 올려 둔다.
+ * ESC 메뉴·상점을 처음 열 때도 첫 프레임 공백/1초 지연 팝인이 발생하지 않는다.
+ */
+export function warmTransparentColorKeyBackground(imagePath: string): void {
+  if (!imagePath || hasNativeCharsetAlpha(imagePath) || resolvedTransparentImageCache.has(imagePath)) return;
+  void transparentColorKeyDataUrl(imagePath).catch(() => undefined);
+}
+
 export function applyTransparentColorKeyBackground(target: HTMLElement, imagePath: string): void {
   target.dataset.transparentColorKeyPath = imagePath;
   if (hasNativeCharsetAlpha(imagePath)) {
     target.style.backgroundImage = `url("${imagePath}")`;
+    target.dataset.transparentColorKey = "applied";
+    return;
+  }
+  const syncHit = resolvedTransparentImageCache.get(imagePath);
+  if (syncHit) {
+    target.style.backgroundImage = `url("${syncHit}")`;
     target.dataset.transparentColorKey = "applied";
     return;
   }
@@ -40,7 +56,10 @@ export function applyTransparentColorKeyBackground(target: HTMLElement, imagePat
 export function transparentColorKeyDataUrl(imagePath: string): Promise<string> {
   const cached = transparentImageCache.get(imagePath);
   if (cached) return cached;
-  const next = createTransparentColorKeyDataUrl(imagePath);
+  const next = createTransparentColorKeyDataUrl(imagePath).then((dataUrl) => {
+    resolvedTransparentImageCache.set(imagePath, dataUrl);
+    return dataUrl;
+  });
   transparentImageCache.set(imagePath, next);
   return next;
 }

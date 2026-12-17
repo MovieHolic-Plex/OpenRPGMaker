@@ -90,22 +90,25 @@
 }
 
 /* ---- 막타 → 결과 홀드: 승리·전멸 도장 ----------------------------------------------------- */
+/* 상단 22% 영역에 띄워 승리 포즈를 취하는 아군 스프라이트 얼굴 위를 노란 띠가 덮어 변색시키지 않게 한다. */
 .battle-finale-stamp {
+  align-items: start;
   display: grid;
   inset: 0;
+  justify-items: center;
+  padding-top: 13%;
   pointer-events: none;
-  place-items: center;
   position: absolute;
   z-index: 8;
 }
 /* 도장 뒤를 가로지르는 빛 띠 */
 .battle-finale-stamp::before {
   animation: battle-finale-band 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--battle-accent, gold) 38%, transparent) 30%, color-mix(in srgb, var(--battle-accent, gold) 38%, transparent) 70%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--battle-accent, gold) 34%, transparent) 30%, color-mix(in srgb, var(--battle-accent, gold) 34%, transparent) 70%, transparent);
   content: "";
-  height: 84px;
-  inset: 50% 0 auto;
-  margin-top: -42px;
+  height: 76px;
+  inset: 11% 0 auto;
+  margin-top: 0;
   position: absolute;
 }
 .battle-finale-stamp-text {

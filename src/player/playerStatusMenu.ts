@@ -854,9 +854,10 @@ function renderRelationshipOverview(project: PlayerStatusMenuOptions["project"],
   return overview;
 }
 
-// ── 전투 없는 게임(공포·이야기)의 첫 화면 — 주인공 모습과 이름, 지금 있는 곳만. 직업·Lv·HP·MP·EX 는 그 게임에서 아무 뜻이 없다(J88) ──
+// ── 전투 없는 게임(공포·추리·이야기)의 첫 화면 — 주인공 모습·역할·위치 + 현재 단서/진행 요약(빈 우측 공백 방지) ──
 function renderStoryOverview(project: PlayerStatusMenuOptions["project"], session: PlayerStatusMenuOptions["session"], snapshot: PlayerStatusMenuSnapshot): HTMLElement {
   const lead = snapshot.partyRows[0];
+  const actor = lead ? project.database.actors.find((entry) => entry.id === lead.actorId) : project.database.actors[0];
   const overview = el("section", {
     class: "status-menu-party-overview status-menu-rel-overview status-menu-story-overview",
     attrs: { "aria-label": "주인공" },
@@ -871,9 +872,32 @@ function renderStoryOverview(project: PlayerStatusMenuOptions["project"], sessio
         class: "status-menu-overview-info",
         children: [
           el("span", { class: "status-menu-actor-name", text: snapshot.story?.leadName || project.meta.title }),
-          el("span", { class: "status-menu-actor-subline", text: project.maps[session.currentMapId]?.name ?? "" }),
+          el("span", { class: "status-menu-actor-subline", text: [actor?.nickname, project.maps[session.currentMapId]?.name].filter(Boolean).join(" · ") }),
         ],
       }),
+    ],
+  }));
+  const subtitle = project.system.titleScreen?.logoSubtitle?.trim();
+  if (subtitle) {
+    overview.append(el("section", {
+      class: "status-menu-objective",
+      attrs: { "aria-label": "현재 목표" },
+      dataset: { testid: "status-menu-objective" },
+      children: [
+        el("span", { class: "status-menu-objective-label", text: "조사 목표" }),
+        el("p", { class: "status-menu-objective-text", text: subtitle }),
+      ],
+    }));
+  }
+  const activeFlags = project.switches.filter((sw) => Boolean(session.switches?.[sw.id])).map((sw) => sw.name).filter(Boolean);
+  const ownedItems = Object.entries(session.inventory ?? {}).filter(([, qty]) => qty > 0);
+  overview.append(el("div", {
+    class: "status-menu-rel-row",
+    dataset: { testid: "status-menu-story-progress" },
+    children: [
+      el("span", { class: "status-menu-rel-name", text: activeFlags.length > 0 ? `확보 기록 (${activeFlags.length})` : "진행 기록" }),
+      el("span", { class: "status-menu-rel-tier", text: `소지품 ${ownedItems.length}종` }),
+      el("span", { class: "status-menu-rel-note", text: activeFlags.length > 0 ? activeFlags.slice(0, 3).join(" · ") : "주변 인물과 오브젝트를 조사해 단서를 모으세요." }),
     ],
   }));
   return overview;

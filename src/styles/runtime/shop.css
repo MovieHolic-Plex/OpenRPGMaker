@@ -50,7 +50,8 @@
   padding: var(--shop-space-6);
   border: 0;
   border-radius: 0;
-  background: radial-gradient(ellipse at top, var(--shop-surface-flat), var(--runtime-glass-scrim));
+  background: radial-gradient(ellipse at center, rgb(14 14 24 / 62%), rgb(6 7 14 / 80%));
+  backdrop-filter: blur(2px);
   color: var(--shop-ink);
   font: var(--shop-text-body)/1.45 var(--shop-ui-font);
   overflow: hidden;
@@ -1452,7 +1453,8 @@
   --shop-accent-soft: rgba(149, 83, 49, 0.13);
   --shop-on-accent: rgba(251, 243, 220, 1);
   --shop-window-edge: 2px 2px 0 rgba(90, 60, 37, 0.8);
-  background: radial-gradient(ellipse at 30% 20%, rgba(96, 72, 48, 1) 0%, rgba(56, 40, 26, 1) 70%);
+  background: radial-gradient(ellipse at 30% 20%, rgba(72, 52, 34, 0.72) 0%, rgba(32, 22, 14, 0.84) 70%);
+  backdrop-filter: blur(2px);
 }
 .runtime-shop-overlay.runtime-craft-shop-overlay[data-shop-surface="cream"],
 .runtime-shop-overlay.runtime-shop-preset-pixel[data-shop-surface="cream"] {
@@ -1468,22 +1470,25 @@
   --shop-accent-soft: rgba(225, 232, 217, 1);
   --shop-on-accent: rgba(250, 249, 235, 1);
   --shop-window-edge: inset 0 0 0 2px rgba(255, 255, 255, 1), 0 2px 0 rgba(37, 54, 60, 1);
-  background: radial-gradient(ellipse at 30% 20%, rgba(58, 80, 85, 1) 0%, rgba(37, 54, 60, 1) 70%);
+  background: radial-gradient(ellipse at 30% 20%, rgba(44, 62, 66, 0.7) 0%, rgba(22, 34, 38, 0.82) 70%);
+  backdrop-filter: blur(2px);
 }
 .runtime-shop-overlay.runtime-craft-shop-overlay[data-shop-surface="navy"],
 .runtime-shop-overlay.runtime-shop-preset-pixel[data-shop-surface="navy"] {
-  --shop-surface: linear-gradient(180deg, rgba(24, 30, 66, 0.97), rgba(10, 14, 40, 0.98));
-  --shop-surface-flat: rgba(10, 14, 40, 0.98);
-  --shop-inset: rgba(4, 6, 20, 0.45);
-  --shop-card: rgba(255, 255, 255, 0.04);
-  --shop-line: rgba(227, 196, 120, 0.3);
-  --shop-line-strong: rgba(227, 196, 120, 0.75);
-  --shop-ink: rgba(246, 240, 226, 0.98);
-  --shop-ink-dim: rgba(205, 192, 168, 0.9);
-  --shop-accent: rgba(227, 176, 75, 0.95);
-  --shop-accent-soft: rgba(227, 176, 75, 0.2);
-  --shop-window-edge: 0 0 0 calc(var(--play-scale, 2) * 1px) rgba(10, 14, 40, 0.9), 0 0 0 calc(var(--play-scale, 2) * 2px) rgba(227, 196, 120, 0.22);
-  background: radial-gradient(ellipse at 30% 20%, rgba(16, 20, 44, 1) 0%, rgba(5, 7, 20, 1) 70%);
+  /* 금장 흑판(gilded)·먹빛 밤(ink-night)과 통일된 따뜻한 흑요석-금박 창 + 반투명 배경 스크림(마을 배경이 은은히 비침). */
+  --shop-surface: linear-gradient(180deg, rgba(32, 25, 20, 0.96), rgba(16, 12, 11, 0.98));
+  --shop-surface-flat: rgba(18, 14, 12, 0.98);
+  --shop-inset: rgba(8, 6, 5, 0.48);
+  --shop-card: rgba(242, 204, 122, 0.05);
+  --shop-line: rgba(227, 192, 116, 0.34);
+  --shop-line-strong: rgba(232, 194, 110, 0.82);
+  --shop-ink: rgba(248, 242, 228, 0.98);
+  --shop-ink-dim: rgba(210, 194, 166, 0.92);
+  --shop-accent: rgba(238, 188, 84, 0.98);
+  --shop-accent-soft: rgba(238, 188, 84, 0.22);
+  --shop-window-edge: 0 0 0 calc(var(--play-scale, 2) * 1px) rgba(18, 14, 12, 0.92), 0 0 0 calc(var(--play-scale, 2) * 2px) rgba(232, 194, 110, 0.26);
+  background: radial-gradient(ellipse at 30% 20%, rgba(28, 20, 14, 0.68) 0%, rgba(10, 8, 6, 0.82) 72%);
+  backdrop-filter: blur(2px);
 }
 .runtime-shop-overlay.runtime-craft-shop-overlay[data-shop-surface="glass"],
 .runtime-shop-overlay.runtime-shop-preset-pixel[data-shop-surface="glass"] {
@@ -1499,7 +1504,8 @@
   --shop-accent-soft: var(--runtime-glass-accent-soft);
   --shop-on-accent: rgba(8, 10, 22, 1);
   --shop-window-edge: 0 0 0 1px rgba(4, 6, 16, 1);
-  background: rgba(6, 8, 18, 0.94);
+  background: rgba(6, 8, 18, 0.74);
+  backdrop-filter: blur(2px);
   text-shadow: none;
 }
 /* 틀·글꼴·커서 — 화면 글꼴을 쓰는 메뉴(일지 · 남색과 금 · 유리)의 상점은 그 메뉴처럼 화면 글꼴 · 가는 테 · 둥근 모서리 · 줄 강조 커서다.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="background:#000">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -8,6 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>OPRN Player</title>
     <style>
+      html, body { margin: 0; background: #000; color: #fff; }
       /* 불러오는 동안 검은 빈 화면 대신 움직이는 막대가 보인다(글자 없음 — 게임 언어를 아직 모른다).
          앱이 #app 에 무엇이든 붙이면 :empty 가 풀려 저절로 사라진다. */
       #app:empty::before, #app:empty::after { content: ""; position: fixed; left: 50%; top: 50%; height: 4px; border-radius: 2px; }

@@ -191,22 +191,29 @@ try {
     await page.waitForTimeout(700);
   }
 
-  // 4. Click Toolbar Save -> Reload -> verify SQLite persistence
+  // 4. Click Toolbar Save -> wait for save to finish -> Reload -> wait for EditScene canvas ready
   const saveBtn = page.locator('[data-testid="toolbar-save"]').first();
   if (await saveBtn.isVisible().catch(() => false)) {
     await saveBtn.click().catch(() => {});
-    await page.waitForTimeout(1200);
+    await page.waitForFunction(() => {
+      const b = document.querySelector('[data-testid="toolbar-save"]');
+      return b && b.getAttribute('data-autosave-kind') !== 'saving';
+    }, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(500);
     checks.saveStatus = await saveBtn.getAttribute('data-autosave-kind').catch(() => null);
   }
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 120000 });
   await page.locator('[data-testid="edit-canvas"]').waitFor({ state: 'visible', timeout: 60000 });
-  await page.waitForTimeout(1200);
+  await page.locator('[data-testid="map-loading"]').waitFor({ state: 'detached', timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(800);
   checks.reloadedCleanly = true;
 
   // 5. Open Test Play Modal from Editor Toolbar and play inside it!
   const playBtn = page.locator('[data-testid="mode-play"], [data-testid="toolbar-play"]').first();
   if (await playBtn.isVisible().catch(() => false)) {
-    await playBtn.click();
+    await playBtn.click({ timeout: 15000 }).catch(async () => {
+      await playBtn.click({ force: true, timeout: 10000 });
+    });
     await page.waitForTimeout(2600);
     checks.testPlayOpened = await page.locator('[data-testid="test-play-window-body"], [data-testid="test-play-modal"]').first().isVisible().catch(() => false);
     await page.screenshot({ path: resolve(outDir, 'still-5-test-play.png') });

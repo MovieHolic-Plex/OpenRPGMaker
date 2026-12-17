@@ -370,9 +370,17 @@ export function effectiveBattleLookSettings(
   project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>,
 ): BattleLookSettings | undefined {
   const stored = project.system.battleLook;
-  if (battleKeyOf(stored) !== "") return stored;
+  if (battleKeyOf(stored) !== "") {
+    return { enemyNames: true, enemyHp: true, ...stored };
+  }
   const look = effectiveUiLook(project);
-  const base = uiLookBattle(look);
+  const rawBase = uiLookBattle(look);
+  const warmClassic = effectiveDialogueStyleId(project) === "classic"
+    && (project.system.systemResourceId ?? DEFAULT_WINDOW_SKIN) === "windowskin-warm"
+    && (rawBase.preset === "teal" || rawBase.preset === "pixel");
+  const base: BattleLookSettings = warmClassic
+    ? { ...rawBase, preset: "gold", window: "gold", enemyNames: true, enemyHp: true }
+    : { ...rawBase, enemyNames: true, enemyHp: true };
   return stored ? { ...base, ...stored } : base;
 }
 

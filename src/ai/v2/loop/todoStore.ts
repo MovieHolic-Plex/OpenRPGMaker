@@ -66,8 +66,8 @@ export interface TodoInput {
 }
 export interface TodoPhaseInput { readonly phase: string; readonly items: readonly TodoInput[] }
 
-/** 같은 항목이 몇 번 실패하면 막힘으로 닫나(omo loop-guard 의 3회와 같은 값). */
-export const TODO_MAX_ATTEMPTS = 3;
+/** 같은 항목이 몇 번 실패하면 막힘으로 닫나(대형 다중 맵 제작에서 일시 재시도로 전체 작업이 조기 중단되지 않게 6회 허용, 동일 실패 연속 2회는 즉시 차단). */
+export const TODO_MAX_ATTEMPTS = 6;
 /** 같은 실패 서명이 몇 번 이어지면 막힘으로 닫나. */
 const TODO_SAME_FAIL_STREAK = 2;
 

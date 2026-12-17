@@ -256,7 +256,7 @@
 
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-phase="targetSelect"] .battle-enemy.battle-target-selected .battle-enemy-chrome { display: flex; }
 
-.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"] .battle-enemy .battle-enemy-chrome > :not(.battle-enemy-name) {
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"] .battle-enemy .battle-enemy-chrome > :not(.battle-enemy-name):not(.battle-enemy-weaknesses) {
   display: none;
 }
 

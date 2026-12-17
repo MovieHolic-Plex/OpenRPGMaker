@@ -321,13 +321,21 @@ export function resetFollowerTrailNearPlayer(
     if (!inBounds(map, x, y)) return false;
     return options?.project ? isPassable(options.project, map, x, y) : true;
   };
-  // 바로 뒤 칸이 문·계단·벽이면(문으로 막 들어왔다) 옆·앞 칸에 세우지 않고 잠깐 숨긴다 — 주인공이 첫 걸음을 떼면
-  // 주인공이 떠난 칸(문 앞·계단 앞)에서 나타나 뒤를 따른다. 옆·앞 칸에 세우면 주인공이 그쪽으로 걸을 때 둘이 서로를
-  // 뚫고 자리를 바꿨다 — 몬스터 열차(2026-10-23 회복 센터 문·2층 계단)와 파티 동료(J9: 동굴 계단으로 내려오면 동료가
-  // 주인공 앞에 섰다가 첫 걸음에 뒤로 튀었다) 모두. 저작자가 spreadWhenBlocked 를 켰으면 followerPositions 가 빈 궤적일 때
-  // 옆 빈 칸에 세운다(그 선택은 그대로 존중한다).
+  // 바로 뒤 칸이 문·계단·벽이면(문으로 막 들어왔거나 북쪽 성벽 바로 아래 스폰), 옆 통행 가능 칸(출입구 제외)을 먼저 시도해
+  // 오프닝 첫 프레임부터 동료가 주인공 몸에 겹쳐 숨지 않게 한다. 옆 칸마저 막혔으면 첫 걸음 뒤에 나타나게 비운다.
   const back = DIR_STEP[OPPOSITE[facing]];
   if (!open(session.x + back.dx, session.y + back.dy)) {
+    const sideCandidates: readonly Dir[] = facing === "up" || facing === "down" ? ["left", "right"] : ["up", "down"];
+    const sideDir = sideCandidates.find((d) => open(session.x + DIR_STEP[d].dx, session.y + DIR_STEP[d].dy));
+    if (sideDir) {
+      const step = DIR_STEP[sideDir];
+      session.followerTrail = Array.from({ length: slots }, (_, idx) => ({
+        x: session.x + step.dx * Math.min(idx + 1, 1),
+        y: session.y + step.dy * Math.min(idx + 1, 1),
+        direction: facing,
+      }));
+      return;
+    }
     session.followerTrail = [];
     return;
   }

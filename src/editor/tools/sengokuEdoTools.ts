@@ -13,6 +13,7 @@ import { SENGOKU_DEFAULT_SIZE, SENGOKU_MIN_SIZE, SENGOKU_STYLES, SENGOKU_STYLE_K
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
 import { claimStartIfBlank } from "./composerStart";
 import { requireMap } from "./mapHelpers";
+import { resolveComposerSeed } from "./composerSeed";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 type Cell = { readonly x: number; readonly y: number };
@@ -93,7 +94,7 @@ export const COMPOSE_SENGOKU_EDO_MAP_TOOL: ToolDefinition = {
     const min = SENGOKU_MIN_SIZE[style], def = SENGOKU_DEFAULT_SIZE[style];
     const small = map.width < min.w || map.height < min.h;
     if (small && !untouched) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${style} 는 ${min.w}×${min.h} 이상이어야 한다. resize_map 한 뒤 부른다`, { code: "map-too-small", mapId });
-    const seed0 = typeof args.seed === "number" && Number.isInteger(args.seed) && args.seed >= 0 ? args.seed : 0;
+    const seed0 = resolveComposerSeed(draft, map, args.seed, style);
     const pal = sengokuPaletteFromTileset(tileset!);
     const next = structuredClone(draft);
     const target = next.maps[mapId]!;

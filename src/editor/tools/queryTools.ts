@@ -862,42 +862,57 @@ const listResources: ToolDefinition = {
   parameters: {
     type: "object",
     properties: {
-      kind: { type: "string", enum: RESOURCE_KINDS },
-      query: { type: "string" },
+      kind: { type: "string", enum: RESOURCE_KINDS, description: "리소스 종류(생략 시 query 내용으로 자동 추정)" },
+      query: { type: "string", description: "검색어(생략 또는 '*' 시 전체 둘러보기)" },
       portraitMode: { type: "string", enum: ["face", "bust", "full"], description: "kind:faceset 전용. 얼굴 낱장/흉상/전신을 구분해 검색. 생략하면 모두 포함한다. query:'*'로 해당 모양 전체를 페이지별로 둘러본다." },
       mapId: { type: "string", description: "kind:tile 일 때 이 맵의 타일셋에서 찾는다" },
       tilesetId: { type: "string", description: "kind:tile 일 때 이 타일셋에서 찾는다(mapId 보다 우선)" },
       offset: { type: "integer", minimum: 0, description: "시작 위치(기본 0)" },
-      limit: { type: "integer", minimum: 1, maximum: 50, description: "반환 개수(기본 20, 최대 50)" },
+      limit: { type: "integer", minimum: 1, maximum: 50, description: "반환 개수(기본 20, 최대 50; 초과 시 자동 50으로 보정)" },
     },
-    required: ["kind", "query"],
+    required: [],
   },
   run(project, args): ToolExecResult {
-    const kind = RESOURCE_KINDS.find(entry => entry === args.kind);
+    const rawQuery = typeof args.query === "string" ? args.query : "*";
+    const inferKind = (q: string): typeof RESOURCE_KINDS[number] => {
+      const low = q.toLowerCase();
+      if (/face|portrait|bust|초상|얼굴/.test(low)) return "faceset";
+      if (/window|skin|창|테두리/.test(low)) return "windowskin";
+      if (/bgm|music|theme|음악/.test(low)) return "bgm";
+      if (/sfx|se|sound|효과음/.test(low)) return "se";
+      if (/monster|enemy|boss|몬스터|적/.test(low)) return "monster";
+      if (/char|npc|actor|hero|걷기|캐릭터/.test(low)) return "charset";
+      if (/battler|전투/.test(low)) return "battler";
+      if (/tile|타일/.test(low)) return "tile";
+      return "backdrop";
+    };
+    const kind = typeof args.kind === "string" && args.kind.trim()
+      ? RESOURCE_KINDS.find(entry => entry === args.kind)
+      : inferKind(rawQuery);
     if (!kind) throw new ToolError(`알 수 없는 리소스 종류: ${String(args.kind)}`, { code: "invalid-kind" });
-    if (typeof args.query !== "string") {
-      throw new ToolError("query는 문자열이어야 합니다.", { code: "invalid-args" });
-    }
+    args.query = rawQuery;
     // 모델이 선택 인자를 빈 값(null·"")으로 채워 보내는 일이 잦다 — 얼굴 전용 인자는 빈 값이면 없는 것으로 본다.
     if (args.portraitMode === null || args.portraitMode === "" || kind !== "faceset") delete args.portraitMode;
     if (args.portraitMode !== undefined && (kind !== "faceset" || !["face", "bust", "full"].includes(String(args.portraitMode)))) {
       throw new ToolError("portraitMode는 kind:faceset에서 face/bust/full 중 하나여야 합니다.", { code: "invalid-args" });
     }
     const offset = args.offset === undefined ? 0 : args.offset;
-    const limit = args.limit === undefined ? 20 : args.limit;
+    const rawLimit = args.limit === undefined ? 20 : args.limit;
     // The shared schema runner checks integer types, but not numeric bounds.
     if (typeof offset !== "number" || !Number.isSafeInteger(offset) || offset < 0) {
       throw new ToolError("offset은 0 이상의 정수여야 합니다.", { code: "invalid-args" });
     }
-    if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > 50) {
-      throw new ToolError("limit은 1~50의 정수여야 합니다.", { code: "invalid-args" });
+    if (typeof rawLimit !== "number" || !Number.isFinite(rawLimit) || rawLimit < 1) {
+      throw new ToolError("limit은 1 이상의 정수여야 합니다.", { code: "invalid-args" });
     }
+    const limit = Math.min(50, Math.max(1, Math.trunc(rawLimit)));
+    const query = rawQuery;
     let all: Pick<ResourceSearchResult, "id" | "label" | "description">[];
     if (kind === "faceset") {
-      all = searchFacesets(project, args.query);
+      all = searchFacesets(project, query);
       if (args.portraitMode !== undefined) {
         all = all.filter((face) => (appearancePresentationForResource(project, face.id) ?? facePresentationForResource(face.id)) === args.portraitMode);
-        const qNorm = args.query.trim().toLowerCase();
+        const qNorm = query.trim().toLowerCase();
         if (qNorm === "" || qNorm === "*" || qNorm === "all" || qNorm === "전체") {
           const uploadedFaces = all.filter((face) => Boolean(project.assets.uploaded?.[face.id]));
           const bundledFaces = all.filter((face) => !project.assets.uploaded?.[face.id]);
@@ -905,13 +920,13 @@ const listResources: ToolDefinition = {
         }
       }
     } else if (kind === "battler") {
-      all = searchPartyBattlers(project, args.query);
+      all = searchPartyBattlers(project, query);
     } else if (kind === "windowskin") {
-      all = searchWindowSkins(project, args.query);
+      all = searchWindowSkins(project, query);
     } else if (kind === "picture") {
       // 그림(picture)은 시맨틱 카탈로그가 아니라 DB 피커와 같은 단일 정본 목록에서
       // name/id 부분 일치로 찾는다. query='*' 는 전체 훑어보기 관례를 따른다.
-      const needle = args.query.trim().toLocaleLowerCase();
+      const needle = query.trim().toLocaleLowerCase();
       const browse = needle.length === 0 || needle === "*" || needle === "all" || needle === "전체";
       all = listDatabaseResourceOptions("picture", project)
         .filter(option => browse
@@ -930,7 +945,7 @@ const listResources: ToolDefinition = {
         : typeof args.mapId === "string" && project.maps[args.mapId]?.tilesetId && project.tilesets[project.maps[args.mapId]!.tilesetId!]
           ? project.maps[args.mapId]!.tilesetId!
           : defaultToolTilesetId(project);
-      all = searchResources(kind, args.query.trim() || "*", {
+      all = searchResources(kind, query.trim() || "*", {
         tileset: project.tilesets[tilesetId],
         charsetLabels: project.charsetLabels,
         audioProject: project,
@@ -941,7 +956,7 @@ const listResources: ToolDefinition = {
         // browse their real eight slots by file name/id and use nativeGraphic.
         // Slots described in charsetLabels (store pack characters) are already
         // searchable by appearance, so only their undescribed slots are listed here.
-        const needle = args.query.trim().toLocaleLowerCase();
+        const needle = query.trim().toLocaleLowerCase();
         const browse = ['', '*', 'all', '전체'].includes(needle);
         const knownSheets = new Set(searchResources('charset', '*').map(row => row.nativeGraphic?.sprite?.id));
         const describedSlots = new Set(searchResources('charset', '*', { charsetLabels: project.charsetLabels }).map(row => row.id));
@@ -973,9 +988,9 @@ const listResources: ToolDefinition = {
         },
     );
     const nextOffset = offset + matches.length < all.length ? offset + matches.length : null;
-    const charsetHint = kind === "charset" ? jrpgHeroesCharsetHint(project.charsetLabels, args.query) : null;
+    const charsetHint = kind === "charset" ? jrpgHeroesCharsetHint(project.charsetLabels, query) : null;
     return {
-      summary: `리소스 ${matches.length}개 검색됨("${args.query}", ${kind})`,
+      summary: `리소스 ${matches.length}개 검색됨("${query}", ${kind})`,
       data: { matches, total: all.length, nextOffset, ...(charsetHint ? { hint: charsetHint } : {}) },
     };
   },

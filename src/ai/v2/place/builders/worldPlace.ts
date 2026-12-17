@@ -171,7 +171,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const parsed = parseWorldStyle(spec.style);
   if (!parsed) return fail(`unknown world place style «${spec.style ?? ""}».`);
   const { world, kind } = parsed;
-  if (previous) return fail(onePassRefusal(spec.name));
+  if (previous && !spec.villageCanvas && !spec.layout) return fail(onePassRefusal(spec.name));
   if (!run.ctx.project.tilesets[world.tilesetId]) return fail(`this project has no ${world.tilesetId} chipset — the ${world.name} world cannot be built here.`);
   const made = compose(run, world, kind, spec.name, spec.salt ?? 1, spec.exits, spec.program, spec);
   if (!made.map) return fail(`${world.name} ${kind.id} «${spec.name}» could not be composed: ${made.error ?? ""}`);

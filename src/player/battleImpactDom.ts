@@ -36,14 +36,18 @@ export function contactPalette(tint?: BattleHitFlashTint): ContactPalette {
   return { early: mixHex(tint.core, tint.edge), late: tint.edge, core: tint.core };
 }
 
-/** Original binary-alpha, 64px impact drawing with OT2-style razor diagonal blade cleave.
- *  No blur, gradients or external art. `slashDir` alternates slash angle (1 = ↘, -1 = ↗) on multi-hits. */
+export type BattleImpactShape = "slash" | "blunt";
+
+/** Original binary-alpha, 64px impact drawing.
+ *  `shape === "slash"`: OT2-style razor diagonal blade cleave for weapon attacks.
+ *  `shape === "blunt"`: radial shockwave ring + heavy crunch burst for monster/beast impacts (no sword slash!). */
 export function drawContactFrame(
   ctx: Pick<CanvasRenderingContext2D, "clearRect" | "fillRect" | "fillStyle">,
   frame: number,
   strength: number,
   palette: ContactPalette = DEFAULT_CONTACT_PALETTE,
   slashDir: 1 | -1 = 1,
+  shape: BattleImpactShape = "slash",
 ): void {
   ctx.clearRect(0, 0, 64, 64);
   const drawDiagonalCleave = (dir: 1 | -1, halfLen: number, thickness: number, coreOnly: boolean) => {
@@ -61,8 +65,21 @@ export function drawContactFrame(
       ctx.fillRect(x - cw, y - cw, cw * 2 + 1, cw * 2 + 1);
     }
   };
-  // Frame 0-2: razor OT2 blade-tear slashing right across the target's body!
-  if (frame < 3) {
+  if (shape === "blunt") {
+    // Frame 0-3: expanding radial shockwave ring + crisp pixel crunch starburst (for monster slams/claws/stomps)
+    const ringR = Math.min(28, 10 + frame * 5 + strength);
+    const ringThick = frame < 2 ? 3 : frame === 2 ? 2 : 1;
+    if (frame < 4) {
+      for (let angle = 0; angle < 36; angle += 1) {
+        const rad = (angle / 36) * Math.PI * 2;
+        const rx = Math.round(32 + Math.cos(rad) * ringR);
+        const ry = Math.round(32 + Math.sin(rad) * ringR);
+        ctx.fillStyle = frame < 2 ? palette.early : palette.late;
+        ctx.fillRect(rx - Math.floor(ringThick / 2), ry - Math.floor(ringThick / 2), ringThick, ringThick);
+      }
+    }
+  } else if (frame < 3) {
+    // Frame 0-2: razor OT2 blade-tear slashing right across the target's body!
     const halfLen = Math.min(29, (frame === 0 ? 22 : frame === 1 ? 26 : 24) + strength);
     const thick = frame === 0 ? 3 : frame === 1 ? 2 : 1;
     drawDiagonalCleave(slashDir, halfLen, thick, frame === 2);
@@ -71,9 +88,9 @@ export function drawContactFrame(
       drawDiagonalCleave((slashDir === 1 ? -1 : 1), Math.round(halfLen * 0.78), frame === 0 ? 2 : 1, false);
     }
   }
-  const radius = Math.max(0, (frame < 2 ? 8 : 9 - frame * 2) + strength);
+  const radius = Math.max(0, (frame < 2 ? (shape === "blunt" ? 11 : 8) : 9 - frame * 2) + strength);
   ctx.fillStyle = frame < 2 ? palette.early : palette.late;
-  // Compact bright contact flash core at the slash intersection.
+  // Compact bright contact flash core at impact center.
   for (let y = -radius; y <= radius; y++) {
     const half = radius - Math.abs(y);
     ctx.fillRect(32 - half, 32 + y, half * 2 + 1, 1);
@@ -84,23 +101,23 @@ export function drawContactFrame(
     const half = core - Math.abs(y);
     ctx.fillRect(32 - half, 32 + y, half * 2 + 1, 1);
   }
-  // Sharp directional slash sparks flying off along the cleave axis & orthogonal burst
+  // Directional debris/sparks radiating outward
   const directions = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
   for (const [dx, dy] of directions) {
-    const alongSlash = Math.sign(dx! * dy!) === slashDir;
-    const count = Math.max(1, (alongSlash ? 8 : 5) - frame);
+    const alongSlash = shape === "slash" && Math.sign(dx! * dy!) === slashDir;
+    const count = Math.max(1, (alongSlash ? 8 : shape === "blunt" ? 6 : 5) - frame);
     for (let step = 0; step < count; step++) {
-      const distance = (alongSlash ? 10 : 12) + frame * 3 + step * (alongSlash ? 2 : 1);
+      const distance = (alongSlash ? 10 : 11) + frame * 3 + step * (alongSlash ? 2 : 2);
       ctx.fillStyle = step < 3 ? palette.core : palette.late;
       ctx.fillRect(32 + dx! * distance, 32 + dy! * distance, frame < 3 ? 2 : 1, frame < 3 ? 2 : 1);
     }
   }
 }
 
-function drawContact(canvas: HTMLCanvasElement, frame: number, strength: number, palette: ContactPalette, slashDir: 1 | -1): void {
+function drawContact(canvas: HTMLCanvasElement, frame: number, strength: number, palette: ContactPalette, slashDir: 1 | -1, shape: BattleImpactShape): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  drawContactFrame(ctx, frame, strength, palette, slashDir);
+  drawContactFrame(ctx, frame, strength, palette, slashDir, shape);
 }
 
 /** Contact flash holds with the action; the defender recoils when that hold releases. */
@@ -115,7 +132,7 @@ export function createBattleImpactController(field: HTMLElement) {
     if (contacts.get(target) === contact) contacts.delete(target);
   };
   return {
-    strike(target: HTMLElement, intensity: BattleHitIntensity, reactionScale=1, tint?: BattleHitFlashTint): void {
+    strike(target: HTMLElement, intensity: BattleHitIntensity, reactionScale = 1, tint?: BattleHitFlashTint, shape: BattleImpactShape = "slash"): void {
       const palette = contactPalette(tint);
       const previous = contacts.get(target);
       if (previous) remove(target, previous);
@@ -129,6 +146,7 @@ export function createBattleImpactController(field: HTMLElement) {
       burst.width = burst.height = 64;
       burst.className = "battle-impact-burst";
       burst.dataset.testid = "battle-impact-burst";
+      burst.dataset.impactShape = shape;
       burst.setAttribute("aria-hidden", "true");
       burst.style.left = `${Math.round((box.left + box.width / 2 - fieldBox.left) / sx)}px`;
       // Transparent headroom on short native creatures is recorded by the sprite fitter.
@@ -136,7 +154,7 @@ export function createBattleImpactController(field: HTMLElement) {
       burst.style.top = `${Math.round((box.top + box.height * (topPad + (1 - topPad) * 0.52) - fieldBox.top) / sy)}px`;
       field.append(burst);
       const strength = intensity === "crushing" ? 4 : intensity === "heavy" ? 2 : 0;
-      drawContact(burst, 0, strength, palette, slashDir);
+      drawContact(burst, 0, strength, palette, slashDir, shape);
       const { knockbackPx, squash } = HIT_INTENSITY_STYLE[intensity];
       const direction = Number.parseFloat(getComputedStyle(target).getPropertyValue("--hit-dir-x")) || (target.classList.contains("battle-enemy") ? -1 : 1);
       const distance = Math.round(knockbackPx * 0.65 * reactionScale) * direction;
@@ -148,7 +166,7 @@ export function createBattleImpactController(field: HTMLElement) {
       ], { duration: intensity === "crushing" ? 320 : 240, easing: "linear" });
       const contact: Contact = { burst, recoil, clock: new BattlePlaybackClock() };
       contacts.set(target, contact);
-      for (let frame = 1; frame < 6; frame++) contact.clock.schedule(() => drawContact(burst, frame, strength, palette, slashDir), frame * 28);
+      for (let frame = 1; frame < 6; frame++) contact.clock.schedule(() => drawContact(burst, frame, strength, palette, slashDir, shape), frame * 28);
       contact.clock.schedule(() => { burst.remove(); }, 175);
       contact.clock.schedule(() => remove(target, contact), 340);
     },

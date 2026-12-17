@@ -44,6 +44,25 @@ export function pokemonBattleBackdropId(id: string): string {
   return id.startsWith("battle-scenery-") ? POKEMON_BATTLE_BACKDROP_ID : id;
 }
 
+const VALID_SCENERY_BIOMES = new Set([
+  "battle-scenery-plains",
+  "battle-scenery-forest",
+  "battle-scenery-cave",
+  "battle-scenery-snow",
+  "battle-scenery-desert",
+  FIELD_BATTLE_BACKGROUND_ID,
+]);
+
+function validBattleBackdropId(raw: string | undefined): string | undefined {
+  const normalized = normalizeBattleFieldBackgroundId(raw);
+  if (!normalized) return undefined;
+  if (normalized.startsWith("battle-scenery-")) {
+    if (VALID_SCENERY_BIOMES.has(normalized) || Boolean(battleSceneryStill(normalized))) return normalized;
+    return undefined;
+  }
+  return normalized;
+}
+
 function resolveBattleBackdropId(input: {
   readonly project: Project;
   readonly troopId: TroopId;
@@ -51,13 +70,13 @@ function resolveBattleBackdropId(input: {
   readonly location?: BattleBackdropLocation;
 }): string {
   const troop = input.project.database.troops.find((entry) => entry.id === input.troopId);
-  const override = normalizeBattleFieldBackgroundId(input.overrideResourceId);
+  const override = validBattleBackdropId(input.overrideResourceId);
   if (override) return override;
-  const troopBg = normalizeBattleFieldBackgroundId(troop?.previewBackgroundResourceId);
+  const troopBg = validBattleBackdropId(troop?.previewBackgroundResourceId);
   // 적 그룹의 숲 배경은 만들 때 도구가 찍는 기본값인 경우가 많다(jrpg-real-1 J08: 지하묘지 박쥐 그룹이 숲 배경 값을 들고 있었다).
   // 숲이 아닌 값은 저작 의도이므로 그대로 이기고, 숲 값은 맵·지형·기후·던전 이름이 더 구체적으로 말해 주면 물러난다.
   if (troopBg && troopBg !== DEFAULT_BATTLE_FIELD_BACKGROUND_ID) return troopBg;
-  const terrainBg = normalizeBattleFieldBackgroundId(terrainBattleBackgroundAt(input.project, input.location));
+  const terrainBg = validBattleBackdropId(terrainBattleBackgroundAt(input.project, input.location));
   if (terrainBg) return terrainBg;
   // 맵에 저작한 전투 배경(set_map_properties battleBackground). 예전엔 에디터가 저장만 하고 런타임이 읽지 않아 늘 숲이 나왔다(jrpg-real-1 J08).
   const mapBg = authoredMapBattleBackground(input.project, input.location?.mapId);
@@ -138,6 +157,12 @@ export function tilesetBattleBackground(project: Project, mapId: string | undefi
       : (stillIfBundled("brick-street") ?? stillIfBundled("boiler-room"));
   }
   if (ts === "joseon_baram" || ts === "murim_wuxia" || ts === "sengoku_edo") {
+    if (/(?:법당|대웅전|사당|신전|성전|전각|실내|내부|객잔|주막|관아|안채|밀실|방|hall|interior|room|temple|sanctum|inn|tavern|shrine)/iu.test(name)) {
+      return FIELD_BATTLE_BACKGROUND_ID;
+    }
+    if (/(?:산길|고개|고갯길|능선|숲|산림|계곡|밀림|forest|mountain|pass|ridge|woods|trail)/iu.test(name)) {
+      return "battle-scenery-forest";
+    }
     if (DUNGEON_MAP_NAME.test(name) && !/사찰|폐사찰|절|성|저잣|마을/u.test(name)) return "battle-scenery-cave";
     return stillIfBundled("edo-town");
   }
@@ -154,6 +179,25 @@ export function tilesetBattleBackground(project: Project, mapId: string | undefi
   }
   if (ts === "sky_island") {
     return SKY_INDOOR_NAME.test(name) ? (stillIfBundled("sky-shrine") ?? stillIfBundled("cloud-sea")) : stillIfBundled("cloud-sea");
+  }
+  if (ts === "wasteland" || ts.includes("wasteland")) {
+    return STEAMPUNK_INDOOR_NAME.test(name)
+      ? (stillIfBundled("boiler-room") ?? stillIfBundled("brick-street"))
+      : (stillIfBundled("brick-street") ?? "battle-scenery-desert");
+  }
+  if (ts === "gothic" || ts.includes("gothic")) {
+    // 고딕 저택·성당·묘지·납골당에 이집트 사막 석관 스틸(tomb)을 깔면 세계관이 완전히 깨진다 —
+    // 실제 월광·촛불이 적용된 현재 고딕 맵 그대로(battle-scenery-field)를 배경으로 쓴다.
+    return FIELD_BATTLE_BACKGROUND_ID;
+  }
+  if (ts === "wizarding") {
+    return stillIfBundled("tomb") ?? "battle-scenery-cave";
+  }
+  if (ts === "occult_zombie" || ts.includes("occult")) {
+    return stillIfBundled("swamp") ?? stillIfBundled("tomb");
+  }
+  if (ts === "prehistoric") {
+    return stillIfBundled("volcano") ?? "battle-scenery-desert";
   }
   return undefined;
 }

@@ -20,16 +20,12 @@ function animate(node: HTMLElement, frames: Keyframe[], duration: number, fill: 
   return animation;
 }
 
-/** Remove on animation completion. The exit's final frame stays transparent,
- * including when rendering is delayed, and can never delete a reopened menu. */
+/** Remove cleanly without leaving a translucent ghost frame over the live map. */
 export function closeStatusMenu(menu: HTMLElement): void {
   markStatusMenuClosing(menu);
-  const opacity = typeof getComputedStyle === "function" ? getComputedStyle(menu).opacity : "1";
-  const animation = animate(menu, [{ opacity }, { opacity: 0, transform: "translateY(2px)" }], STATUS_MENU_MOTION.close, "forwards");
-  if (!animation) { menu.remove(); return; }
-  void animation.finished.then(() => menu.remove(), () => {
-    if (menu.dataset.statusMenuClosing === "1") menu.remove();
-  });
+  running.get(menu)?.cancel();
+  running.delete(menu);
+  menu.remove();
 }
 
 export function animateStatusMenuPage(panel: HTMLElement, backwards = false): void {
@@ -39,7 +35,7 @@ export function animateStatusMenuPage(panel: HTMLElement, backwards = false): vo
 
 export function animateStatusMenuFeedback(menu: HTMLElement, event: RuntimeJuiceEvent): void {
   if (event === "menu-open") {
-    animate(menu, [{ opacity: 0, transform: "translateY(2px)" }, { opacity: 1, transform: "translateY(0)" }], STATUS_MENU_MOTION.open);
+    animate(menu, [{ opacity: 1, transform: "translateY(2px)" }, { opacity: 1, transform: "translateY(0)" }], 80);
     return;
   }
   if (event === "menu-back") { animateStatusMenuPage(menu, true); return; }
