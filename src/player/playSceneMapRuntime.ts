@@ -114,7 +114,9 @@ import {
 import { reliefFieldOf, type ReliefTextureManager } from "@/player/reliefStrips";
 import { reliefPaintsCell, reliefSignature } from "@/project/relief/screen";
 import { groundDecalsSignature } from "@/project/groundDecals";
+import { groundTintZonesSignature } from "@/project/groundTintZones";
 import { renderGroundDecalsIntoContainer, type GroundDecalSceneLike } from "@/player/groundDecalRenderer";
+import { renderGroundTintZonesIntoContainer, type GroundTintSceneLike } from "@/player/groundTintRenderer";
 import { reliefGroundFromImage, reliefTilesetImage } from "@/editor/reliefGroundSurface";
 import { nameEntryShowcaseHero } from "@/player/nameEntry/nameEntryShowcase";
 
@@ -165,6 +167,7 @@ interface TileLayerSignature {
   readonly textureKey: string;
   readonly tilesHash: number;
   readonly relief: number;
+  readonly groundTintZones: string;
   readonly groundDecals: string;
   readonly overlays: string;
   readonly crops: unknown;
@@ -217,6 +220,12 @@ interface RenderTilesSceneContext<
    * 없으면 tileLayer 로 폴백(레거시 테스트).
    */
   readonly upperTileLayer?: {
+    readonly list?: unknown[];
+    removeAll(removeChildren?: boolean): void;
+    add(image: TImage | TSprite | unknown): unknown;
+  };
+  /** Track A 매크로 지면 명암·색조 존 전용 컨테이너(선택). */
+  readonly groundTintLayer?: {
     readonly list?: unknown[];
     removeAll(removeChildren?: boolean): void;
     add(image: TImage | TSprite | unknown): unknown;
@@ -351,6 +360,7 @@ export function renderTiles<
   invalidateSunlight(scene);
   bumpPerfCounter(scene, "tileRebuilds");
   scene.tileLayer.removeAll(true);
+  scene.groundTintLayer?.removeAll(true);
   scene.groundDecalLayer?.removeAll(true);
   scene.upperTileLayer?.removeAll(true);
   clearRootYSortTiles(scene);
@@ -474,6 +484,11 @@ export function renderTiles<
   }
   renderFarmOverlays(scene, store.getCurrent().database.crops ?? []);
   renderPlaceableOverlays(scene);
+  renderGroundTintZonesIntoContainer(
+    scene as unknown as GroundTintSceneLike,
+    scene.groundTintLayer,
+    map,
+  );
   renderGroundDecalsIntoContainer(
     scene as unknown as GroundDecalSceneLike,
     scene.groundDecalLayer,
@@ -574,6 +589,7 @@ function tileLayerSignature<TImage extends RenderedTileImage, TSprite extends Re
       map.shadowBits ?? [],
     ),
     relief: reliefSignature(map.relief),
+    groundTintZones: groundTintZonesSignature(map.groundTintZones),
     groundDecals: groundDecalsSignature(map.groundDecals),
     overlays: mapOverlaysSignature(map.id, session),
     crops: project.database.crops,
@@ -614,6 +630,7 @@ function sameTileLayerSignature(left: TileLayerSignature, right: TileLayerSignat
     && left.textureKey === right.textureKey
     && left.tilesHash === right.tilesHash
     && left.relief === right.relief
+    && left.groundTintZones === right.groundTintZones
     && left.groundDecals === right.groundDecals
     && left.overlays === right.overlays
     && left.crops === right.crops

@@ -79,7 +79,7 @@ import { prefetchBattleAssetsForMap } from "@/player/battleAssetPrefetch";
 import { recordDungeonEntrance } from "@/project/encounterGuard";
 import { createWorldAtlasController } from './worldAtlasOverlay';
 import { visitAtlasMap } from '@/project/worldAtlas';
-import { characterSpriteY, footprintSpriteX, MAP_GROUND_DECAL_LAYER_DEPTH, MAP_LOWER_LAYER_DEPTH, MAP_UPPER_LAYER_DEPTH, placeCharacterSprite } from "@/player/characterDepth";
+import { characterSpriteY, footprintSpriteX, MAP_GROUND_DECAL_LAYER_DEPTH, MAP_GROUND_TINT_LAYER_DEPTH, MAP_LOWER_LAYER_DEPTH, MAP_UPPER_LAYER_DEPTH, placeCharacterSprite } from "@/player/characterDepth";
 import { runEvent as runSceneEvent } from "@/player/playSceneInterpreter";
 import { installReliefSpriteLift, spriteReliefLiftPx } from "@/player/playSceneRelief";
 import {
@@ -166,6 +166,7 @@ export type FailedPlayAsset = {
 export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
   private sunlightLayer: SunlightLayer | null = null;
   declare tileLayer: Phaser.GameObjects.Container;
+  declare groundTintLayer: Phaser.GameObjects.Container;
   declare groundDecalLayer: Phaser.GameObjects.Container;
   declare upperTileLayer: Phaser.GameObjects.Container;
   declare player: Phaser.GameObjects.Sprite;
@@ -336,6 +337,8 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.cameras.main.setBackgroundColor("#000");
     this.tileLayer = this.add.container(0, 0);
     this.tileLayer.setDepth(MAP_LOWER_LAYER_DEPTH);
+    this.groundTintLayer = this.add.container(0, 0);
+    this.groundTintLayer.setDepth(MAP_GROUND_TINT_LAYER_DEPTH);
     this.groundDecalLayer = this.add.container(0, 0);
     this.groundDecalLayer.setDepth(MAP_GROUND_DECAL_LAYER_DEPTH);
     this.upperTileLayer = this.add.container(0, 0);

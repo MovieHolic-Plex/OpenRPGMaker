@@ -32,6 +32,11 @@ export const MAP_BACKGROUND_LAYER_DEPTH = -100_000;
 /** 하층 지형 컨테이너 depth — 캐릭터(same=200k+) 아래. */
 export const MAP_LOWER_LAYER_DEPTH = 0;
 /**
+ * Track A 매크로 지면 명암·색조 존 컨테이너 depth.
+ * 하층 바닥(0) 바로 위 · 바닥 데칼(50k) 및 캐릭터(100k~200k) 아래에 위치한다.
+ */
+export const MAP_GROUND_TINT_LAYER_DEPTH = 25_000;
+/**
  * 하이브리드(B안) 자유 픽셀 바닥 데칼 컨테이너 depth.
  * 하층 바닥(1~2층, depth 0) 바로 위 · below/same 캐릭터(100k~200k) 및 상층(250k) 아래에 위치한다.
  */

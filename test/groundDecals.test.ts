@@ -13,6 +13,15 @@ import {
   remapGroundDecals,
   scatterGroundDecals,
 } from "../src/project/groundDecals";
+import {
+  GROUND_TINT_PRESETS,
+  cloneGroundTintZones,
+  generateGroundTintZones,
+  groundTintZonesSignature,
+  normalizeGroundTintZones,
+  rasterizeGroundTintZones,
+  remapGroundTintZones,
+} from "../src/project/groundTintZones";
 import { autotileVariantForMask } from "../src/project/defaults/autotileEngine";
 import type { AutotileGroup } from "../src/project/types";
 
@@ -147,5 +156,50 @@ describe("B-Option Hybrid Free-Pixel Ground Decals & Aperiodic Interior Hash", (
       (x) => autotileVariantForMask(hashG, 255, x, 2) !== autotileVariantForMask(hashG, 255, x + 4, 2),
     );
     expect(diffs.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("generates, normalizes, remaps, and rasterizes Track A macro groundTintZones deterministically", () => {
+    expect(Object.keys(GROUND_TINT_PRESETS)).toHaveLength(10);
+    const generated = generateGroundTintZones({
+      biome: "dungeon",
+      mapWidthCells: 20,
+      mapHeightCells: 12,
+      seed: 17,
+    });
+    expect(generated.length).toBeGreaterThanOrEqual(4);
+    const normalized = normalizeGroundTintZones(generated, 20, 12, 16);
+    expect(normalized).toHaveLength(generated.length);
+    expect(groundTintZonesSignature(cloneGroundTintZones(normalized!))).toBe(groundTintZonesSignature(normalized));
+
+    // Crop map by shifting origin (1, 1) -> every zone shifts by (-16, -16)
+    const remapped = remapGroundTintZones(
+      normalized!,
+      20,
+      18,
+      10,
+      (target) => {
+        const sx = 1 + (target % 18);
+        const sy = 1 + Math.floor(target / 18);
+        return sy * 20 + sx;
+      },
+      16,
+    );
+    expect(remapped.length).toBeGreaterThanOrEqual(1);
+    expect(remapped[0]!.x).toBe(normalized![0]!.x - 16);
+    expect(remapped[0]!.y).toBe(normalized![0]!.y - 16);
+
+    // Rasterize into pixel buffer and verify non-empty smooth alpha modulation
+    const buf = rasterizeGroundTintZones(normalized!, 320, 192, 2);
+    expect(buf.width).toBe(160);
+    expect(buf.height).toBe(96);
+    let nonZero = 0;
+    let maxAlpha = 0;
+    for (let i = 3; i < buf.data.length; i += 4) {
+      const a = buf.data[i]!;
+      if (a > 0) nonZero += 1;
+      if (a > maxAlpha) maxAlpha = a;
+    }
+    expect(nonZero).toBeGreaterThan(500);
+    expect(maxAlpha).toBeLessThanOrEqual(160);
   });
 });

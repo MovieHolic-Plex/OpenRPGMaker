@@ -1,6 +1,7 @@
 import type { GameMap } from "@/project/types";
 import { remapDoodadGroups } from "./doodadGroups";
 import { cloneGroundDecals, remapGroundDecals } from "./groundDecals";
+import { cloneGroundTintZones, remapGroundTintZones } from "./groundTintZones";
 import { cloneTerrainDesign, remapTerrainDesign } from "./terrainDesign";
 
 /**
@@ -28,7 +29,7 @@ export type TileLayerGroup = "lower" | "upper";
 export const EXTRA_LAYER_KEYS = ["lowerOverlayTiles", "upperOverlayTiles", "shadowBits"] as const;
 type ExtraLayerKey = (typeof EXTRA_LAYER_KEYS)[number];
 /** 선택 층만 가진 맵 모양. 옮기기 도우미는 이 셋과 높이 지형(relief)만 읽고 쓴다. */
-export type ExtraLayerFields = Pick<GameMap, ExtraLayerKey | "relief" | "doodadGroups" | "groundDecals" | "terrainDesign">;
+export type ExtraLayerFields = Pick<GameMap, ExtraLayerKey | "relief" | "doodadGroups" | "groundTintZones" | "groundDecals" | "terrainDesign">;
 
 export function layerGroup(layer: TileLayerNo): TileLayerGroup {
   return layer <= 2 ? "lower" : "upper";
@@ -108,6 +109,7 @@ export function cloneExtraLayers(map: GameMap): ExtraLayerFields {
   const out: ExtraLayerFields = {};
   if (map.terrainDesign) out.terrainDesign = cloneTerrainDesign(map.terrainDesign);
   if (map.doodadGroups) out.doodadGroups = map.doodadGroups.map(g=>({...g,cells:g.cells.map(c=>({...c}))}));
+  if (map.groundTintZones) out.groundTintZones = cloneGroundTintZones(map.groundTintZones);
   if (map.groundDecals) out.groundDecals = cloneGroundDecals(map.groundDecals);
   for (const key of EXTRA_LAYER_KEYS) {
     const values = map[key];
@@ -189,6 +191,10 @@ export function cropExtraLayers(
     const sy = y + Math.floor(target / width);
     return sx >= 0 && sy >= 0 && sx < sourceWidth && sy < sourceHeight ? sy * sourceWidth + sx : -1;
   };
+  if (map.groundTintZones) {
+    const zones = remapGroundTintZones(map.groundTintZones, sourceWidth, width, height, sourceIndex);
+    if (zones.length) map.groundTintZones = zones; else delete map.groundTintZones;
+  }
   if (map.groundDecals) {
     const decals = remapGroundDecals(map.groundDecals, sourceWidth, width, height, sourceIndex);
     if (decals.length) map.groundDecals = decals; else delete map.groundDecals;
