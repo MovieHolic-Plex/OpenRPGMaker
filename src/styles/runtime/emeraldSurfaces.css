@@ -873,6 +873,8 @@
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-bottom { top: auto; bottom: 0; height: 80px; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-top { top: 0; bottom: auto; height: 80px; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-center { top: calc(50% - 40px); bottom: auto; height: 80px; transform: none; }
+/* 1280×720 HD 무대에서는 480×320 기준 에메랄드 대사창을 정수 2×(높이 160px)로 통째 확대해 글자·이름표·흉상·선택지를 함께 맞춘다. */
+[data-hires-ui] .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] { zoom: 2; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box:not(.transparent) {
   background: #f8f8e8;
   border: 4px solid #487068;
