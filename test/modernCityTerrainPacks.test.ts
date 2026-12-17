@@ -8,6 +8,7 @@ import {
   MODERN_TRACK_AUTOTILES,
   MODERN_WATER_AUTOTILES,
   conditionPropsForRoadSlug,
+  preferredModernCliffFacadeKitId,
   resolveModernBiomeAutotile,
   resolveModernCliffSet,
   resolveModernConditionProp,
@@ -79,21 +80,40 @@ describe("modern_city object-gen-v2 terrain expansion packs A-D", () => {
     const surface = tilesetSurface(ts);
     for (const def of MODERN_CLIFF_SETS) {
       const cg = groupsById.get(def.cliffGroupId);
+      const vg = groupsById.get(def.variantGroupId);
       const sg = groupsById.get(def.stairGroupId);
       const fk = kitsById.get(def.facadeKitId);
+      const wfk = kitsById.get(def.wideFacadeKitId);
       const sk = kitsById.get(def.stairKitId);
 
       expect(cg, `missing cliff group ${def.cliffGroupId}`).toBeDefined();
       expect(cg!.tileIds).toHaveLength(14);
+      expect(vg, `missing cliff variant group ${def.variantGroupId}`).toBeDefined();
+      expect(vg!.tileIds).toHaveLength(6);
       expect(sg, `missing stair group ${def.stairGroupId}`).toBeDefined();
       expect(sg!.tileIds).toHaveLength(2);
 
       expect(fk, `missing facade kit ${def.facadeKitId}`).toBeDefined();
       expect(fk!.width).toBe(3);
       expect(fk!.height).toBe(2);
+      expect(wfk, `missing wide 5x2 facade kit ${def.wideFacadeKitId}`).toBeDefined();
+      expect(wfk!.width).toBe(5);
+      expect(wfk!.height).toBe(2);
+      expect(preferredModernCliffFacadeKitId(def, 5)).toBe(def.wideFacadeKitId);
+      expect(preferredModernCliffFacadeKitId(def, 3)).toBe(def.facadeKitId);
       expect(sk, `missing stair kit ${def.stairKitId}`).toBeDefined();
       expect(sk!.width).toBe(1);
       expect(sk!.height).toBe(2);
+
+      // 5x2 wide facade must use 3 distinct middle columns (48x32 non-repeating face)
+      for (const row of wfk!.rows) {
+        expect(row.tiles).toHaveLength(5);
+        expect(new Set([row.tiles[1], row.tiles[2], row.tiles[3]]).size).toBe(3);
+        for (const tid of row.tiles) {
+          expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+          expect(surface.stairs.has(tid)).toBe(false);
+        }
+      }
 
       // Walkable stairs must be passable & detected by tilesetSurface.stairs
       for (const tid of sg!.tileIds) {

@@ -6,6 +6,106 @@
 
 <!-- releases -->
 
+## 0.655.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
+### 기능
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
+## 0.654.1 — 2026-12-16
+
+### 주요 변경
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
+### 수정
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
+## 0.654.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+### 기능
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **worldmap** — drop legacy wmi-* objects from worldmap_authoring & authorWorldMap + fix PR #6003 review findings (`160fc0d`)
+
+### 기타
+
+- Revert "feat(worldmap): add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters" (`aeb39a5`)
+
+</details>
+
+## 0.653.0 — 2026-12-16
+
+### 주요 변경
+
+- **release** — 맥 dmg(서명 없음)를 정식 릴리스에 추가 (#6007) (`f043fde`)
+
+### 기능
+
+- **release** — 맥 dmg(서명 없음)를 정식 릴리스에 추가 (#6007) (`f043fde`)
+
+## 0.652.1 — 2026-12-16
+
+### 주요 변경
+
+- **mac-launch** — 새 클론에서 의존성 설치 전에 esbuild 를 불러 죽던 문제 (#6006) (`b497375`)
+
+### 수정
+
+- **mac-launch** — 새 클론에서 의존성 설치 전에 esbuild 를 불러 죽던 문제 (#6006) (`b497375`)
+
+## 0.652.0 — 2026-12-16
+
+### 주요 변경
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+### 기능
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+<details>
+<summary>개발</summary>
+
+### CI
+
+- 소유자 맥북을 mac-owner 러너로 (포크 PR 금지) (#6004) (`e7b562a`)
+
+</details>
+
+## 0.651.2 — 2026-12-15
+
+### 주요 변경
+
+- **ai** — send bundled tilesets as diffs over Pi heavyWire and raise body cap (#6001) (`19c14fc`)
+
+### 수정
+
+- **ai** — send bundled tilesets as diffs over Pi heavyWire and raise body cap (#6001) (`19c14fc`)
+
 ## 0.651.1 — 2026-12-15
 
 ### 주요 변경

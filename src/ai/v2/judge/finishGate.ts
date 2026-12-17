@@ -355,8 +355,14 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
     }
   }
 
-  // 4) 오프닝 전용 생성 CG 및 핵심 이벤트 CG
-  const openingSeq = (project.system as unknown as { opening?: { enabled?: boolean; scenes?: Array<{ kind?: string; resourceId?: string; composition?: unknown }> } } | undefined)?.opening;
+  // 4) 오프닝 연출 패러다임(생성 CG · 3D/2.5D 공간 엔진 · 2D 모션그래픽 · 인맵 라이브 무대 · 스토리북) 및 핵심 이벤트 CG
+  const openingSeq = (project.system as unknown as {
+    opening?: {
+      enabled?: boolean;
+      stage?: unknown;
+      scenes?: Array<{ id?: string; kind?: string; resourceId?: string; composition?: Record<string, unknown> }>;
+    };
+  } | undefined)?.opening;
   const openingHasCustomArt = Boolean(
     openingSeq?.enabled && Array.isArray(openingSeq.scenes) && openingSeq.scenes.some((sc) => {
       if (sc.kind === "image") return isUploaded(sc.resourceId);
@@ -367,12 +373,41 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
       return false;
     }),
   );
-  if (openingSeq?.enabled && !openingHasCustomArt && !accepted("opening")) {
+  const openingHas3dEngine = Boolean(
+    openingSeq?.enabled && Array.isArray(openingSeq.scenes) && openingSeq.scenes.some((sc) =>
+      sc.kind === "animatic" && Boolean(sc.composition && sc.composition.engine3d)),
+  );
+  const openingHasLiveStage = Boolean(openingSeq?.enabled && openingSeq.stage);
+  const openingHasProcedural2dCraft = Boolean(
+    openingSeq?.enabled && Array.isArray(openingSeq.scenes) && openingSeq.scenes.some((sc) => {
+      if (String(sc.id ?? "").startsWith("bp-open-") || sc.kind !== "animatic" || !sc.composition) return false;
+      const comp = sc.composition as {
+        paper?: unknown;
+        ground?: unknown;
+        scanlines?: unknown;
+        layers?: Array<{ kind?: string; clip?: unknown; particles?: unknown; shaft?: unknown; glow?: unknown }>;
+      };
+      if (comp.paper || comp.ground || comp.scanlines) return true;
+      return (comp.layers ?? []).some((l) =>
+        l.kind === "path" || l.kind === "shape" || Boolean(l.clip) || Boolean(l.particles) || Boolean(l.shaft) || Boolean(l.glow));
+    }),
+  );
+  const openingHasStorybook = Boolean(
+    project.meta?.oprnOpeningBook
+    && openingSeq?.enabled
+    && Array.isArray(openingSeq.scenes)
+    && openingSeq.scenes.length >= 4
+    && !openingSeq.scenes.some((sc) => sc.kind === "image" && !isUploaded(sc.resourceId)),
+  );
+  const openingHasAuthoredParadigm =
+    openingHasCustomArt || openingHas3dEngine || openingHasLiveStage || openingHasProcedural2dCraft || openingHasStorybook;
+
+  if (openingSeq?.enabled && !openingHasAuthoredParadigm && !accepted("opening")) {
     const refHint = isUploaded(titleBg) ? `, referenceResourceId:${JSON.stringify(titleBg)}` : "";
     out.push(tagged(
       "ship",
       "art-generation",
-      `오프닝이 켜져 있지만 전용 생성 일러스트 없이 맵 화면·텍스트만 쓰고 있다 — generate_art{target:"opening", prompt:<이 게임의 도입 핵심 장면>${refHint}} 으로 오프닝 일러스트를 생성하고 compose_opening 에 연결한다.`,
+      `오프닝이 아직 자동 조립된 맵 캡처(bp-open-*)나 기본 스틸 수준에 머물러 있다 — recommend_opening_engine{genre, setting, mood} 로 이 작품에 가장 어울리는 방식을 골라 ① compose_3d_opening(hd2d-diorama · voxel-baked-ao · ps1-retro-3d · pixelated-3d · depth-mesh-25d), ② compose_opening(generate_art{target:"opening", prompt:<도입 핵심 장면>${refHint}} 전용 CG + 2D 60기법/에디토리얼 OP/자유 레이어), ③ author_opening_stage(실제 맵 라이브 무대), ④ make_opening_storybook(전용 삽화 그림책) 중 하나로 연출한다.`,
       { variant: "opening-art" },
     ));
   }
@@ -394,13 +429,16 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
     return !asset.id.startsWith("appearance-");
   });
   const totalEvents = maps.reduce((sum, m) => sum + (m.events?.length ?? 0), 0);
-  const hasOpening = !!openingSeq?.enabled;
+  const hasOpening = Boolean(openingSeq?.enabled);
   if ((hasOpening || totalEvents >= 2) && !hasStoryCg && !accepted("cg") && !accepted("opening")) {
     const refHint = isUploaded(titleBg) ? `, referenceResourceId:${JSON.stringify(titleBg)}` : "";
+    const keepOpeningNote = (openingHas3dEngine || openingHasLiveStage || openingHasProcedural2dCraft || openingHasStorybook)
+      ? " (이미 연출한 3D·모션·라이브 무대·스토리북 오프닝은 덮어쓰지 말고 인게임 컷신용 target:\"cg\" 로 생성해 이벤트 picture 명령에 연결한다)"
+      : " (또는 target:\"opening\" 으로 생성해 compose_opening / depth-mesh-25d / make_opening_storybook 에 연결한다)";
     out.push(tagged(
       "ship",
       "art-generation",
-      `이 게임에 오프닝·핵심 컷신용 전용 일러스트 CG가 한 장도 없다 — generate_art{target:"cg", prompt:<핵심 사건·회상·대면 장면>${refHint}} (또는 target:"opening" + compose_opening) 로 핵심 장면 CG를 1장 이상 생성해 이벤트 picture 명령이나 오프닝에 연결한다.`,
+      `이 게임에 핵심 장면용 전용 일러스트 CG가 한 장도 없다 — generate_art{target:"cg", prompt:<핵심 사건·회상·대면 장면>${refHint}} 로 1장 이상 생성해 이벤트 picture 명령에 연결한다${keepOpeningNote}.`,
       { variant: "event-cg" },
     ));
   }

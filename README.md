@@ -147,17 +147,17 @@ Bundled tilesets ship with reference documents the assistant can read, so it can
 
 ## Download
 
-Desktop builds for Windows and Linux are attached to each [release](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases). The buttons at the top download the newest one.
+Desktop builds for Windows, Linux and macOS are attached to each [release](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases). The buttons at the top download the newest one.
 
 - **Windows** — run the installer (`OPRN.Studio-windows-setup.exe`). It installs for your user only (no admin) and opens the app; later launches start right away. A no-install [portable EXE](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases/latest/download/OPRN.Studio-windows.exe) is also attached, but it unpacks itself on every launch and is much slower to open.
 - **Linux** — `chmod +x` the AppImage, then run it.
-- **macOS** — no packaged build yet. Use the source command below.
+- **macOS** — download the [Apple Silicon DMG](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases/latest/download/OPRN.Studio-mac-arm64.dmg) or the [Intel DMG](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases/latest/download/OPRN.Studio-mac-x64.dmg) and drag the app into Applications. The app is not signed or notarized by Apple, so the first launch shows a warning: close it, then open **System Settings > Privacy & Security** and click **Open Anyway** (on macOS 15 and later, right-click > Open no longer skips the warning).
 
 If a button shows "Not Found", a new release is still uploading. Pick the previous one from the [release list](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases).
 
 ## Quick start
 
-For macOS, or to run from source. You need [Node.js 24 LTS](https://nodejs.org/).
+To run from source. You need [Node.js 24 LTS](https://nodejs.org/).
 
 ```bash
 npm ci

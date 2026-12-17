@@ -1,6 +1,7 @@
 name: desktop-release
 
 # 정식 vX.Y.Z 릴리스의 AppImage·윈도우 설치판(NSIS)·portable exe 를 mdc2 에서 만든다.
+# 맥 dmg(arm64·x64, 서명·공증 없음, ad-hoc 봉인)는 소유자 맥북(mac-owner)이 동시에 굽고, 둘 다 올린 뒤에만 발행한다(2026-12-16).
 #
 # 윈도우 기본 다운로드를 설치판으로 (2026-11-24, qa1124 항목 1): portable 은 실행할 때마다 1.89GB 를
 # 풀어 아이콘을 눌러도 30초 넘게 아무것도 안 뗴다. 설치판은 설치 때 한 번만 푼다. README 의 윈도우 단추는
@@ -61,14 +62,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  packages:
+  # 대상 릴리스와 모자란 자산을 정한다. 리눅스·윈도(packages)와 맥(mac)은 서로 기다리지 않고 동시에 굽는다.
+  plan:
     if: github.repository == 'MovieHolic-Plex/OpenRPGMaker' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && github.event.release.prerelease == false))
-    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-heavy"]') || 'ubuntu-latest' }}
-    timeout-minutes: 180
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && fromJSON('["self-hosted","linux","x64","mdc2"]') || 'ubuntu-latest' }}
+    timeout-minutes: 10
     outputs:
       tag: ${{ steps.target.outputs.tag }}
       source_ref: ${{ steps.target.outputs.source_ref }}
+      draft: ${{ steps.preflight.outputs.draft }}
       needed: ${{ steps.preflight.outputs.needed }}
+      mac_needed: ${{ steps.preflight.outputs.mac_needed }}
     steps:
       # ── ① 대상 결정 ────────────────────────────────────────────────────────────
       # 초안이면 이벤트의 release.tag_name 이 비어 오는 경우가 있어(발행 전) 입력·스케줄 순으로 찾는다.
@@ -90,7 +94,7 @@ jobs:
             # 빌드하다 spawn wine ENOENT 로 예약 실행이 계속 실패했다(run 45524084140·45591113927).
             tag="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" --jq '
               def ver: .tag_name | sub("^v"; "") | split(".") | map(tonumber);
-              def need: ver as $p | if ($p[0] > 0 or $p[1] >= 420) then 9 else 6 end;
+              def need: ver as $p | if ($p[0] > 0 or $p[1] > 652 or ($p[1] == 652 and $p[2] >= 1)) then 13 elif ($p[1] >= 420) then 9 else 6 end;
               [ .[] | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))
                     | . + { incomplete: (.draft or ((.assets | map(select((.size // 0) > 0)) | length) < need)) } ] as $all
               | ([ $all[] | select(.incomplete | not) | ver ] | max // [-1]) as $floor
@@ -151,19 +155,39 @@ jobs:
                "OPRN.Studio-Setup-\($v).exe","OPRN.Studio.\($v).exe","OPRN.Studio-\($v).AppImage"] + feed($v)
             | map(select(. as $n | ($a | map(select(.name == $n and (.size // 0) > 0)) | length) == 0))
             | join(" ")')"
+          # 맥 dmg 는 0.652.1 부터 실린다(소유자 맥북 러너 mac-owner 가 굽는다). 리눅스·윈도와 따로 판정해 모자란 쪽만 굽는다.
+          missing_mac="$(printf '%s' "$json" | jq -r --arg v "$version" 'def mac($v): ($v | split(".") | map(tonumber)) as $p | if ($p[0] > 0 or $p[1] > 652 or ($p[1] == 652 and $p[2] >= 1)) then ["OPRN.Studio-mac-arm64.dmg","OPRN.Studio-mac-x64.dmg","OPRN.Studio-\($v)-arm64.dmg","OPRN.Studio-\($v)-x64.dmg"] else [] end;
+            (.assets // []) as $a
+            | mac($v)
+            | map(select(. as $n | ($a | map(select(.name == $n and (.size // 0) > 0)) | length) == 0))
+            | join(" ")')"
           if [[ "$DRY_RUN" == "true" ]]; then
             echo "시험 빌드(dry_run) — 자산과 상관없이 만들기만 한다. 올리기·발행은 건너뛴다."
             echo "needed=true" >> "$GITHUB_OUTPUT"
-          elif [[ -z "$missing" ]]; then
-            echo "$TAG 은 자산 6개가 모두 있다 — 빌드를 건너뛴다"
+            echo "mac_needed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$missing" ]]; then
+            echo "$TAG 은 리눅스·윈도 자산이 모두 있다 — 그 빌드를 건너뛴다"
             echo "needed=false" >> "$GITHUB_OUTPUT"
           else
             echo "$TAG 에 없는/빈 자산: $missing"
             echo "needed=true" >> "$GITHUB_OUTPUT"
           fi
+          if [[ -z "$missing_mac" ]]; then
+            echo "mac_needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$TAG 에 없는/빈 맥 자산: $missing_mac"
+            echo "mac_needed=true" >> "$GITHUB_OUTPUT"
+          fi
 
+  packages:
+    needs: plan
+    if: needs.plan.outputs.needed == 'true'
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-heavy"]') || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    steps:
       - name: mdc2 도구와 디스크 확인
-        if: steps.preflight.outputs.needed == 'true'
         run: |
           set -euo pipefail
           id -un
@@ -182,7 +206,7 @@ jobs:
       # `.git/info/sparse-checkout`(`!public/**`, `!*.png`, `!public/assets/shared/**`)이 섞이면
       # public/ 전체가 빠진 채 359MB 패키지가 구워졌다(2026-12-01 v0.478~v0.486 실측). 빈 폴더에서 받는다(_tool 캐시는 유지).
       - name: mdc2 작업 폴더 비우기
-        if: runner.environment == 'self-hosted' && (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true')
+        if: runner.environment == 'self-hosted'
         run: |
           set -euo pipefail
           find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
@@ -193,9 +217,9 @@ jobs:
       # 직후 verify-desktop-dist.mjs --stage checkout 이 public/ 추적 파일 100% 실존을 검증한다.
       - name: mdc2 로컬 git 미러 고속 체크아웃
         id: mirror_checkout
-        if: runner.environment == 'self-hosted' && (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true')
+        if: runner.environment == 'self-hosted'
         env:
-          SOURCE_REF: ${{ steps.target.outputs.source_ref }}
+          SOURCE_REF: ${{ needs.plan.outputs.source_ref }}
         run: |
           set -uo pipefail
           t0=$SECONDS
@@ -288,10 +312,10 @@ jobs:
           echo "hit=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        if: (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true') && steps.mirror_checkout.outputs.hit != 'true'
+        if: steps.mirror_checkout.outputs.hit != 'true'
         with:
           # source_ref 는 빌드할 트리, tag 는 올릴 릴리스다.
-          ref: ${{ steps.target.outputs.source_ref }}
+          ref: ${{ needs.plan.outputs.source_ref }}
           fetch-depth: 1
           persist-credentials: false
           # 데스크톱 빌드에 쓰지 않는 대용량 작업·문서·시험 폴더(~1.2GB: tiledata·harness-data·assets/source·test 등)는 받지 않는다.
@@ -320,17 +344,14 @@ jobs:
             !/evals/
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        if: steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true'
         with:
           node-version: 24
 
       # sparse-checkout 오염 등으로 public/ 추적 파일이 하나라도 빠졌으면 무거운 빌드 전에 1초 안에 실패시킨다.
       - name: 체크아웃 public/ 자산 완결성 확인
-        if: steps.preflight.outputs.needed == 'true'
         run: node scripts/verify-desktop-dist.mjs --stage checkout
 
       - name: 릴리스 캐시와 bun
-        if: steps.preflight.outputs.needed == 'true'
         env:
           BUN_VERSION: '1.4.2' # ci-fast 와 같은 컴파일러
         run: |
@@ -370,7 +391,6 @@ jobs:
 
       # 태그마다 소스는 다를 수 있으므로 배포 절차는 워크플로에 둔다.
       - name: 의존성 복원 및 Electron·렌더러·데모 병렬 빌드
-        if: steps.preflight.outputs.needed == 'true'
         env:
           # 데모 정의·직렬화·내보내기·번들 타일셋이 바뀌지 않았으면 직전 캐시를 재사용한다(chrono-bell 8분 병목 제거).
           OPRN_BAKE_DEMOS_CACHE_SCOPE: flagship
@@ -490,7 +510,6 @@ jobs:
 
       # 공용 초상·장소 내려받기는 패키지에서 빼고, 앱이 처음 쓸 때 이 커밋의 public/ 에서 받는다(electron/main/assetsOnDemand.ts).
       - name: 필요할 때 받을 자산 빼기
-        if: steps.preflight.outputs.needed == 'true'
         run: |
           node scripts/desktop-ondemand-assets.mjs
           test -s dist/ondemand-assets.json
@@ -500,13 +519,12 @@ jobs:
           node scripts/verify-desktop-dist.mjs --stage dist
 
       - name: 데스크톱 패키지 압축
-        if: steps.preflight.outputs.needed == 'true'
         env:
           # 고속 릴리스용: 레벨 1(고속 LZMA2) + 40코어 mdc2-heavy 단계별 최대 활용.
           # 1단계: win-nsis(24) + AppImage mksquashfs(16, gzip -1) = 40코어 정확 배분.
           # AppImage(gzip -1)가 먼저 끝나면 win 패키징 완료를 기다리지 않고 Linux 자산 3개(1.47GB)를 즉시 백그라운드 업로드해 업로드 단계를 오버랩한다.
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.target.outputs.tag }}
+          TAG: ${{ needs.plan.outputs.tag }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           ELECTRON_BUILDER_COMPRESSION_LEVEL: 1
           SEVENZIP_MEMUSE: 4g
@@ -780,7 +798,7 @@ jobs:
 
       # 시험 빌드는 여기서 끝난다: 형식(설치판은 NSIS 설치기, portable 은 스플래시를 품은 자기 해제 exe)과 크기를 남긴다.
       - name: 시험 빌드 산출물 보고
-        if: steps.preflight.outputs.needed == 'true' && inputs.dry_run
+        if: inputs.dry_run
         run: |
           set -euo pipefail
           out=dist-packages
@@ -800,10 +818,10 @@ jobs:
           done
 
       - name: 릴리스 자산 업로드
-        if: steps.preflight.outputs.needed == 'true' && !inputs.dry_run
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.target.outputs.tag }}
+          TAG: ${{ needs.plan.outputs.tag }}
         run: |
           set -euo pipefail
           out=dist-packages
@@ -881,24 +899,205 @@ jobs:
           if (( upload_status != 0 )); then exit "$upload_status"; fi
           echo "업로드 완료: $TAG (총 ${#assets[@]}개 · 사전 업로드 ${skipped_pre}개 · 업데이트 파일 ${#feed[@]}개)"
 
-      # ── ③ 검증 → 발행 ──────────────────────────────────────────────────────────
-      # 이름·크기를 한 번 더 읽어 확인한다. 발행은 그 뒤에만. 검증에 실패하면 스텝이 실패해
-      # 릴리스는 초안으로 남고 latest 는 이전 정상 릴리스를 계속 가리킨다.
-      - name: 자산 검증 후 발행
-        if: (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true') && !inputs.dry_run
+  # 맥 dmg(arm64·x64) — 소유자 맥북(mac-owner)에서 굽는다. 그 러너는 포크 코드를 돌리지 않는다: if 의 신뢰 이벤트 허용 목록을
+  # scripts/check-self-hosted-workflows.mjs 가 집행한다(release 는 저장소 쓰기 권한자만 만든다).
+  # Apple 개발자 서명·공증은 없다. 대신 ad-hoc 봉인(identity "-")은 한다 — Electron 원본은 리소스 봉인 없는 링커 서명뿐이라,
+  # 이름·Info.plist 를 바꾼 앱을 그대로 내면 codesign 검사가 Fatal 이 되고 macOS 는 «손상됨»으로 막아 «그래도 열기»조차 없다
+  # (2026-12-16 맥북 실측: 봉인 없음 → syspolicy_check «Codesign Error · Fatal», ad-hoc 봉인 → «Adhoc Signed App · Warning»).
+  # 맥북은 PNG 재압축(oxipng, linux x64 전용)을 건너뛴다 — 화소는 같고 패키지가 조금 클 뿐이다.
+  # 맥북이 꺼져 있으면 이 job 이 러너를 기다리고, 발행(publish)도 기다린다. 초안으로 남을 뿐 latest 는 직전 정상 판을 준다.
+  mac:
+    needs: plan
+    if: contains(fromJSON('["workflow_dispatch","schedule","release"]'), github.event_name) && needs.plan.outputs.mac_needed == 'true'
+    runs-on: [self-hosted, macOS, ARM64, mac-owner]
+    timeout-minutes: 150
+    steps:
+      - name: 이전 작업 공간 비우기
+        if: runner.environment == 'self-hosted'
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.plan.outputs.source_ref }}
+          fetch-depth: 1
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/tiledata/*
+            /tiledata/gen-kits.lock.json
+            /tiledata/worldmap-kit.lock.json
+            !/harness-data/*
+            /harness-data/game-concepts/
+            !/assets/source/
+            !/assets/emerald-monster-v2/
+            !/openwiki/
+            !/test/
+            !/report-assets/
+            !/verify-shots/
+            !/examples/
+            !/showcase/
+            !/docs/
+            !/qa-runs/
+            !/harness/
+            !/evals/
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: 체크아웃 public/ 자산 완결성 확인
+        run: node scripts/verify-desktop-dist.mjs --stage checkout
+
+      - name: 맥 캐시·bun·디스크
+        env:
+          BUN_VERSION: '1.4.2'
+        run: |
+          set -euo pipefail
+          cache="$HOME/.cache/oprn-desktop"
+          mkdir -p "$cache"/{electron,electron-builder,npm,demos}
+          free_kib=$(df -Pk "$cache" | awk 'NR == 2 {print $4}')
+          if (( free_kib < 30 * 1024 * 1024 )); then
+            echo "::error::맥 빌드에는 30 GiB 이상 여유 공간이 필요하다."
+            exit 1
+          fi
+          printf '%s\n' "ELECTRON_CACHE=$cache/electron" "ELECTRON_BUILDER_CACHE=$cache/electron-builder" \
+            "OPRN_BAKE_DEMOS_CACHE_DIR=$cache/demos" "npm_config_cache=$cache/npm" "NPM_CONFIG_CACHE=$cache/npm" >> "$GITHUB_ENV"
+          prefix="$cache/bun-$BUN_VERSION"
+          if [[ "$("$prefix/bin/bun" --version 2>/dev/null || true)" != "$BUN_VERSION" ]]; then
+            npm_config_cache="$cache/npm" npm install --global --prefix "$prefix" "bun@$BUN_VERSION"
+          fi
+          "$prefix/bin/bun" --version
+          echo "$prefix/bin" >> "$GITHUB_PATH"
+
+      - name: 의존성·Electron·렌더러·데모 빌드
+        env:
+          OPRN_BAKE_DEMOS_CACHE_SCOPE: flagship
+        run: |
+          set -euo pipefail
+          npm ci
+          node scripts/build-electron.mjs
+          OPRN_SKIP_PUBLIC_COPY=1 OPRN_ASSUME_ALL_BGM_INSTALLED=1 npx --no-install vite build --configLoader runner
+          cp -Rc public/. dist/ 2>/dev/null || cp -R public/. dist/
+          demos_stage="$RUNNER_TEMP/demos-stage"
+          rm -rf "$demos_stage"
+          npm run bake:demos -- --out "$demos_stage"
+          mkdir -p dist/demos
+          shopt -s nullglob
+          for f in "$demos_stage"/demos/*; do mv -f -- "$f" dist/demos/; done
+          if [[ -d "$demos_stage/assets/cc0/audio/catalog" ]]; then
+            mkdir -p dist/assets/cc0/audio/catalog
+            for f in "$demos_stage"/assets/cc0/audio/catalog/*; do mv -f -- "$f" dist/assets/cc0/audio/catalog/; done
+          fi
+          rm -rf "$demos_stage"
+          test -s dist/demos/chrono-bell.project.json
+          node scripts/desktop-ondemand-assets.mjs
+          test -s dist/ondemand-assets.json
+          node scripts/verify-desktop-dist.mjs --stage dist
+
+      # CSC_IDENTITY_AUTO_DISCOVERY=false 는 두지 않는다 — 그 값이면 electron-builder 가 ad-hoc 봉인까지 건너뛴다(2026-12-16 dry_run 실측).
+      # 설정의 identity "-" 는 키체인을 찾지 않고 인증서 없는 ad-hoc 봉인만 한다.
+      - name: 맥 dmg 굽기(ad-hoc 봉인, 공증 없음)
+        run: |
+          set -euo pipefail
+          rm -rf dist-packages-mac
+          npx --no-install electron-builder \
+            --config scripts/electron-builder.config.mjs --publish never \
+            --mac dmg --arm64 --x64 \
+            -c.directories.output=dist-packages-mac
+          ls -l dist-packages-mac
+          # electron-builder 는 x64 를 mac/, arm64 를 mac-arm64/ 에 푼다.
+          for dir in dist-packages-mac/mac dist-packages-mac/mac-arm64; do
+            app="$(ls -d "$dir"/*.app)"
+            echo "== $app ($(lipo -archs "$app/Contents/MacOS/OPRN Studio"))"
+            # 봉인이 깨졌으면 사용자에게 «손상됨»이 뜬다 — 여기서 막는다.
+            codesign --verify --deep --strict --verbose=1 "$app"
+            codesign -dv "$app" 2>&1 | grep -E '^(Identifier|Signature)='
+          done
+          for arch in arm64 x64; do
+            dmg="$(ls dist-packages-mac/OPRN.Studio-*-${arch}.dmg)"
+            size=$(stat -f %z "$dmg")
+            echo "$dmg $size bytes"
+            if (( size == 0 || size >= 2 * 1024 * 1024 * 1024 )); then echo "::error::$dmg 크기 범위 초과"; exit 1; fi
+          done
+
+      # gh 가 없는 맥북이라 GitHub API 를 curl 로 부른다. 같은 이름이 있으면 지우고 올린다(--clobber 와 같다).
+      - name: 맥 자산 업로드
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.target.outputs.tag }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          auth=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json")
+          id="$(curl -fsSL "${auth[@]}" "$api/releases?per_page=100" | jq -r --arg t "$TAG" 'map(select(.tag_name == $t)) | first | .id // empty')"
+          [[ -n "$id" ]] || { echo "::error::$TAG 릴리스를 찾지 못함"; exit 1; }
+          upload() {
+            local file="$1" name="$2" attempt old
+            for attempt in 1 2 3; do
+              old="$(curl -fsSL "${auth[@]}" "$api/releases/$id/assets?per_page=100" | jq -r --arg n "$name" 'map(select(.name == $n)) | first | .id // empty')"
+              if [[ -n "$old" ]]; then curl -fsSL -X DELETE "${auth[@]}" "$api/releases/assets/$old" > /dev/null || true; fi
+              if curl -fsSL -X POST "${auth[@]}" -H "Content-Type: application/x-apple-diskimage" \
+                --data-binary "@$file" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$id/assets?name=$name" > /dev/null; then
+                echo "  uploaded: $name"
+                return 0
+              fi
+              sleep "$((attempt * 5))"
+            done
+            echo "::error::업로드 실패: $name"
+            return 1
+          }
+          for arch in arm64 x64; do
+            dmg="$(ls dist-packages-mac/OPRN.Studio-*-${arch}.dmg)"
+            upload "$dmg" "$(basename "$dmg")"
+            upload "$dmg" "OPRN.Studio-mac-${arch}.dmg"
+          done
+
+  # ── ③ 검증 → 발행 ──────────────────────────────────────────────────────────
+  # 리눅스·윈도(packages)와 맥(mac)이 다 올린 뒤에만 이름·크기를 한 번 더 읽어 확인하고 발행한다.
+  # 한쪽이라도 실패하면 이 job 은 돌지 않고 릴리스는 초안으로 남는다 → latest 는 이전 정상 릴리스를 계속 가리킨다.
+  publish:
+    needs: [plan, packages, mac]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.tag != '' && !inputs.dry_run && contains(fromJSON('["success","skipped"]'), needs.packages.result) && contains(fromJSON('["success","skipped"]'), needs.mac.result) && (needs.plan.outputs.needed == 'true' || needs.plan.outputs.mac_needed == 'true' || needs.plan.outputs.draft == 'true')
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && fromJSON('["self-hosted","linux","x64","mdc2"]') || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - name: mdc2 작업 폴더 비우기
+        if: runner.environment == 'self-hosted'
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
+      # 발행 본문(CHANGELOG 절)과 그걸 읽는 scripts/lib 만 받는다.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.plan.outputs.source_ref }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /CHANGELOG.md
+            /scripts/lib/
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: 자산 검증 후 발행
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
         run: |
           set -euo pipefail
           version="${TAG#v}"
           # releases/tags/{tag} 는 초안에 404 를 준다(2026-11-08 v0.410.0 실측) — 초안을 찾으려면 목록에서 고른다.
           json="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "map(select(.tag_name == \"$TAG\")) | first // empty")"
           if [[ -z "$json" ]]; then echo "::error::$TAG 릴리스를 찾지 못함"; exit 1; fi
-          report="$(printf '%s' "$json" | jq -r --arg v "$version" 'def feed($v): ($v | split(".") | map(tonumber)) as $p | if ($p[0] > 0 or $p[1] >= 420) then ["latest.yml","latest-linux.yml","OPRN.Studio-Setup-\($v).exe.blockmap"] else [] end;
+          report="$(printf '%s' "$json" | jq -r --arg v "$version" 'def mac($v): ($v | split(".") | map(tonumber)) as $p | if ($p[0] > 0 or $p[1] > 652 or ($p[1] == 652 and $p[2] >= 1)) then ["OPRN.Studio-mac-arm64.dmg","OPRN.Studio-mac-x64.dmg","OPRN.Studio-\($v)-arm64.dmg","OPRN.Studio-\($v)-x64.dmg"] else [] end;
+            def feed($v): ($v | split(".") | map(tonumber)) as $p | if ($p[0] > 0 or $p[1] >= 420) then ["latest.yml","latest-linux.yml","OPRN.Studio-Setup-\($v).exe.blockmap"] else [] end;
             (.assets // []) as $a
             | ["OPRN.Studio-windows-setup.exe","OPRN.Studio-windows.exe","OPRN.Studio-linux.AppImage",
-               "OPRN.Studio-Setup-\($v).exe","OPRN.Studio.\($v).exe","OPRN.Studio-\($v).AppImage"] + feed($v)
+               "OPRN.Studio-Setup-\($v).exe","OPRN.Studio.\($v).exe","OPRN.Studio-\($v).AppImage"] + feed($v) + mac($v)
             | map(. as $n | { name: $n, size: (($a | map(select(.name == $n)) | first | .size) // 0) })')"
           echo "$report" | jq -r '.[] | "  \(.name): \(.size) bytes"'
           bad="$(echo "$report" | jq -r '[.[] | select(.size <= 0) | .name] | join(" ")')"
@@ -929,18 +1128,36 @@ jobs:
               echo "CHANGELOG 에서 $version 절을 못 읽음 — 기존 본문을 유지하고 발행한다."
             fi
           fi
+          # 맥 dmg 가 실리는 판이면 설치 안내 한 단락을 본문 끝에 한 번만 붙인다(표식으로 중복을 막는다). 발행된 릴리스에도 붙인다 —
+          # 맥 자산을 뒤늦게 채운 판(workflow_dispatch)도 안내가 있어야 한다. 지금 본문은 위에서 바꿨을 수 있으니 다시 읽는다.
+          if [[ "$(printf '%s' "$report" | jq '[.[] | select(.name | endswith(".dmg"))] | length')" -gt 0 ]]; then
+            body="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq '.body // ""')"
+            if [[ "$body" != *'<!-- oprn-mac-install -->'* ]]; then
+              mac_notes="$(mktemp)"
+              { printf '%s\n\n' "$body"; cat << 'EOF'; } > "$mac_notes"
+          <!-- oprn-mac-install -->
+          ### macOS 설치
+          Apple Silicon(M1 이후)은 `OPRN.Studio-mac-arm64.dmg`, Intel 맥은 `OPRN.Studio-mac-x64.dmg` 를 받아 앱을 응용 프로그램 폴더로 끌어 넣습니다.
+          Apple 개발자 서명·공증이 없는 앱이라 처음 열면 «확인할 수 없음» 경고가 뜹니다. 경고를 닫고 **시스템 설정 > 개인정보 보호 및 보안** 아래쪽의 **그래도 열기**를 누르세요. macOS 15 부터는 우클릭 «열기»로 넘어갈 수 없습니다.
+          EOF
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -F "body=@$mac_notes" > /dev/null
+            fi
+          fi
           gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" \
             -F draft=false -F make_latest="$latest_flag" > /dev/null
           echo "$TAG 발행 완료 (latest=$latest_flag, 가장 높은 태그=$highest)"
 
       # 다운로드가 실제로 되는지 마지막으로 확인한다 — 이 링크가 README 의 주소다.
       - name: latest 다운로드 확인
-        if: (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true') && !inputs.dry_run
         env:
-          TAG: ${{ steps.target.outputs.tag }}
+          TAG: ${{ needs.plan.outputs.tag }}
         run: |
           set -euo pipefail
-          for name in OPRN.Studio-windows-setup.exe OPRN.Studio-windows.exe OPRN.Studio-linux.AppImage; do
+          names=(OPRN.Studio-windows-setup.exe OPRN.Studio-windows.exe OPRN.Studio-linux.AppImage)
+          if [[ -n "$(jq -rn --arg v "${TAG#v}" 'def mac($v): ($v | split(".") | map(tonumber)) as $p | if ($p[0] > 0 or $p[1] > 652 or ($p[1] == 652 and $p[2] >= 1)) then ["OPRN.Studio-mac-arm64.dmg","OPRN.Studio-mac-x64.dmg","OPRN.Studio-\($v)-arm64.dmg","OPRN.Studio-\($v)-x64.dmg"] else [] end; mac($v) | .[0] // empty')" ]]; then
+            names+=(OPRN.Studio-mac-arm64.dmg OPRN.Studio-mac-x64.dmg)
+          fi
+          for name in "${names[@]}"; do
             code="$(curl -sIL -o /dev/null -w '%{http_code}' "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name")"
             len="$(curl -sIL "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name" | grep -i '^content-length' | tail -1 | tr -d '\r' | awk '{print $2}')"
             echo "$name HTTP=$code Content-Length=${len:-0}"

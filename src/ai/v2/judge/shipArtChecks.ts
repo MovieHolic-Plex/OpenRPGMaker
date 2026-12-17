@@ -130,13 +130,20 @@ export function titleMismatch(project: Project): ShipBlocker[] {
 export function openingMissing(project: Project): ShipBlocker[] {
   const op = (project.system as unknown as Obj).opening as Obj | undefined;
   // 장면은 글이 있거나 그림(resourceId)·애니메틱 구성이 있어야 센다 — 빈 글 장면 둘로 관문을 통과하지 못하게.
-  const scenes = ((op?.scenes as Obj[] | undefined) ?? []).filter((sc) => String(sc.narration ?? "").trim() || sc.resourceId || sc.composition).length;
+  // 3D/2.5D 엔진(compose_3d_opening)은 단일 scene 안에 여러 3D shot(composition.engine3d.shots)을 담으므로 shot 단위를 함께 센다.
+  const validScenes = ((op?.scenes as Obj[] | undefined) ?? []).filter((sc) => String(sc.narration ?? "").trim() || sc.resourceId || sc.composition);
+  const sceneUnits = validScenes.reduce((sum, sc) => {
+    const comp = sc.composition as Obj | undefined;
+    const engine3d = comp?.engine3d as Obj | undefined;
+    const shots3d = Array.isArray(engine3d?.shots) ? engine3d.shots.length : 0;
+    return sum + Math.max(1, shots3d);
+  }, 0);
   const staged = !!op?.stage;
-  if (op && op.enabled !== false && (scenes >= 2 || staged)) return [];
+  if (op && op.enabled !== false && (sceneUnits >= 2 || staged)) return [];
   return [{
     id: "opening-missing",
-    message: `이 게임에는 오프닝이 없다(${!op || op.enabled === false ? "꺼져 있다" : `장면이 ${scenes}개뿐이다(둘 이상 필요)`}) — 새 게임을 누르면 설명 없이 곧바로 필드가 열린다. plan_opening·set_opening 으로 이 게임의 오프닝(장면 둘 이상, 첫 장면부터 이 이야기)을 짓고 {enabled:true} 로 둔다. 맵 위 무대는 author_opening_stage 로도 된다.`,
-    evidence: `opening.enabled=${String(op?.enabled)} scenes=${scenes} stage=${staged}`,
+    message: `이 게임에는 오프닝이 없다(${!op || op.enabled === false ? "꺼져 있다" : `장면/샷이 ${sceneUnits}개뿐이다(둘 이상 필요)`}) — 새 게임을 누르면 설명 없이 곧바로 필드가 열린다. recommend_opening_engine 으로 이 게임 분위기에 맞는 연출을 골라 compose_3d_opening(3D/2.5D 5대 엔진), compose_opening(2D 60기법·에디토리얼 OP·자유 레이어), author_opening_stage(실제 맵 라이브 무대), make_opening_storybook(넘김형 그림책) 중 어울리는 방식으로 짓고 {enabled:true} 로 둔다.`,
+    evidence: `opening.enabled=${String(op?.enabled)} scenes=${validScenes.length} units=${sceneUnits} stage=${staged}`,
   }];
 }
 

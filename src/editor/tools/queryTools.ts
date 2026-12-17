@@ -786,7 +786,7 @@ function jrpgHeroesHintForNpcList(project: Project, query: string | undefined): 
 
 const listNpcGraphics: ToolDefinition = {
   name: "list_npc_graphics",
-  description: "NPC/캐릭터셋 후보의 실제 칩 이미지를 번호 순서로 보여주고 이름·외형·selectionId·nativeGraphic과 1:1 검토된 짝 얼굴(face)·흉상/전신 초상(portraitOptions)을 함께 조회한다. 프로젝트에 넣은 char-gen-v2·스토어·업로드 캐릭터가 있으면 최우선으로 표시되고, 번들 FantasyPeople 200종·ScarloxyPeople 126종·Wizarding 35종·Heroes1 8종·Modern 24종·Undead 16종·EasyRPG RTP 등 풍부한 직업·역할별 캐릭터가 모두 짝 얼굴·흉상·전신 초상과 함께 들어 있으므로, 구체적 역할·외형(예: 대장장이, 약초사, 길드 접수원, 주점 웨이트리스, 성기사, 연금술사, 도서관 사서, 어부, 음유시인, 해적 선장, 할머니, 좀비)으로 검색해 실제 그림을 보고 selectionId 또는 nativeGraphic을 그대로 쓴다. 상위 20개를 반환한다. "
+  description: "NPC/캐릭터셋 후보의 실제 칩 이미지를 번호 순서로 보여주고 이름·외형·selectionId·nativeGraphic과 1:1 검토된 짝 얼굴(face)·흉상/전신 초상(portraitOptions)을 함께 조회한다. 프로젝트에 넣은 char-gen-v3·스토어·업로드 캐릭터가 있으면 최우선으로 표시되고, 번들 FantasyPeople 200종 + Astra Master 4,112종(판타지 840·현대/학원 800·무림/조선 520·SF 352·리빙/신화 280·메카/안드로이드/외계 320·바람의나라 몬스터 200·동물 대백과 240·판타지 몬스터 320·SF 크리처/파트너 240)·ScarloxyPeople 126종·Wizarding 35종·Heroes1 8종·Modern 24종·Undead 16종·EasyRPG RTP 등 방대한 직업·역할·동물·몬스터·메카 캐릭터가 들어 있으므로, 구체적 역할·외형·종(예: 대장장이, 시바견, 도토리 다람쥐, 안드로이드, 슬라임, 청룡, 구미호, 넷러너, 조선 양반, 할머니)으로 검색해 실제 그림을 보고 selectionId 또는 nativeGraphic을 그대로 쓴다. 상위 20개를 반환한다. "
     + "이름 있는 새 인물인데 보여준 칸 중 요청한 생김새(머리 색·길이, 수염, 머리쓰개, 옷 색)와 맞는 것이 없으면 가장 가까운 칸으로 놓고 find_tools 로 generate_walk_chip 을 찾아 불러 그 인물의 걷기 칩을 만든다(수 분, 기다리지 않는다).",
   mode: "read",
   parameters: {

@@ -3,10 +3,13 @@ name: object-gen-v2
 description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furniture, props, vehicles, railings, and terrains in pure 1-pass Carbon Medium (gemini-4-carbon, medium) batches via OpenRPGMaker's harness/object-gen-v2 subrepo (`npm run harness -- object-gen-v2`). 건물·선루·옥탑·노점 등 건축 구조물은 단품으로 찍지 말고 `building-gen` 조립식으로 제작한다. 권장 LLM: Carbon (gemini-4-carbon, medium) 전용."
 ---
 
-# object-gen-v2 (v5 아키텍처) — Carbon Medium 1-Pass 비건물 오브젝트·지형 스킬
+# object-gen-v2 (v5 아키텍처 / object-gen-v5) — Carbon Medium · Astra Medium 비건물 오브젝트·지형 스킬
 
+> **아키텍처 버전 안내:** 저장소·CLI 슬러그는 하위 호환을 위해 `object-gen-v2`를 유지하지만, 내부 규격(`oprn-object-gen-v5-task/1`, `references/index.json`)은 **v5 아키텍처(`object-gen-v5`)** 다.
 > **적용 범위 경고 (필수, `2026-12-07` 오너 확정):** 건물·소형 상점·선루·옥탑·노점·키오스크 등 **모든 건축 구조물은 `object-gen-v2` 단품 PNG 로 찍지 않고 반드시 `building-gen` 조립식 부품 키트로 제작한다.** `object-gen-v2` 는 가구·소품·기계·차량·가로수·난간/펜스·간판·지형(비건물) 전용이다.
-> **모델 경고 (필수):** 이 파이프라인은 **`gemini-4-carbon` (`thought_level: "medium"`)** 전용으로 튜닝되었다. 하위 모델이나 낮은 추론 단계에서 실행하면 평면 `fillRect` 직사각형과 단색 검은 테두리로 퇴행한다.
+> **모델 권장 (2026-12-15 실증 업데이트):**
+> - **비건물 3/4 오브젝트·가구·차량:** **`gemini-4-carbon` (`thought_level: "medium"`)** 전용 튜닝 유지.
+> - **지형(47-블롭 길/수계/바이옴 · 16-마스크 울타리/선로 · 48×32 3-변주 3/4 절벽):** **`gpt-6.3-astra` (`medium`) + v3 유기적 무반복 레시피** 공식 지원 (`modern_city` 64종 전면 개편 + 타 세계관 확장 실증 완료 — 상세: `references/terrain.md`). 하위 모델이나 낮은 추론 단계에서 실행하면 평면 `fillRect` 직사각형과 단색 검은 테두리로 퇴행한다.
 
 ## v5 2축 분리 아키텍처 (화풍 통일 × 칩셋별 팔레트 자유)
 

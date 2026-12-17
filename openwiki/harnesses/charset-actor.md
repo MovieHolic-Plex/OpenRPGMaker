@@ -91,3 +91,13 @@ REQUEST는 source(path/sha256), palette, canvas, origin과 poses(id/direction/fr
 - 정본 원본·굽기(`char-gen-v2` 분리 관리): 모노레포 비대화 방지를 위해 원본 `.chr.txt`·QA 영수증·명단(`catalog/fantasy-people-200/`)과 배치/원화 이미지 입력 생성기(`seed-image` · `ref-check`)는 `/home/main/char-gen-v2`에서 관리하며, `char-gen-v2 install-oprn --oprn <OpenRPGMaker> [--check]` 로 `public/assets/generated/charsets/FantasyPeople{1..25}.png` + `src/assets/fantasyPeopleCharsets.json` 화소·명단 일치를 검증·갱신한다.
 - 배선: `src/assets/fantasyPeopleCharsets.ts` → `charsetCatalog.ts` · `charsetSemantics.ts` · `charsetQuery.ts`(`people` 분류 및 별칭) · `ai/v2/place/people.ts` · `generatedAssetResourceResolver.ts` · `project/io/resourceReferenceValidation.ts` · `project/charsetFamily.ts`(`fantasy-people` 계열) · `project/assetLicenseAudit.ts`(RTP CC BY 4.0 감사) · `catalog_sources.py`(공방 순환 입력 제외) · `public/assets/ATTRIBUTION.md`.
 - **RefmapDoll 전량 삭제 완료(2026-11-28):** 구 `RefmapDoll` 시트·배틀러·설치 스크립트를 물리 삭제했고, 구 저장본 역직렬화 보호를 위해 `src/assets/retiredAssets.ts` 에 은퇴 접두사로만 등록했다. `my-games/starlight-vale/project.json` 의 NPC 4명은 `FantasyPeople` 슬롯으로 교체했다.
+
+## 차세대 자율 파이프라인 `char-gen-v3` 업그레이드 (2026-12-14)
+
+- **독립 레포 · CLI · 스킬**: `MovieHolic-Plex/char-gen-v3` (`/home/main/char-gen-v3`, 글로벌 바이너리 `char-gen-v3`, 스킬 `char-gen-v3`). 기존 `char-gen-v2`는 200종 정본과 함께 `/home/main/char-gen-v2`에 레거시 보존한다.
+- **공식 권장 사양**: **`GPT-6.3 Astra` (`gpt-6.3-astra`, `reasoning effort = medium`) · 로컬 Codex CLI 자립 실행** (`gemini-4-carbon` · `fable` 계열 하위 호환).
+- **원스톱 실행 및 핵심 관문**:
+  - `char-gen-v3 generate --spec <spec.json> --out <dir> --model gpt-6.3-astra --effort medium --concurrency 8` 한 줄로 시드 → 병렬 도트 저작 → 기계 관문 자동 재시도 → EasyRPG·Scarloxy 통합 카나리 디코이 2종 적대적 블라인드 QA → FAIL 슬롯 자동 타겟 수리 → 포즈(`--poses`)·5표정 이중초상화(`--portraits`) → RM2000 시트/`oprn-store-pack/1` 컴파일까지 자립 완주한다.
+  - **EasyRPG 앞·뒷모습 팔 스윙(`0b1fc45`)**: 공식 `Template:0`/`Actor` 정본대로 `step 0/2` 하완 폭(`y=22..25`)이 `idle 1` 대비 `2~3px` 안쪽으로 오므라들며 앞손(밝음·`y=24..25`)과 뒷손(`1px` 위·그늘)이 교대 스윙하도록 기계 관문·QA 루브릭을 교정했다.
+  - **Scarloxy 중심축 잠금(`f7995d5`)**: `ScarloxyTemplate` 및 `check_scarloxy_gate_12f`에서 `D0/U0`를 `+1px` 정렬해 `x=12.5` 수평축 흔들림을 `0px`로 고정했다.
+  - **선글라스/바이저 커스텀 지원(`262a734`)**: `eyewear: true` 또는 `선글라스`/`sunglasses`/`shades`/`visor` 컨셉에 대해 좌우 대칭 다크 렌즈·반사광·옆모습 안경다리 및 `+1px` 강체 바운스 전용 안면 관문을 적용한다.

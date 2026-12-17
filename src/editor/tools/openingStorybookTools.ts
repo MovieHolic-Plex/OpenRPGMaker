@@ -8,8 +8,12 @@ import type { CinematicScene } from '@/project/types';
 const str:JsonSchema={type:'string'};
 const schema=(properties:Record<string,JsonSchema>,required:string[]):JsonSchema=>({type:'object',additionalProperties:false,properties,required});
 export const OPENING_STORYBOOK_TOOLS:readonly ToolDefinition[]=[
-  {name:'get_opening_direction',description:'서사 오프닝의 사건·읽기 시간·음악 모티프 기준. 그림책/시네마틱/대결 중 사용자 의도 우선.',mode:'read',parameters:schema({},[]),run:()=>({summary:'사건·문장·구도·음악의 인과를 먼저 설계합니다.',data:{
+  {name:'get_opening_direction',description:'서사 오프닝의 6대 연출 패러다임(3D/2.5D 공간 시네마·60기법 테마 모션·타이포 리릭 OP·인맵 연극 무대·그림 동화책·픽셀 애니매틱)과 사건·읽기 시간·음악 모티프 기준을 조회합니다.',mode:'read',parameters:schema({},[]),run:()=>({summary:'장르·분위기에 맞춰 recommend_opening_engine 으로 최적 패러다임을 고르고, 3D 공간 시네마·60기법 2D 모션·인맵 무대·동화책 중 가장 어울리는 형식으로 설계합니다.',data:{
     recipes:[
+      {style:'spatial-3d-cinema',structure:'recommend_opening_engine -> 2~4 3D camera dolly/crane shots -> atmospheric lighting/weather -> title reveal -> start-map handoff',composition:'5 native Three.js/2.5D engines via compose_3d_opening: hd2d-diorama (warm JRPG harbor/town diorama with 24×32 actors), ps1-retro-3d (cyberpunk/noir/sci-fi fog & vertex jitter), pixelated-3d (maritime lighthouse/airship/steampunk pixel shader), voxel-baked-ao (sky island/waterfall/floating kingdom), depth-mesh-25d (gothic/horror/mystery CG + depth parallax). Call recommend_opening_engine first.',motion:'Continuous 3D camera dolly/orbit (camFrom->camTo, lookFrom->lookTo), moving 3D modules or billboard actors, rain/snow/bloom.',tool:'recommend_opening_engine + compose_3d_opening'},
+      {style:'thematic-60-motion',structure:'genre-signature visual hook -> world/conflict motion shots -> climax reveal -> title-card',composition:'60 specialized motion techniques & custom layer compositions via compose_opening{shots:[…]}: sumi-ink-scroll & sword-slash-reveal (Joseon/Murim), clockwork-gears & train-window (steampunk/journey), stained-glass & tarot-spread (gothic/myth/mystery), tactical-map & long-march (war/strategy), woodcut-fable & shadow-puppet (folklore), or template:"custom" multi-layer CGs.',motion:'Parallax depth planes, clip masks, draw-on strokes, camera pan/zoom, petals/embers/snow/rain FX, beat-synced SE cues.',tool:'compose_opening'},
+      {style:'lyric-editorial-op',structure:'rhythmic typography hook -> cast silhouette/split-panels -> kinetic beat cuts -> title logo',composition:'Modern anime/urban-fantasy/mystery/romance opening via compose_opening templates anime-lyric-op, split-panels, kinetic-beat, silhouette-cast, neon-kanji, and VHS/CRT or halftone overlays.',motion:'BPM-locked cuts (bpm:96..148), split-panel slides, kinetic typography reveals, flash/hit transitions.',tool:'compose_opening'},
+      {style:'live-map-stage',structure:'real map lighting/weather -> hidden player camera pan -> real NPC route acting & emotes -> narration caption -> seamless transfer to startPos',composition:'Live in-engine theatrical stage on an actual game map via author_opening_stage (or short title shot + author_opening_stage match-cut hybrid). Ideal when real map architecture, interiors, escape rooms, taverns, or bustling streets should act directly.',motion:'camera pan, moveActor routes, approach, weather/particles, emotes, narration say (never combine letterbox with say).',tool:'author_opening_stage'},
       {style:'illustrated-cinematic',structure:'key-cg establishing (Ken Burns) -> map-tour of the real start place -> the threat/incident -> title-card',composition:'Pick the style from the game mood; the format is not judged, only that 2+ picture shots really move (camera, actors, FX). High-res illustration like Fallen Star: compose_opening{shots:[…]} builds 480×270 full-bleed shots in one call (key-cg when image generation is available, else bundled stills / map-view). Default for fantasy, drama and romance.',tool:'compose_opening'},
       {style:'parallax-panorama',structure:'sky layers drifting at different depths -> the land -> the place the story starts -> title',composition:'compose_opening day-sky / sunset-sky / night-sky / cloud-sea templates: several layers scrolling at different speeds give depth without new art. Good for journeys and adventure starts.',tool:'compose_opening'},
       {style:'pixel-animatic-opening',structure:'384×216 pixel-grid shots: kingdom -> oath -> corruption -> village -> sword draw -> pixel title -> start-map handoff',composition:'Retro 8/16-bit choice only — use it when the game is clearly retro pixel art; the grid crushes art to 64 colours and integer-upscales. Otherwise prefer illustrated-cinematic or parallax-panorama. Use dedicated backdrops, independent charset actors, captions, camera keys, region/light motion and dither/flash transitions. Do not create image/text storybook pages.',motion:'At least three deliberate moving layers per shot; actions must include kneeling oath, eye open/crystal crack, and sword draw rather than only ambient particles.',tool:'create_opening_animatic_shot + set_opening_pixel_grid + place_opening_charset_actor + set_opening_caption'},
@@ -45,32 +49,39 @@ export const OPENING_STORYBOOK_TOOLS:readonly ToolDefinition[]=[
     return {summary:'확인식 교수 포즈를 연결했습니다. 실제 프레임·원본 치수·Enter 진행은 플레이어에서 검증하세요.',data:{portraitResourceId:book.portraitResourceId,motion:book.portraitMotion,nativePlaybackVerified:false}};
   }},
   {name:'make_opening_storybook',description:'실제 그림과 원문으로 그림책 도입을 조립. 기본 confirm은 Enter를 기다리고 같은 그림에서 문장만 교체. auto는 명시적으로 요청한 타임라인.',mode:'write',preservesAuthoredRaster:true,parameters:schema({
-    slides:{type:'array',items:{type:'object',additionalProperties:false,required:['id','role','text'],properties:{id:str,role:{type:'string',enum:['world','rupture','stakes','invitation','handoff']},imageResourceId:str,text:str,durationMs:{type:'integer'}}}},
+    slides:{type:'array',items:{type:'object',additionalProperties:false,required:['role','text'],properties:{id:str,role:{type:'string',enum:['world','rupture','stakes','invitation','handoff']},imageResourceId:str,resourceId:str,text:str,durationMs:{type:'integer'}}}},
     ink:{type:'string',enum:['amber','ivory']},musicResourceId:str,progression:{type:'string',enum:['confirm','auto']},
   },['slides']),run:(p,args)=>{
-    if(!Array.isArray(args.slides)||args.slides.length<4||args.slides.length>8)throw new ToolError('그림책은4..8 패널입니다.',{code:'invalid-args'});
-    if(args.ink!==undefined&&!['amber','ivory'].includes(String(args.ink)))throw new ToolError('잉크 색상 오류.',{code:'invalid-args'});
-    if(args.progression!==undefined&&!['confirm','auto'].includes(String(args.progression)))throw new ToolError('진행 방식 오류.',{code:'invalid-args'});
+    if(!Array.isArray(args.slides)||args.slides.length<4||args.slides.length>8)throw new ToolError('그림책은 4..8 패널입니다(slides 4~8개).',{code:'invalid-args'});
+    if(args.ink!==undefined&&!['amber','ivory'].includes(String(args.ink)))throw new ToolError('잉크 색상 오류(amber|ivory).',{code:'invalid-args'});
+    if(args.progression!==undefined&&!['confirm','auto'].includes(String(args.progression)))throw new ToolError('진행 방식 오류(confirm|auto).',{code:'invalid-args'});
     const automatic=args.progression==='auto';
     const ink=args.ink==='ivory'?'#f0e9d7':'#e8bc72',ids=new Set<string>(),roles=new Set<string>();const scenes:CinematicScene[]=[];
     for(const [index,raw] of args.slides.entries()){
       if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new ToolError('패널 객체가 필요합니다.',{code:'invalid-args'});
-      const row=raw as Record<string,unknown>;if(Object.keys(row).some(k=>!['id','role','imageResourceId','text','durationMs'].includes(k)))throw new ToolError('지원하지 않는 패널 필드.',{code:'invalid-args'});
-      const {id,role,text,durationMs}=row;const imageResourceId=row.imageResourceId===''?undefined:row.imageResourceId;
-      if(typeof id!=='string'||!id.trim()||id.length>100||ids.has(id)||typeof role!=='string'||!['world','rupture','stakes','invitation','handoff'].includes(role))throw new ToolError('패널 ID/역할 오류.',{code:'invalid-args'});
-      if(typeof text!=='string'||!text.trim()||[...text].length>80||text.split('\n').length>3)throw new ToolError('원문은1..80자, 최대3행입니다.',{code:'invalid-args'});
-      if(automatic&&(!Number.isSafeInteger(durationMs)||Number(durationMs)<Math.max(2200,[...text.replace(/\s/g,'')].length/5*1000+700)||Number(durationMs)>15000))throw new ToolError('읽기 시간: 초당5자 +700ms, 2.2..15초를 확보하세요.',{code:'reading-time'});
-      if(imageResourceId!==undefined&&(typeof imageResourceId!=='string'||!hasOpeningImage(p,imageResourceId)))throw new ToolError('실제 패널 그림이 없습니다.',{code:'resource-not-found'});
-      if(index===0&&role!=='world'||index===args.slides.length-1&&role!=='handoff')throw new ToolError('첫 패널 world, 마지막 handoff가 필요합니다.',{code:'invalid-args'});
+      const row=raw as Record<string,unknown>;if(Object.keys(row).some(k=>!['id','role','imageResourceId','resourceId','text','durationMs'].includes(k)))throw new ToolError('지원하지 않는 패널 필드(허용: id, role, imageResourceId, text, durationMs).',{code:'invalid-args'});
+      const id = typeof row.id==='string'&&row.id.trim()?row.id.trim():`slide_${index+1}`;
+      const {role,text}=row;
+      const rawImg = row.imageResourceId !== undefined && row.imageResourceId !== '' ? row.imageResourceId : row.resourceId;
+      const imageResourceId=rawImg===''?undefined:rawImg;
+      if(!id||id.length>100||ids.has(id)||typeof role!=='string'||!['world','rupture','stakes','invitation','handoff'].includes(role))throw new ToolError('패널 ID 중복 또는 역할(world|rupture|stakes|invitation|handoff) 오류.',{code:'invalid-args'});
+      if(typeof text!=='string'||!text.trim()||[...text].length>120||text.split('\n').length>4)throw new ToolError('원문은 1..120자, 최대 4행입니다.',{code:'invalid-args'});
+      const autoMinMs = Math.max(2200, Math.round([...text.replace(/\s/g,'')].length/5*1000+700));
+      const resolvedDurationMs = automatic && row.durationMs === undefined ? Math.min(12000, Math.max(2400, autoMinMs)) : row.durationMs;
+      if(automatic&&(!Number.isSafeInteger(resolvedDurationMs)||Number(resolvedDurationMs)<autoMinMs||Number(resolvedDurationMs)>15000))throw new ToolError('읽기 시간: 초당5자 +700ms, 2.2..15초를 확보하세요.',{code:'reading-time'});
+      if(imageResourceId!==undefined&&(typeof imageResourceId!=='string'||!hasOpeningImage(p,imageResourceId)))throw new ToolError(`실제 패널 그림이 없습니다: ${String(imageResourceId)}`,{code:'resource-not-found'});
+      if(index===0&&role!=='world'||index===args.slides.length-1&&role!=='handoff')throw new ToolError('첫 패널은 role:"world", 마지막 패널은 role:"handoff"가 필요합니다.',{code:'invalid-args'});
       ids.add(id);roles.add(role);
       if(!automatic){scenes.push(imageResourceId?{id,kind:'image',resourceId:imageResourceId as string,narration:text,durationMs:0,motion:'none'}:{id,kind:'text',narration:text,durationMs:0});continue;}
-      const duration=Number(durationMs);
+      const duration=Number(resolvedDurationMs);
       const composition={width:960,height:720,background:'#000000',layers:[
-        ...(imageResourceId?[{id:'illustration',kind:'image' as const,resourceId:imageResourceId as string,role:'background' as const,x:120,y:45,width:720,height:405,sampling:'nearest' as const,keys:{opacity:[{atMs:0,value:0},{atMs:450,value:1},{atMs:duration-300,value:1},{atMs:duration,value:0}]}}]:[]),
+        ...(imageResourceId
+          ? [{id:'illustration',kind:'image' as const,resourceId:imageResourceId as string,role:'background' as const,x:120,y:45,width:720,height:405,sampling:'nearest' as const,keys:{opacity:[{atMs:0,value:0},{atMs:450,value:1},{atMs:duration-300,value:1},{atMs:duration,value:0}]}}]
+          : [{id:'chapter_rule',kind:'path' as const,x:0,y:0,width:960,height:720,anchorX:0,anchorY:0,color:ink,opacity:0.45,path:{points:[[300,218],[660,218]] as [number,number][],lineWidth:2,drawMs:850}}]),
         {id:'narrative',kind:'text' as const,role:'credit' as const,text:text as string,color:ink,x:55,y:imageResourceId?492:250,width:850,height:170,typography:{fontSize:36,weight:500,align:'center' as const,typewriterMs:Math.min(1100,Math.round([...text].length*38))},startMs:350,keys:{opacity:[{atMs:0,value:0},{atMs:400,value:1},{atMs:duration-200,value:1},{atMs:duration,value:0}]}},
       ]};validateOpeningAnimatic(composition,duration);scenes.push({id,kind:'animatic',narration:'',durationMs:duration,composition});
     }
-    if(!['world','rupture','stakes','handoff'].every(r=>roles.has(r)))throw new ToolError('세계·균열·위기·플레이 진입을 포함하세요.',{code:'story-incomplete'});
+    if(!roles.has('world')||!roles.has('rupture')||!roles.has('handoff')||!(roles.has('stakes')||roles.has('invitation')))throw new ToolError('세계(world)·균열(rupture)·위기/부름(stakes 또는 invitation)·플레이 진입(handoff)을 포함하세요.',{code:'story-incomplete'});
     if(args.musicResourceId!==undefined&&args.musicResourceId!==''&&(typeof args.musicResourceId!=='string'||!catalogLookup(p)('music',args.musicResourceId)))throw new ToolError('실제 음악이 없습니다.',{code:'resource-not-found'});
     p.system.opening={enabled:true,skippable:true,scenes,...(p.system.opening?.entry?{entry:p.system.opening.entry}:{}),...(args.musicResourceId?{musicResourceId:args.musicResourceId as string}:p.system.opening?.musicResourceId?{musicResourceId:p.system.opening.musicResourceId}:{})};
     if(automatic)delete p.meta.oprnOpeningBook;else p.meta.oprnOpeningBook={version:1,sceneIds:scenes.map(s=>s.id),ink:args.ink==='ivory'?'ivory':'amber'};

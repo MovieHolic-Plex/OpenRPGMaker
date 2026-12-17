@@ -8,7 +8,7 @@ import { companionAuthUrl } from "@/ai/chatgptOAuthClient";
 import { describeCompanionFailure, fetchCompanion } from "@/ai/companionConnection";
 import { createPiAgentLineDecoder, PI_AGENT_HEARTBEAT_MS, PI_AGENT_STALE_MS, restoreCheckpointProject, slimCheckpointProject, type PiAgentDoneEvent, type PiAgentEvent, type PiAgentRequest, type PiCheckpointHeavyKey } from "./protocol";
 import { piRequestBody } from "./requestBody";
-import { forgetHeavySent, markHeavySent, planHeavyWire, withHeavyBlobs } from "./heavyWire";
+import { forgetHeavySent, isTilesetDiffsUnsupported, markHeavySent, markTilesetDiffsUnsupported, planHeavyWire, tilesetsHeavyWireView, withHeavyBlobs } from "./heavyWire";
 import { defaultYieldToUi } from "../yieldToUi";
 import { loadAiConfig } from '../llmClient';
 import { resolvePixelModel } from '../pixelModel';
@@ -73,25 +73,43 @@ function newRunId(): string {
 async function openRun(request: PiAgentRequest, runId: string, readerId: string, doFetch: typeof fetch, signal: AbortSignal | undefined): Promise<Response> {
   const url = companionAuthUrl("/v1/agent/run", request.provider) + "&reader=" + encodeURIComponent(readerId);
   const origin = new URL(url, typeof location !== "undefined" ? location.href : "http://local").origin;
-  const plan = await planHeavyWire(request);
   const post = async (body: unknown) => {
     const wire = await piRequestBody(body, signal);
     return fetchCompanion(url, { method: "POST", ...wire, headers: wire.headers, ...(signal ? { signal } : {}) }, { fetchImpl: doFetch, notifyProblems: !request.smallTask });
   };
-  if (!plan) return post({ ...request, runId });
-  let response = await post({ ...(await withHeavyBlobs(plan, origin, [])), runId });
-  if (response.status === 409) {
-    const payload = await readError(response.clone());
-    if (payload.error === "heavy-missing" && Array.isArray(payload.missing)) {
-      forgetHeavySent(origin, payload.missing);
-      response = await post({ ...(await withHeavyBlobs(plan, origin, payload.missing)), runId });
+  const sendWithMode = async (inlineBundledTilesets: boolean): Promise<Response> => {
+    const plan = await planHeavyWire(request, { inlineBundledTilesets });
+    if (!plan) {
+      const tilesets = request.project?.tilesets;
+      const slimProject = !inlineBundledTilesets && tilesets && typeof tilesets === "object"
+        ? { ...request.project, tilesets: tilesetsHeavyWireView(tilesets as Record<string, unknown>) as Project["tilesets"] }
+        : request.project;
+      return post({ ...request, project: slimProject, runId });
     }
-  }
-  if (response.ok && response.headers.get("X-Oprn-Run-Id")) markHeavySent(origin, plan);
-  else if (response.ok) {
-    // 실행 기록을 모르는 옛 호스트 — heavy 를 무시했으므로 빈 키로 돌고 있다. 끊고 예전 방식으로 다시 보낸다.
-    void response.body?.cancel().catch(() => undefined);
-    response = await post({ ...request, runId });
+    let response = await post({ ...(await withHeavyBlobs(plan, origin, [])), runId });
+    if (response.status === 409) {
+      const payload = await readError(response.clone());
+      if (payload.error === "heavy-missing" && Array.isArray(payload.missing)) {
+        forgetHeavySent(origin, payload.missing);
+        response = await post({ ...(await withHeavyBlobs(plan, origin, payload.missing)), runId });
+      }
+    }
+    if (response.ok && response.headers.get("X-Oprn-Run-Id")) markHeavySent(origin, plan);
+    else if (response.ok) {
+      // 실행 기록을 모르는 옛 호스트 — heavy 를 무시했으므로 빈 키로 돌고 있다. 끊고 예전 방식으로 다시 보낸다.
+      void response.body?.cancel().catch(() => undefined);
+      response = await post({ ...request, runId });
+    }
+    return response;
+  };
+  const inlineInitial = isTilesetDiffsUnsupported(origin);
+  let response = await sendWithMode(inlineInitial);
+  if (!inlineInitial && response.status === 409) {
+    const payload = await readError(response.clone());
+    if (payload.error === "tileset-diffs-unsupported") {
+      markTilesetDiffsUnsupported(origin);
+      response = await sendWithMode(true);
+    }
   }
   return response;
 }

@@ -16,7 +16,7 @@ import recipes as R
 CATALOG_FILES = ('charsetCatalog.ts', 'easyrpgRtp.ts', 'scarloxyPack.ts',
                  'farmingSprites.ts', 'oprnMonsterCharsets.ts', 'harnessMonsterArt.ts',
                  'harnessMonsterBundle.json', 'wizardingCharsets.ts',
-                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'modernSchoolCharsets.ts', 'modernSchoolCharsets.json', 'modernCityCharsets.ts', 'modernCityCharsets.json', 'fantasyCrowdCharsets.ts', 'fantasyCrowdCharsets.json', 'fantasyRealmsCharsets.ts', 'fantasyRealmsCharsets.json', 'themeCrowdCharsets.ts', 'themeCrowdCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'undeadCharsets.ts', 'undeadCharsets.json', 'actorPosesCharsets.ts', 'sharedCharacterGraphics.json')
+                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'modernSchoolCharsets.ts', 'modernSchoolCharsets.json', 'modernCityCharsets.ts', 'modernCityCharsets.json', 'fantasyCrowdCharsets.ts', 'fantasyCrowdCharsets.json', 'fantasyRealmsCharsets.ts', 'fantasyRealmsCharsets.json', 'themeCrowdCharsets.ts', 'themeCrowdCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'undeadCharsets.ts', 'undeadCharsets.json', 'actorPosesCharsets.ts', 'astraMasterCharsets.ts', 'astraMasterCharsets.json', 'sharedCharacterGraphics.json')
 WALKING_GROUPS = {'Actor', 'People', 'Monster', 'Animal', 'Scarloxy', 'Farm', 'Template'}
 
 
@@ -234,6 +234,28 @@ def actor_poses_catalog(directory):
     return [row for _, row in numbered]
 
 
+def astra_master_catalog(directory):
+    """Baked char-gen-v3 Astra 6.3 Medium master sheets (astraMasterCharsets.ts + astraMasterCharsets.json)."""
+    data = json.loads((directory / 'astraMasterCharsets.json').read_text())
+    series = data.get('series')
+    if not isinstance(series, list) or not series:
+        raise ValueError('Astra 마스터 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+    rows = []
+    for s in series:
+        prefix, slug, group, count = s.get('prefix'), s.get('slug'), s.get('group'), s.get('sheets')
+        if not all(isinstance(v, str) and v for v in (prefix, slug, group)) or not isinstance(count, int) or count < 1:
+            raise ValueError('Astra 마스터 캐릭터 시리즈 형식을 읽을 수 없습니다')
+        for n in range(1, count + 1):
+            rows.append(dict(
+                id=f'oprn-charset-{slug}{n}',
+                name=f'{prefix}{n} · {group} · OPRN',
+                path=f'assets/generated/charsets/astra/{prefix}{n}.png',
+                textureKey=f'tex_oprn_charset_{slug}{n}',
+                group=group,
+            ))
+    return rows
+
+
 def harness_monster_charsets(directory):
     """Walking chips baked from the species-harness bundle. Sheet count lives in the manifest."""
     count = json.loads((directory / 'harnessMonsterBundle.json').read_text()).get('fieldSheets') or 0
@@ -255,7 +277,7 @@ def editor_catalog():
                 'UNDEAD_CHARSET_ASSETS',
                 'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'JOSEON_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
                 'MODERN_SCHOOL_CHARSET_ASSETS', 'MODERN_CITY_CHARSET_ASSETS', 'FANTASY_CROWD_CHARSET_ASSETS', 'FANTASY_REALMS_CHARSET_ASSETS', 'THEME_CROWD_CHARSET_ASSETS',
-                'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS'}
+                'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS', 'ASTRA_MASTER_CHARSET_ASSETS'}
     if set(providers) != expected:
         raise ValueError('에디터 캐릭터 카탈로그 공급자가 바뀌었습니다. 원본 목록 연결을 갱신하세요.')
     result = []
@@ -293,6 +315,7 @@ def editor_catalog():
     result.extend(undead_catalog(directory))
     result.extend(fallen_mirror_catalog(directory))
     result.extend(actor_poses_catalog(directory))
+    result.extend(astra_master_catalog(directory))
     if len({r['id'] for r in result}) != len(result):
         raise ValueError('에디터 원본 ID가 중복됐습니다')
     return result

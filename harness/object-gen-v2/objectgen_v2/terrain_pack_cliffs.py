@@ -25,6 +25,18 @@ CLIFF_TILE_NAMES: tuple[str, ...] = (
     "stair_top", "stair_bot",
 )
 
+# Optional 48x32 3-variant anti-repetition cliff extensions (Astra v3 recipe)
+CLIFF_VARIANT_TILE_NAMES: tuple[str, ...] = (
+    "face_top_m1", "face_top_m2",
+    "face_bot_m1", "face_bot_m2",
+    "rim_n1", "rim_s1",
+)
+CLIFF_OPTIONAL_COPY_NAMES: tuple[str, ...] = (
+    "face_top_m0", "face_top_m1", "face_top_m2",
+    "face_bot_m0", "face_bot_m1", "face_bot_m2",
+    "rim_n0", "rim_n1", "rim_s0", "rim_s1",
+)
+
 CLIFF_PACK_SPECS: list[dict[str, Any]] = [
     {
         "slug": "urban-retaining",
@@ -119,6 +131,13 @@ def write_cliff_set_folder(spec: dict[str, Any], out_root: Path) -> Path:
         dst = rdir / fname
         if src.resolve() != dst.resolve():
             shutil.copy2(src, dst)
+    for name in CLIFF_OPTIONAL_COPY_NAMES:
+        fname = f"{name}.png"
+        src = src_dir / fname
+        if src.is_file():
+            dst = rdir / fname
+            if src.resolve() != dst.resolve():
+                shutil.copy2(src, dst)
     return rdir
 
 

@@ -2,6 +2,7 @@
 import type { Dir, GameMap, Project } from "@/project/types";
 import { activeToolLockRegion, type ToolLockRegion } from "@/editor/tools/types";
 import { isPassable } from "@/project/collision";
+import { counterApproachCells } from "@/project/counterTiles";
 import { terrainReachability } from "@/project/terrainReachability";
 import { counterSide, exitThroats, isCounterArt, isShopkeeperName, laneCells } from "./placementRules";
 import { labelHasWord } from "@/project/labelWords";
@@ -10,7 +11,7 @@ import { behindBuildingStrip, declaredDoorCells, placeMarks } from "./entrances"
 import { roadCells } from "./surface";
 import { standableYard } from "@/editor/tools/beodeulSettlementRank";
 import { personSpotContext, personSpotCost } from "./personSpot";
-import { coveredCell } from "./underRoof";
+import { headOrBodyCoveredCell } from "./underRoof";
 import { villageSceneByWord } from "@/project/villageKindPlan";
 
 export interface WhereResolution {
@@ -387,9 +388,8 @@ export function resolveWhere(
   // 실내 사람은 문 곁·가구의 하나뿐인 접근 칸·다른 사람 바로 위아래·양탄자 가운데를 피한다(personSpotCost).
   const spotCtx = !fp && indoor ? personSpotContext(project, map, opts.exceptId) : undefined;
   const spotCost = (c: Cell): number => (spotCtx ? personSpotCost(project, map, c, spotCtx) : 0);
-  // 바깥 맵의 사람은 지붕·나무 머리·기둥 머리 그림 밑(걸을 수 있지만 윗층 그림이 덮는 칸)에 서지 않는다 — 가려져 안 보이고, 끝맺음이 한 칸 옮기면
-  // 출구 마감 지문이 낡아 다시 돌 횟수를 쓴다(2026-11-13 은행 jrpg-w2: 광장 한가운데 기념 기둥 머리 밑에 선 주민 → 늦게 지은 오프닝이 마감을 못 받음).
-  const coverCost = (c: Cell): number => (!fp && !indoor && coveredCell(project, map, c.x, c.y) ? 8 : 0);
+  // 실내·실외 모두 사람은 제 칸(y)이나 머리 칸(y-1)을 덮는 ★ 상층 그림(지붕·수관·승강기 상단·2행 가구 윗칸) 밑에 서지 않는다.
+  const coverCost = (c: Cell): number => (!fp && headOrBodyCoveredCell(project, map, c.x, c.y) ? 10 : 0);
   const pick = (score: (c: Cell) => number): Cell | undefined => {
     const ranked = cells.map((c) => ({ c, s: score(c) + roadCost(c) + spotCost(c) + coverCost(c) })).filter((r) => Number.isFinite(r.s)).sort((a, b) => a.s - b.s);
     let tries = 0;
@@ -479,11 +479,20 @@ export function resolveWhere(
   }
   const sideName: Record<Side, string> = { north: "북쪽 벽", south: "남쪽 벽", east: "동쪽 벽", west: "서쪽 벽" };
 
-  // 가게 주인은 카운터 뒤(북쪽)에 선다 — 「카운터 앞」이라 써도 손님 자리(남쪽)에 세우지 않는다(2026-10-25 J6: 무기점 주인이 빈 바닥 너머로 말했다).
+  // 가게 주인은 플레이어가 말을 걸 수 있는 자리에 한해 카운터·탁자 뒤(북쪽)에 선다.
+  // 일반 카운터는 너머 대화가 안 되므로(테이블·탁자·책상만 허용) 옆칸 직접 도달 또는 탁자 너머 도달이 가능한 칸만 고른다.
+  const canPlayerTalkTo = (c: Cell): boolean =>
+    DIRS.some(([dx, dy]) => {
+      const n = { x: c.x + dx, y: c.y + dy };
+      return inside(n) && !!reach[n.y * w + n.x] && !blockers.has(n.y * w + n.x);
+    })
+    || counterApproachCells(project.tilesets[map.tilesetId], map, c).some(
+      (a) => inside(a) && !!reach[a.y * w + a.x] && !blockers.has(a.y * w + a.x),
+    );
   const keeper = !fp && isShopkeeperName(`${opts.role ?? ""}`);
   if (keeper && intent.kind !== "near" && intent.kind !== "entrance" && intent.kind !== "door" && indoor) {
-    const behind = cells.filter((c) => counterSide(project, map, c) === "behind" && (!room || inRoom(room, c)));
-    const c = behind.length ? pick((q) => (counterSide(project, map, q) === "behind" && (!room || inRoom(room, q)) ? dist(q, start) * 0.05 : Infinity)) : undefined;
+    const behind = cells.filter((c) => counterSide(project, map, c) === "behind" && canPlayerTalkTo(c) && (!room || inRoom(room, c)));
+    const c = behind.length ? pick((q) => (counterSide(project, map, q) === "behind" && canPlayerTalkTo(q) && (!room || inRoom(room, q)) ? dist(q, start) * 0.05 : Infinity)) : undefined;
     if (c) return done(c, { how: "카운터 뒤(주인 쪽)", face: "down" });
   }
   if (intent.kind === "near" && intent.object) {

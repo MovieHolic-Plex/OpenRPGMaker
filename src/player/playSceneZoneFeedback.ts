@@ -4,6 +4,7 @@ import { stampEmeraldSurface } from "@/player/emeraldSurfaces";
 import type { RuntimeEventView } from "@/project/runtimeEventState"
 import type { PlaySceneContext } from "@/player/playSceneTypes";
 import { footprintBounds, footprintContains } from "@/project/footprint";
+import { inBounds, isPassable } from "@/project/collision";
 import { resolvePlayerBody } from "@/project/playerFootprint";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { fieldGuidesOn, objectiveShown, promptTargetName } from "@/player/objectiveTarget";
@@ -501,7 +502,11 @@ function facingPrompt(scene: ZoneFeedbackScene): string | null {
   const target = promptForEvent(faced) ? faced
     : events.find((event) => event.page?.interaction?.kind === "hiding" && Math.abs(event.x - scene.tileX) + Math.abs(event.y - scene.tileY) === 1)
       // 정면에 없으면 Z 가 실제로 열 곁의 대상(performAction 과 같은 고르기)을 알려 준다.
-      ?? pickNearbyActionTarget(events, scene.tileX, scene.tileY, { front: { x: targetX, y: targetY }, usable: (view) => promptForEvent(view) !== null })?.view
+      ?? pickNearbyActionTarget(events, scene.tileX, scene.tileY, {
+        front: { x: targetX, y: targetY },
+        usable: (view) => promptForEvent(view) !== null,
+        isCellBlocked: scene.map ? (x, y) => !inBounds(scene.map!, x, y) || !isPassable(store.getCurrent(), scene.map!, x, y) : undefined,
+      })?.view
       ?? faced;
   const label = promptForEvent(target);
   return rememberPrompt(scene.session, label && target ? `${(scene.session as { currentMapId?: string }).currentMapId ?? ""}:${target.event.id}:${target.pageId ?? ""}:${label}` : null) ? namedPrompt(scene, target, label) : null;
