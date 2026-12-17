@@ -232,8 +232,34 @@ function addStat(stat: "sense" | "empathy" | "courage", amount = 1): Command[] {
 
 function addPrep(amount: number): Command[] {
   return [
-    setVar(FH_VAR.festivalPrep, "+=", amount),
-    toastMsg(`축제 준비도 +${amount}%`, "강변 불꽃축제 무대가 한 걸음 가까워졌다", "quest"),
+    ifCond(
+      stageBelow(FH_VAR.festivalPrep, 100),
+      [
+        setVar(FH_VAR.festivalPrep, "+=", amount),
+        ifCond(stageAtLeast(FH_VAR.festivalPrep, 100), [
+          setVar(FH_VAR.festivalPrep, "=", 100),
+          toastMsg("축제 준비도 100% 달성!", "강변 불꽃축제 준비가 완벽하게 끝났다!", "unlock"),
+        ], [
+          toastMsg(`축제 준비도 +${amount}%`, "강변 불꽃축제 무대가 한 걸음 가까워졌다", "quest"),
+        ]),
+      ],
+      [],
+    ),
+  ];
+}
+
+/** 5~6일차에서 D-DAY(7일차 20:00)로 달력·변수·시간표를 완벽 동기화해 이동한다. */
+function syncClockToDdayNight(): Command[] {
+  return [
+    ifCond(
+      stageIs(FH_VAR.day, 5),
+      [{ kind: "advanceTime", days: 2 } as Command],
+      [ifCond(stageIs(FH_VAR.day, 6), [{ kind: "advanceTime", days: 1 } as Command])],
+    ),
+    setVar(FH_VAR.day, "=", 7),
+    setVar(FH_VAR.slot, "=", 2),
+    setSw(FH_SW.ddayReady, true),
+    { kind: "setTime", hour: 20, minute: 0 } as Command,
   ];
 }
 
@@ -1050,8 +1076,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ],
   });
 
-  // (b) 강민재 (단일 정규 NPC · 시간대별 이동: 아침 교실 → 노을 교정 → 밤 번화가)
+  // (b) 강민재 (단일 정규 NPC · D-DAY 강변 집합 + 시간대별 이동: 아침 교실 → 노을 교정 → 밤 번화가)
   const minjaeSchedule: NpcScheduleEntry[] = [
+    { when: { dayRange: [7, 7] }, at: { mapId: FH_MAP.riverpark, x: spots.riverparkMinjae.x, y: spots.riverparkMinjae.y }, facing: "right", activity: "D-DAY 불꽃축제 응원" },
     { when: { timePhase: "morning" }, at: { mapId: FH_MAP.classroom, x: spots.classroomMinjae.x, y: spots.classroomMinjae.y }, facing: "left", activity: "아침 윙맨 브리핑" },
     { when: { timePhase: "day" }, at: { mapId: FH_MAP.classroom, x: spots.classroomMinjae.x, y: spots.classroomMinjae.y }, facing: "left", activity: "교실 쉬는 시간" },
     { when: { timePhase: "evening" }, at: { mapId: FH_MAP.campusPlaza, x: spots.plazaMinjae.x, y: spots.plazaMinjae.y }, facing: "down", activity: "교정 첩보 수집" },
@@ -1069,44 +1096,49 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       schedule: minjaeSchedule,
       commands: [
         textAtBottom(),
-        ...buildD4DoubleBookingCheck(),
         ifCond(
-          stageIs(FH_VAR.slot, 0),
-          [...say("minjae", "오, 시우! 아침 브리핑! 지금은 부실에 유나랑 소라, 옥상에 도현 선배가 있어!", "happy")],
+          stageAtLeast(FH_VAR.day, 7),
+          [...say("minjae", "드디어 D-DAY 불꽃축제다!! 야 시우야, 저기 본무대 앞으로 가자! 오늘 밤 제대로 고백해라!", "happy")],
           [
             ifCond(
-              stageIs(FH_VAR.slot, 1),
-              [...say("minjae", "노을 졌다! 지금 옥상에 유나, 카페에 도현 선배, 강변공원에 소라가 있을 타이밍이야!", "happy")],
-              [...say("minjae", "밤 번화가 느낌 좋지? 지금 교정에 유나, 강변에 도현 선배, 편의점에 소라가 있어!", "happy")],
+              stageIs(FH_VAR.slot, 0),
+              [...say("minjae", "오, 시우! 아침 브리핑! 지금은 부실에 유나랑 소라, 옥상에 도현 선배가 있어!", "happy")],
+              [
+                ifCond(
+                  stageIs(FH_VAR.slot, 1),
+                  [...say("minjae", "노을 졌다! 지금 옥상에 유나, 카페에 도현 선배, 강변공원에 소라가 있을 타이밍이야!", "happy")],
+                  [...say("minjae", "밤 번화가 느낌 좋지? 지금 교정에 유나, 강변에 도현 선배, 편의점에 소라가 있어!", "happy")],
+                ),
+              ],
             ),
+            choices([
+              {
+                text: "세 사람 공략 팁 알려 줘",
+                then: [
+                  ...say("minjae", "한유나는 '배려'와 딸기 산도! 아침 부실 · 노을 옥상 · 밤 교정 광장에 있어.", "base"),
+                  ...say("minjae", "서도현 선배는 '용기'와 빈티지 기타 피크! 아침 옥상 기타 합주 · 노을 카페 · 밤 강변 무대!", "base"),
+                  ...say("minjae", "채소라는 '센스'와 참치마요 삼각김밥! 아침 부실 · 노을 강변 스케치 · 밤 편의점 알바!", "happy"),
+                ],
+              },
+              {
+                text: "알바랑 선물은 어디서 챙겨?",
+                then: [
+                  ...say("minjae", "번화가 카페 '블루아워'에서 라떼아트 알바 뛰면 일당이랑 센스 스탯이 같이 올라! 번 돈으로 옆 편의점 '별빛마트'에서 최애 선물을 사면 딱이야.", "happy"),
+                ],
+              },
+              {
+                text: "D-4 더블부킹 조심하라고?",
+                then: [
+                  ...say("minjae", "어어, 4일차에 두 명 이상 호감도가 20 넘으면 저녁 약속이 겹칠 수 있어. 그때 삐진 사람한테 최애 선물 들고 사과하면 오히려 관계가 깊어진대!", "blush"),
+                ],
+              },
+              {
+                text: "고마워, 바로 움직일게!",
+                then: [...say("minjae", "파이팅! 불꽃놀이 밤엔 꼭 옆자리 쟁취해라!", "happy")],
+              },
+            ]),
           ],
         ),
-        choices([
-          {
-            text: "세 사람 공략 팁 알려 줘",
-            then: [
-              ...say("minjae", "한유나는 '배려'와 딸기 산도! 아침 부실 · 노을 옥상 · 밤 교정 광장에 있어.", "base"),
-              ...say("minjae", "서도현 선배는 '용기'와 빈티지 기타 피크! 아침 옥상 기타 합주 · 노을 카페 · 밤 강변 무대!", "base"),
-              ...say("minjae", "채소라는 '센스'와 참치마요 삼각김밥! 아침 부실 · 노을 강변 스케치 · 밤 편의점 알바!", "happy"),
-            ],
-          },
-          {
-            text: "알바랑 선물은 어디서 챙겨?",
-            then: [
-              ...say("minjae", "번화가 카페 '블루아워'에서 라떼아트 알바 뛰면 일당이랑 센스 스탯이 같이 올라! 번 돈으로 옆 편의점 '별빛마트'에서 최애 선물을 사면 딱이야.", "happy"),
-            ],
-          },
-          {
-            text: "D-4 더블부킹 조심하라고?",
-            then: [
-              ...say("minjae", "어어, 4일차에 두 명 이상 호감도가 35 넘으면 저녁 약속이 겹칠 수 있어. 그때 삐진 사람한테 최애 선물 들고 사과하면 오히려 관계가 깊어진대!", "blush"),
-            ],
-          },
-          {
-            text: "고마워, 바로 움직일게!",
-            then: [...say("minjae", "파이팅! 불꽃놀이 밤엔 꼭 옆자리 쟁취해라!", "happy")],
-          },
-        ]),
       ],
     }),
   );
@@ -1203,7 +1235,6 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   clubroom.events.push(
     propHotspotEvent("fh_ev_club_whiteboard", "축제 기획 화이트보드", spots.clubroomWhiteboard, [
       textAtBottom(),
-      ...buildD4DoubleBookingCheck(),
       ...narrate("【한빛고 불꽃축제 D-Day 현황판】\n오늘의 기획부 업무를 선택하거나 시간대를 넘길 수 있다."),
       choices([
         {
@@ -1212,7 +1243,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             setVar(FH_VAR.quizScore, "=", 0),
             ifCond(
               stageIs(FH_VAR.slot, 0),
-              [...say("yuna", "좋아! 인쇄 넘기기 전 최종 3연속 교정 들어간다! 시간 안에 오타랑 함정을 딱 잡아 줘!", "happy")],
+              [...say("yuna", "좋아! 인쇄 넘기기 전 최종 3연속 교정 들어간다! 시간 안에 오타랑 함정을 딱 잡아 줘!", "happy"), clearBust()],
               [...narrate("화이트보드에 유나가 빨간 펜으로 붙여 둔 '최종 포스터 3연속 교정 체크리스트'가 있다. 인쇄 마감 전 틀린 곳을 잡아내자!")],
             ),
             // Q1: 일시·장소
@@ -1303,12 +1334,10 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               stageAtLeast(FH_VAR.day, 5),
               [
                 ...narrate("남은 축제 준비를 모두 마치고, 마침내 대망의 D-DAY 밤 강변 불꽃공원으로 향한다!"),
-                setVar(FH_VAR.day, "=", 7),
-                setVar(FH_VAR.slot, "=", 2),
-                setSw(FH_SW.ddayReady, true),
-                { kind: "setTime", hour: 20, minute: 0 } as Command,
+                ...fadeOut(280),
+                ...syncClockToDdayNight(),
                 transfer(FH_MAP.riverpark, spots.riverparkEntry.x, spots.riverparkEntry.y, "right", "black"),
-                tint(PHASE_TINT_PRESETS.night.tintValue, 200),
+                tint(PHASE_TINT_PRESETS.night.tintValue, 260),
               ],
               [
                 ...narrate("아직 축제가 며칠 더 남았다! 최소 5일차(D-2)까지 학교와 번화가를 돌아다니며 추억과 준비도를 쌓자."),
@@ -1324,8 +1353,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ]),
   );
 
-  // (c) 한유나 (단일 정규 NPC · 아침 부실 → 노을 옥상 → 밤 교정 광장 · 분신 0)
+  // (c) 한유나 (단일 정규 NPC · D-DAY 강변 집합 + 아침 부실 → 노을 옥상 → 밤 교정 광장 · 분신 0)
   const yunaSchedule: NpcScheduleEntry[] = [
+    { when: { dayRange: [7, 7] }, at: { mapId: FH_MAP.riverpark, x: spots.riverparkYuna.x, y: spots.riverparkYuna.y }, facing: "right", activity: "D-DAY 불꽃축제 본무대" },
     { when: { timePhase: "morning" }, at: { mapId: FH_MAP.clubroom, x: spots.clubroomYuna.x, y: spots.clubroomYuna.y }, facing: "down", activity: "예산표 정리" },
     { when: { timePhase: "day" }, at: { mapId: FH_MAP.clubroom, x: spots.clubroomYuna.x, y: spots.clubroomYuna.y }, facing: "down", activity: "예산표 정리" },
     { when: { timePhase: "evening" }, at: { mapId: FH_MAP.rooftop, x: spots.rooftopYuna.x, y: spots.rooftopYuna.y }, facing: "up", activity: "노을 보며 휴식" },
@@ -1334,10 +1364,13 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
 
   const yunaDialogueCmds: Command[] = [
     textAtBottom(),
-    ...buildD4DoubleBookingCheck(),
-    ...buildJealousyRecoveryBranch("yuna"),
     ifCond(
-      stageIs(FH_VAR.slot, 0),
+      stageAtLeast(FH_VAR.day, 7),
+      [...say("yuna", "시우야!! 드디어 D-DAY 불꽃놀이 밤이야! 본무대 앞으로 와, 곧 카운트다운 시작해!", "blush")],
+      [
+        ...buildJealousyRecoveryBranch("yuna"),
+        ifCond(
+          stageIs(FH_VAR.slot, 0),
       [
         ...say("yuna", "어, 시우야! 마침 잘 왔어. 아침부터 타임테이블 때문에 머리가 터질 것 같았거든~", "happy"),
         choices([
@@ -1445,6 +1478,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
         ),
       ],
     ),
+      ],
+    ),
   ];
 
   clubroom.events.push(
@@ -1464,20 +1499,20 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   plaza.events.push(
     propHotspotEvent("fh_ev_plaza_notice", "한빛고 축제 안내판", spots.plazaNotice, [
       textAtBottom(),
-      ...buildD4DoubleBookingCheck(),
       ...narrate("【한빛고 캠퍼스 & 시간대별 활동 안내】\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(카페) / 소라(강변) / 민재(교정)\n• 밤(20:00): 유나(교정) / 도현(강변) / 소라(편의점) / 민재(번화가)"),
     ]),
   );
 
   // ── 4. 한빛고 옥상 (`fh_rooftop`) ─────────────────────────────────────────
   const dohyunSchedule: NpcScheduleEntry[] = [
+    { when: { dayRange: [7, 7] }, at: { mapId: FH_MAP.riverpark, x: spots.riverparkDohyun.x, y: spots.riverparkDohyun.y }, facing: "left", activity: "D-DAY 앙코르 무대 대기" },
     { when: { timePhase: "morning" }, at: { mapId: FH_MAP.rooftop, x: spots.rooftopDohyun.x, y: spots.rooftopDohyun.y }, facing: "down", activity: "아침 기타 리프 연습" },
     { when: { timePhase: "day" }, at: { mapId: FH_MAP.rooftop, x: spots.rooftopDohyun.x, y: spots.rooftopDohyun.y }, facing: "left", activity: "옥상 리프 연습" },
     { when: { timePhase: "evening" }, at: { mapId: FH_MAP.cafe, x: spots.cafeDohyun.x, y: spots.cafeDohyun.y }, facing: "down", activity: "카페 아메리카노 휴식" },
     { when: { timePhase: "night" }, at: { mapId: FH_MAP.riverpark, x: spots.riverparkDohyun.x, y: spots.riverparkDohyun.y }, facing: "up", activity: "강변 무대 사운드 체크" },
   ];
 
-  // (a) 서도현 (단일 정규 NPC · 아침 옥상 → 노을 카페 → 밤 강변 무대 · 분신 0)
+  // (a) 서도현 (단일 정규 NPC · D-DAY 강변 집합 + 아침 옥상 → 노을 카페 → 밤 강변 무대 · 분신 0)
   rooftop.events.push(
     npcEvent({
       id: "fh_npc_dohyun_rooftop",
@@ -1489,10 +1524,13 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       schedule: dohyunSchedule,
       commands: [
         textAtBottom(),
-        ...buildD4DoubleBookingCheck(),
-        ...buildJealousyRecoveryBranch("dohyun"),
         ifCond(
-          stageIs(FH_VAR.slot, 0),
+          stageAtLeast(FH_VAR.day, 7),
+          [...say("dohyun", "시우야, 방금 앙코르 곡 튜닝 끝냈어. 본무대 앞에서 불꽃 시작하자!", "blush")],
+          [
+            ...buildJealousyRecoveryBranch("dohyun"),
+            ifCond(
+              stageIs(FH_VAR.slot, 0),
           [
             ...say("dohyun", "어, 시우 올라왔네. 마침 피날레 곡 브릿지 부분 박자 맞춰 줄 사람이 필요했는데.", "happy"),
             choices([
@@ -1501,6 +1539,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 then: [
                   setVar(FH_VAR.comboScore, "=", 0),
                   ...say("dohyun", "인트로·브릿지·피날레 3마디 연속으로 간다! 갈수록 템포가 빨라지니까 집중해. 하나, 둘, 셋—!", "happy"),
+                  clearBust(),
                   // Beat 1 (인트로)
                   {
                     kind: "actionGauge",
@@ -1652,6 +1691,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ),
           ],
         ),
+          ],
+        ),
       ],
     }),
   );
@@ -1685,6 +1726,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
         {
           text: "2단계 바리스타 알바 시작하기! (미니게임 ×2 · 최대 2,500원 · 센스↑)",
           then: [
+            clearBust(),
             setVar(FH_VAR.comboScore, "=", 0),
             {
               kind: "actionGauge",
@@ -1780,8 +1822,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ]),
   );
 
-  // (b) 채소라 (단일 정규 NPC · 아침 부실 → 노을 강변공원 → 밤 편의점 · 분신 0)
+  // (b) 채소라 (단일 정규 NPC · D-DAY 강변 집합 + 아침 부실 → 노을 강변공원 → 밤 편의점 · 분신 0)
   const soraSchedule: NpcScheduleEntry[] = [
+    { when: { dayRange: [7, 7] }, at: { mapId: FH_MAP.riverpark, x: spots.riverparkSora.x, y: spots.riverparkSora.y }, facing: "up", activity: "D-DAY 불꽃놀이 스케치" },
     { when: { timePhase: "morning" }, at: { mapId: FH_MAP.clubroom, x: spots.clubroomSora.x, y: spots.clubroomSora.y }, facing: "left", activity: "포스터 스케치" },
     { when: { timePhase: "day" }, at: { mapId: FH_MAP.clubroom, x: spots.clubroomSora.x, y: spots.clubroomSora.y }, facing: "left", activity: "포스터 채색" },
     { when: { timePhase: "evening" }, at: { mapId: FH_MAP.riverpark, x: spots.riverparkSora.x, y: spots.riverparkSora.y }, facing: "up", activity: "강변 노을 스케치" },
@@ -1799,10 +1842,13 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       schedule: soraSchedule,
       commands: [
         textAtBottom(),
-        ...buildD4DoubleBookingCheck(),
-        ...buildJealousyRecoveryBranch("sora"),
         ifCond(
-          stageIs(FH_VAR.slot, 0),
+          stageAtLeast(FH_VAR.day, 7),
+          [...say("sora", "...시우야, 강변 등불이랑 하늘 색깔 봐. 얼른 본무대 앞으로 가자, 첫 불꽃 올라오기 전에.", "blush")],
+          [
+            ...buildJealousyRecoveryBranch("sora"),
+            ifCond(
+              stageIs(FH_VAR.slot, 0),
           [
             ...say("sora", "...한시우. 포스터 배경색 고르는 중이니까 팔꿈치 건드리지 마.", "base"),
             choices([
@@ -1908,6 +1954,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ),
           ],
         ),
+          ],
+        ),
       ],
     }),
   );
@@ -1986,13 +2034,10 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 stageAtLeast(FH_VAR.day, 5),
                 [
                   ...fadeOut(280),
-                  setVar(FH_VAR.day, "=", 7),
-                  setVar(FH_VAR.slot, "=", 2),
-                  setSw(FH_SW.ddayReady, true),
-                  { kind: "setTime", hour: 20, minute: 0 } as Command,
+                  ...syncClockToDdayNight(),
                   tint(PHASE_TINT_PRESETS.night.tintValue, 320),
                   wait(320),
-                  ...narrate("시간이 흘러 마침내 D-DAY 밤 — 강변 하늘에 첫 불꽃이 치솟는다! 다시 무대에 말을 걸어 결말을 맞자!"),
+                  ...narrate("시간이 흘러 마침내 D-DAY 밤 — 강변 하늘에 첫 불꽃이 치솟는다! 다섯 명이 모두 무대 앞에 모였다! 다시 무대에 말을 걸어 결말을 맞자!"),
                 ],
                 [
                   ...narrate("아직 축제가 며칠 더 남았다! 4일차 이벤트까지 지나고 5일차(D-2)부터 축제 당일로 넘어갈 수 있다."),

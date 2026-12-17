@@ -198,6 +198,7 @@ function makeTransferEvent(
   to: GridPoint,
   direction: Dir,
   triggerKind: "playerTouch" | "action" = "playerTouch",
+  sparkle = false,
 ): GameEvent {
   const trigger: Trigger = { kind: triggerKind };
   const cmds: Command[] = [
@@ -220,6 +221,7 @@ function makeTransferEvent(
         trigger,
         priority: "below",
         movement: FIXED_MOVEMENT,
+        ...(sparkle ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
         commands: cmds,
       },
     ],
@@ -400,10 +402,10 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reachable: plazaReach, reserved: plazaExisting },
   );
   plazaMap.events.push(
-    makeTransferEvent("fh_tr_plaza_to_rooftop", "한빛고 옥상으로 오르기", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down"),
+    makeTransferEvent("fh_tr_plaza_to_rooftop", "한빛고 옥상으로 오르기", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down", "playerTouch", true),
   );
   rooftopMap.events.push(
-    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaFromRooftop, "down"),
+    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaFromRooftop, "down", "playerTouch", true),
   );
 
   // 남쪽 정문 출구 좌표 (번화가로 연결)
@@ -569,14 +571,14 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   );
 
   project.maps[FH_MAP.campusPlaza]!.events.push(
-    makeTransferEvent("fh_tr_plaza_to_dt", "한빛역 앞 번화가로", plazaSouthGate, FH_MAP.downtown, downtownFromCampus, "down"),
+    makeTransferEvent("fh_tr_plaza_to_dt", "한빛역 앞 번화가로", plazaSouthGate, FH_MAP.downtown, downtownFromCampus, "down", "playerTouch", true),
   );
   project.maps[FH_MAP.downtown]!.events.push(
-    makeTransferEvent("fh_tr_dt_to_plaza", "한빛고 교정으로", downtownNorthExit, FH_MAP.campusPlaza, plazaFromDowntown, "up"),
-    makeTransferEvent("fh_tr_dt_to_river", "한빛 강변 불꽃공원으로", downtownRiverExit, FH_MAP.riverpark, riverparkEntry, "right"),
+    makeTransferEvent("fh_tr_dt_to_plaza", "한빛고 교정으로", downtownNorthExit, FH_MAP.campusPlaza, plazaFromDowntown, "up", "playerTouch", true),
+    makeTransferEvent("fh_tr_dt_to_river", "한빛 강변 불꽃공원으로", downtownRiverExit, FH_MAP.riverpark, riverparkEntry, "right", "playerTouch", true),
   );
   project.maps[FH_MAP.riverpark]!.events.push(
-    makeTransferEvent("fh_tr_river_to_dt", "한빛역 앞 번화가로", riverparkExit, FH_MAP.downtown, downtownFromRiver, "left"),
+    makeTransferEvent("fh_tr_river_to_dt", "한빛역 앞 번화가로", riverparkExit, FH_MAP.downtown, downtownFromRiver, "left", "playerTouch", true),
   );
 
   // ── H. 각 맵 NPC·상호작용 앵커 좌표 확정 (중복 없이 100% 통행 가능) ───────
