@@ -6,6 +6,9 @@ description: Author diverse playable RPGs using OpenRPGMaker's REAL in-editor as
 # `editor-adversarial-video-vqa` (v2.0) — 실제 에디터 조수 제작 · 10초 분할 MP4 적대 VQA · 실전 게임성 채점 스킬
 
 ## 절대 규칙 (Non-Negotiable)
+0. **🚫 동영상 없음 = 검토 불가 (UNREVIEWABLE · 자동 FAIL / 0점 하드 베토)**:
+   - 실제 1280×720 H.264 MP4 동영상(`full.mp4` + 10초 분할 `clip-*.mp4` 전 구간)이 **존재하지 않거나**, 보스전/엔딩 등 핵심 게임플레이가 영상에 녹화되지 않았거나, 모든 10초 클립을 `read_file`로 직접 시청하지 않았거나, 최종 보고에 **실제 MP4를 직접 임베드(`![...](/abs/path/full.mp4)`)하지 않으면 검토 자체가 불가능(UNREVIEWABLE)**하다.
+   - 정지 스크린샷·JSON 로그·텍스트 요약만으로 점수 부여나 PASS 판정을 내리는 행위를 절대 금지한다.
 1. **실제 에디터 내 조수(`gpt-6.3-astra` medium) 단독 제작**:
    - 헤드리스 더미 스크립트(`build-simple-games.mts` 등)로 가짜 게임을 찍지 않는다.
    - 반드시 실제 로컬 편집기 입력 경로(`wholeGameSession.mjs --v2 --engine codex:gpt-6.3-astra:medium --ai-config harness-data/assistant-capability/ai-configs/local-codex-astra-6-3-medium.json`)로 빈 프로젝트(`createBlankProject`)에서 게임을 제작한다.

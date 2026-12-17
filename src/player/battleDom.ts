@@ -51,7 +51,7 @@ import { ensureBattleFlashFilter } from "@/player/battleFlashFilter";
 import { applyHitIntensity, battlerMaxHp } from "@/player/battleHitIntensityDom";
 import { hitIntensity } from "@/player/battleHitIntensity";
 import { SWING_LEAD_MS, hurtShakeIntensity, spawnSlashTrail, vibrateStruck } from "@/player/battleHitFeelDom";
-import { createBattleImpactController, type BattleHitFlashTint } from "@/player/battleImpactDom";
+import { createBattleImpactController, type BattleHitFlashTint, type BattleImpactShape } from "@/player/battleImpactDom";
 import { stateAttackElementId } from "@/battle/battleStates";
 import { resolveBattleHitFeel } from "@/project/battleHitFeel";
 import { resolveBattleLook } from "@/project/battleLook";
@@ -324,6 +324,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   let impactGroupIds: readonly string[] | undefined;
   // 지금 엔트리를 친 배우의 착탄 섬광 색(ActorRecord.battleHitFlash). 없거나 적이 치면 기본 섬광.
   let entryHitFlash: BattleHitFlashTint | undefined;
+  let entryImpactShape: BattleImpactShape = "slash";
   let activeAnimation: BattleAnimationPlayback | undefined;
   // 프레젠테이션 HP 원장 — 시퀀스가 도는 동안 화면은 이 원장을 본다.
   // 런타임 스냅샷(즉시 최종 상태)이 연출을 앞지르는 결함의 단일 수정 지점.
@@ -626,6 +627,8 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       entryHitFlash = entry.side === "actor" && entry.userRecordId && entry.userId && entry.userId !== entry.targetId
         ? store.getCurrent().database.actors.find((actor) => actor.id === entry.userRecordId)?.battleHitFlash
         : undefined;
+      // 몬스터·적의 기본 물리 공격(enemyAttack)은 검 베기가 아니라 방사형 충격파·둔탁한 타격(blunt)으로 그린다.
+      entryImpactShape = entry.side === "enemy" && entry.commandKind === "enemyAttack" ? "blunt" : "slash";
       if (pokemonMotion) {
         const skill = entry.skillId || entry.skillName ? battleEntrySkillRecord(entry) : undefined;
         pokemonMove = { motion: pokemonMoveMotion(skill), color: pokemonMoveColor(skill), fromBelow: pokemonStrikeFromBelow(skill), actionId: entry.actionId };
@@ -713,7 +716,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
           comboPartnersStrike(root);
         }
         if (retroMotion && hitFeel === "impact" && intensity && targetNode && !prefersReducedMotion()) {
-          impactContact.strike(targetNode, intensity, recoil, entryHitFlash);
+          impactContact.strike(targetNode, intensity, recoil, entryHitFlash, entryImpactShape);
         }
         // 포켓몬 스킨의 피해는 기술 연출(착탄 떨림·별) 뒤에 따로 온다(3세대 순서) — 아래 일반 경로를 타지 않는다.
         if (usesPokemonDamagePhase(feedback)) {

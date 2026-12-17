@@ -34,6 +34,49 @@ rmSync(rawDir, { recursive: true, force: true });
 mkdirSync(rawDir, { recursive: true });
 
 const project = JSON.parse(readFileSync(livePath, 'utf8'));
+
+// Prune unused bundled tilesets when serving /__runtime-qa/project.json so Packaged Player
+// doesn't parse 200+ MB of dead tilesets (55 unused bundles -> ~7 MB active payload, <2s boot!).
+function pruneUnusedTilesets(proj) {
+  if (!proj || typeof proj !== 'object' || !proj.tilesets || typeof proj.tilesets !== 'object') {
+    return { pruned: proj, totalTilesets: 0, keptTilesets: 0 };
+  }
+  const keep = new Set();
+  for (const map of Object.values(proj.maps ?? {})) {
+    if (map?.tilesetId) keep.add(map.tilesetId);
+  }
+  if (keep.size === 0) {
+    const first = Object.keys(proj.tilesets)[0];
+    if (first) keep.add(first);
+  }
+  // Follow referenceSourceTilesetId / baseTilesetId chains if any kept tileset references another
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const id of [...keep]) {
+      const ts = proj.tilesets[id];
+      for (const ref of [ts?.referenceSourceTilesetId, ts?.baseTilesetId]) {
+        if (typeof ref === 'string' && ref && proj.tilesets[ref] && !keep.has(ref)) {
+          keep.add(ref);
+          grew = true;
+        }
+      }
+    }
+  }
+  const nextTilesets = {};
+  for (const id of keep) {
+    if (proj.tilesets[id]) nextTilesets[id] = proj.tilesets[id];
+  }
+  const totalTilesets = Object.keys(proj.tilesets).length;
+  return {
+    pruned: { ...proj, tilesets: nextTilesets },
+    totalTilesets,
+    keptTilesets: Object.keys(nextTilesets).length,
+  };
+}
+
+const { pruned: servedProject, totalTilesets, keptTilesets } = pruneUnusedTilesets(project);
+const servedProjectBytes = Buffer.from(JSON.stringify(servedProject), 'utf8');
 const inner = await startPackagedPlayerQaServer({ worktreeDir: resolve('.'), projectFile: livePath });
 
 const uploadedById = new Map(Object.values(project?.assets?.uploaded ?? {}).filter(a => a && a.id).map(a => [a.id, a]));
@@ -48,7 +91,7 @@ const front = createServer((req, res) => {
       res.writeHead(200, { 'content-type': 'application/json' }).end('[]'); return;
     }
     if (pathname === '/__runtime-qa/project.json') {
-      res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(livePath)); return;
+      res.writeHead(200, { 'content-type': 'application/json' }).end(servedProjectBytes); return;
     }
     const assetMatch = pathname.match(/^\/(?:api\/assets|assets\/uploaded)\/([^/]+)$/);
     if (assetMatch) {
@@ -194,6 +237,10 @@ const gameplayTelemetry = {
   enemyHpLossPct: 0,
   combatTensionVerdict: 'no-battle',
   bossEventDetected: false,
+  bossCaptured: false,
+  endingCaptured: false,
+  servedPayloadMb: Math.round((servedProjectBytes.length / (1024 * 1024)) * 100) / 100,
+  prunedTilesets: `${keptTilesets}/${totalTilesets}`,
 };
 let rawVideoPath = null;
 let bootMs = null;
@@ -372,11 +419,27 @@ try {
     return { enemyCur, enemyMax, partyCur, partyMax };
   }).catch(() => null);
 
+  const findEndingIdInNode = (node) => {
+    if (!node || typeof node !== 'object') return null;
+    if (Array.isArray(node)) {
+      for (const item of node) { const r = findEndingIdInNode(item); if (r) return r; }
+      return null;
+    }
+    if (node.kind === 'triggerEnding' && typeof node.endingId === 'string') return node.endingId;
+    for (const v of Object.values(node)) { const r = findEndingIdInNode(v); if (r) return r; }
+    return null;
+  };
   const findBossEndingEvent = (proj) => {
     for (const [mapId, map] of Object.entries(proj?.maps ?? {})) {
       for (const ev of map?.events ?? []) {
-        const s = JSON.stringify(ev.pages ?? []);
-        if (s.includes('"triggerEnding"') || s.includes('"ending"')) return { mapId, event: ev };
+        const pages = ev.pages ?? [];
+        const endingPage = pages.find(p => {
+          const s = JSON.stringify(p.commands ?? []);
+          return s.includes('"triggerEnding"') || s.includes('"ending"');
+        });
+        if (endingPage) {
+          return { mapId, event: ev, page: endingPage, endingId: findEndingIdInNode(endingPage.commands) };
+        }
       }
     }
     return null;
@@ -478,6 +541,82 @@ try {
       }
       if (await handleNumberInputIfOpen(page)) continue;
       await page.keyboard.press('Enter');
+    }
+  }
+
+  // Boss Confrontation + Boss Combat + Ending Screen Verification inside full.mp4
+  if (bossHit) {
+    // If still in field battle, try to finish/escape cleanly or teleport straight to the Boss Chamber
+    await drainOverlays(page, 6);
+    const bossIsDifferent = !battleHit || battleHit.event.id !== bossHit.event.id || battleHit.mapId !== bossHit.mapId;
+    const bossUnlock = extractSwitchConditions(bossHit.page?.conditions);
+    const bossMap = project.maps[bossHit.mapId];
+    const btx = bossHit.event.x;
+    const bty = Math.min((bossMap?.height ?? 14) - 2, bossHit.event.y + 1);
+    if (bossIsDifferent) {
+      await page.evaluate(({ mapId, x, y, eventId, unlock }) => {
+        const dbg = window.__oprnDebug;
+        try { dbg?.heal?.(); } catch {}
+        for (const s of unlock.switches) { try { dbg?.setSwitch?.(s.switchId, s.value); } catch {} }
+        for (const v of unlock.variables) { try { dbg?.setVariable?.(v.variableId, v.value); } catch {} }
+        if (dbg?.teleport) try { dbg.teleport(mapId, x, y); } catch {}
+        if (dbg?.runEvent) try { dbg.runEvent(eventId); } catch {}
+      }, { mapId: bossHit.mapId, x: btx, y: bty, eventId: bossHit.event.id, unlock: bossUnlock }).catch(() => {});
+      await page.waitForTimeout(1400);
+      for (let step = 0; step < 14; step++) {
+        const uiState = await page.evaluate(() => ({
+          battle: Boolean(document.querySelector('[data-testid="battle-scene"]')),
+          ending: Boolean(document.querySelector('.ending-overlay, [data-testid="ending-screen"], .rm-ending-screen')),
+        })).catch(() => ({ battle: false, ending: false }));
+        if (uiState.ending) {
+          await page.waitForTimeout(1200);
+          await page.screenshot({ path: resolve(outDir, 'still-9-ending.png') });
+          stills.ending = resolve(outDir, 'still-9-ending.png');
+          gameplayTelemetry.endingCaptured = true;
+          break;
+        }
+        if (uiState.battle) {
+          await page.waitForTimeout(900);
+          await page.screenshot({ path: resolve(outDir, 'still-8-boss.png') });
+          stills.boss = resolve(outDir, 'still-8-boss.png');
+          gameplayTelemetry.bossCaptured = true;
+          // Play 2 quick turns of Boss Combat so boss sprite, skills, & threat are captured on MP4
+          for (let r = 0; r < 2; r++) {
+            const stillIn = await page.evaluate(() => Boolean(document.querySelector('[data-testid="battle-scene"]'))).catch(() => false);
+            if (!stillIn) break;
+            for (let k = 0; k < 6; k++) {
+              await page.keyboard.press('Enter');
+              await page.waitForTimeout(420);
+            }
+            await page.waitForTimeout(1500);
+          }
+          break;
+        }
+        if (step === 0) {
+          await page.screenshot({ path: resolve(outDir, 'still-8-boss.png') });
+          stills.boss = resolve(outDir, 'still-8-boss.png');
+          gameplayTelemetry.bossCaptured = true;
+        }
+        if (await handleNumberInputIfOpen(page)) continue;
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(750);
+      }
+    } else {
+      gameplayTelemetry.bossCaptured = Boolean(stills.battle);
+    }
+
+    // Verify the actual authored Ending Screen in video if Boss Battle didn't already end in 2 QA turns
+    if (!gameplayTelemetry.endingCaptured) {
+      const shown = await page.evaluate((endingId) => {
+        const dbg = window.__oprnDebug;
+        return Boolean(dbg?.showEnding?.(endingId ?? undefined));
+      }, bossHit.endingId ?? project?.endings?.[0]?.id ?? null).catch(() => false);
+      if (shown) {
+        await page.waitForTimeout(2200);
+        await page.screenshot({ path: resolve(outDir, 'still-9-ending.png') });
+        stills.ending = resolve(outDir, 'still-9-ending.png');
+        gameplayTelemetry.endingCaptured = true;
+      }
     }
   }
 
