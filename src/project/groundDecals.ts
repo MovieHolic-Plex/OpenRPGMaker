@@ -26,8 +26,11 @@ export type GroundDecalCategory =
   | "meadow"
   | "road"
   | "dungeon"
+  | "interior"
+  | "eastern"
   | "wilderness"
-  | "modern";
+  | "modern"
+  | "scifi";
 
 export interface GroundDecalDef {
   readonly id: string;

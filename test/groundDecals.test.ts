@@ -17,13 +17,16 @@ import { autotileVariantForMask } from "../src/project/defaults/autotileEngine";
 import type { AutotileGroup } from "../src/project/types";
 
 describe("B-Option Hybrid Free-Pixel Ground Decals & Aperiodic Interior Hash", () => {
-  it("ships 36 valid ground decals across 5 categories inside the atlas bounds with Korean/English aliases", () => {
-    expect(GROUND_DECAL_CATALOG).toHaveLength(36);
-    expect(groundDecalsByCategory("meadow")).toHaveLength(8);
-    expect(groundDecalsByCategory("road")).toHaveLength(6);
-    expect(groundDecalsByCategory("dungeon")).toHaveLength(8);
-    expect(groundDecalsByCategory("wilderness")).toHaveLength(6);
-    expect(groundDecalsByCategory("modern")).toHaveLength(8);
+  it("ships 300 valid ground decals across 8 categories inside the atlas bounds with Korean/English aliases", () => {
+    expect(GROUND_DECAL_CATALOG).toHaveLength(300);
+    expect(groundDecalsByCategory("meadow")).toHaveLength(38);
+    expect(groundDecalsByCategory("road")).toHaveLength(38);
+    expect(groundDecalsByCategory("dungeon")).toHaveLength(40);
+    expect(groundDecalsByCategory("interior")).toHaveLength(40);
+    expect(groundDecalsByCategory("eastern")).toHaveLength(36);
+    expect(groundDecalsByCategory("wilderness")).toHaveLength(38);
+    expect(groundDecalsByCategory("modern")).toHaveLength(35);
+    expect(groundDecalsByCategory("scifi")).toHaveLength(35);
 
     const ids = new Set<string>();
     for (const d of GROUND_DECAL_CATALOG) {
@@ -42,6 +45,9 @@ describe("B-Option Hybrid Free-Pixel Ground Decals & Aperiodic Interior Hash", (
     expect(resolveGroundDecal("맨홀뚜껑")?.id).toBe("decal-manhole-cover");
     expect(resolveGroundDecal("빗물웅덩이")?.id).toBe("decal-rain-puddle");
     expect(resolveGroundDecal("모래물결")?.id).toBe("decal-sand-ripples");
+    expect(resolveGroundDecal("와인자국")?.id).toBe("decal-spilled-wine");
+    expect(resolveGroundDecal("가레산스이")?.id).toBe("decal-zen-sand-waves");
+    expect(resolveGroundDecal("황동톱니")?.id).toBe("decal-steampunk-gear-inlay");
   });
 
   it("normalizes, clones, signs, and preserves sub-tile pixel offsets across map crop/remap", () => {
