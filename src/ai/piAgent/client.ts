@@ -9,6 +9,8 @@ import { describeCompanionFailure, fetchCompanion } from "@/ai/companionConnecti
 import { createPiAgentLineDecoder, PI_AGENT_HEARTBEAT_MS, PI_AGENT_STALE_MS, restoreCheckpointProject, slimCheckpointProject, type PiAgentDoneEvent, type PiAgentEvent, type PiAgentRequest, type PiCheckpointHeavyKey } from "./protocol";
 import { piRequestBody } from "./requestBody";
 import { forgetHeavySent, isTilesetDiffsUnsupported, markHeavySent, markTilesetDiffsUnsupported, planHeavyWire, tilesetsHeavyWireView, withHeavyBlobs } from "./heavyWire";
+import { BUNDLED_TILESET_DIFF, restoreBundledTilesetDiffs } from "@/project/bundledTilesetDiff";
+import { preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
 import { defaultYieldToUi } from "../yieldToUi";
 import { loadAiConfig } from '../llmClient';
 import { resolvePixelModel } from '../pixelModel';
@@ -70,6 +72,22 @@ function newRunId(): string {
  * (2026-10-04 실측) 새로고침 뒤 첫 턴마다 이미 가진 150MB 를 다시 gzip·업로드·해제·파싱했다: 보내기 쪽 약 5s,
  * 호스트 쪽 약 6s. 호스트가 정말 모르면 409 한 번(작은 몸통 왕복)으로 그 해시만 받는다.
  */
+async function inflateBundledTilesets(project: Project): Promise<Project> {
+  const tilesets = project?.tilesets as Record<string, unknown> | undefined;
+  if (!tilesets || typeof tilesets !== "object" || Array.isArray(tilesets)) return project;
+  const diffIds: string[] = [];
+  for (const [id, entry] of Object.entries(tilesets)) {
+    if (entry && typeof entry === "object" && !Array.isArray(entry) && Object.prototype.hasOwnProperty.call(entry, BUNDLED_TILESET_DIFF)) {
+      diffIds.push(id);
+    }
+  }
+  if (!diffIds.length) return project;
+  await preloadBundledTilesetDefinitions(diffIds);
+  const copy: Project = { ...project, tilesets: { ...project.tilesets } };
+  restoreBundledTilesetDiffs(copy);
+  return copy;
+}
+
 async function openRun(request: PiAgentRequest, runId: string, readerId: string, doFetch: typeof fetch, signal: AbortSignal | undefined): Promise<Response> {
   const url = companionAuthUrl("/v1/agent/run", request.provider) + "&reader=" + encodeURIComponent(readerId);
   const origin = new URL(url, typeof location !== "undefined" ? location.href : "http://local").origin;
@@ -84,21 +102,21 @@ async function openRun(request: PiAgentRequest, runId: string, readerId: string,
       const slimProject = !inlineBundledTilesets && tilesets && typeof tilesets === "object"
         ? { ...request.project, tilesets: tilesetsHeavyWireView(tilesets as Record<string, unknown>) as Project["tilesets"] }
         : request.project;
-      return post({ ...request, project: slimProject, runId });
+      return post({ ...request, project: slimProject, runId, clientTilesetDiffs: true });
     }
-    let response = await post({ ...(await withHeavyBlobs(plan, origin, [])), runId });
+    let response = await post({ ...(await withHeavyBlobs(plan, origin, [])), runId, clientTilesetDiffs: true });
     if (response.status === 409) {
       const payload = await readError(response.clone());
       if (payload.error === "heavy-missing" && Array.isArray(payload.missing)) {
         forgetHeavySent(origin, payload.missing);
-        response = await post({ ...(await withHeavyBlobs(plan, origin, payload.missing)), runId });
+        response = await post({ ...(await withHeavyBlobs(plan, origin, payload.missing)), runId, clientTilesetDiffs: true });
       }
     }
     if (response.ok && response.headers.get("X-Oprn-Run-Id")) markHeavySent(origin, plan);
     else if (response.ok) {
       // 실행 기록을 모르는 옛 호스트 — heavy 를 무시했으므로 빈 키로 돌고 있다. 끊고 예전 방식으로 다시 보낸다.
       void response.body?.cancel().catch(() => undefined);
-      response = await post({ ...request, runId });
+      response = await post({ ...request, runId, clientTilesetDiffs: true });
     }
     return response;
   };
@@ -225,7 +243,8 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
       const drawing = (async () => {
       try {
         options.signal?.throwIfAborted();
-        const draft = restoreCheckpointProject(event.baseIsLatest ? latestBase : request.project, event.project, event.unchangedKeys, event.unchangedTilesetIds);
+        const inflatedRenderProject = await inflateBundledTilesets(event.project);
+        const draft = restoreCheckpointProject(event.baseIsLatest ? latestBase : request.project, inflatedRenderProject, event.unchangedKeys, event.unchangedTilesetIds);
         const itemIcon = event.toolName === 'generate_opening_image' ? (event.data as { itemIcon?: import('../../editor/tools/itemIconTools').ItemIconTarget } | undefined)?.itemIcon : undefined;
         const appearancePortrait = event.toolName === 'generate_opening_image' ? (event.data as { appearancePortrait?: import('../../editor/characterAppearanceGeneration').AppearancePortraitTarget } | undefined)?.appearancePortrait : undefined;
         if (appearancePortrait) {
@@ -305,8 +324,10 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
           // 적용은 메인 스레드를 수 초 잡는다. 그 전에 한 번 그리게 해서 방금 받은 줄(「맵에 반영 중」)이 먼저 보이게 한다.
           await defaultYieldToUi();
           options.signal?.throwIfAborted();
-          project = await options.onCheckpoint(event);
-          const sent = restoreCheckpointProject(latestBase, event.project, event.unchangedKeys, event.unchangedTilesetIds);
+          const inflatedIncoming = await inflateBundledTilesets(event.project);
+          const inflatedEvent = inflatedIncoming === event.project ? event : { ...event, project: inflatedIncoming };
+          project = await options.onCheckpoint(inflatedEvent);
+          const sent = restoreCheckpointProject(latestBase, inflatedIncoming, event.unchangedKeys, event.unchangedTilesetIds);
           // 워커는 이 적용본(돌려준 프로젝트, 없으면 받은 체크포인트)을 accepted 로 삼는다 — 같은 것을 그림 되붙이기 기준으로 둔다.
           latestBase = project ?? sent;
           // 슬림 체크포인트는 무거운 키를 걷어낸 델타만 비교해 워커 사본과 같으면 생략하고, 비슬림 체크포인트는 accepted 사본을 그대로 돌려보낸다.
@@ -314,8 +335,13 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
           const slimmedAck = project && hasSlimUnchanged
             ? slimForAck(project, event.unchangedKeys ?? [], event.unchangedTilesetIds ?? [])
             : undefined;
+          const shrinkForCompare = (p: Project): Project => (
+            workerSupportsTilesetDiffs && p.tilesets
+              ? { ...p, tilesets: tilesetsHeavyWireView(p.tilesets as Record<string, unknown>) as Project["tilesets"] }
+              : p
+          );
           const ackProject = project
-            ? (hasSlimUnchanged ? (jsonEqual(slimmedAck, event.project) ? undefined : slimmedAck) : project)
+            ? (hasSlimUnchanged ? (jsonEqual(shrinkForCompare(slimmedAck!), shrinkForCompare(event.project)) ? undefined : slimmedAck) : project)
             : undefined;
           const wireAckProject = ackProject && workerSupportsTilesetDiffs && ackProject.tilesets
             ? { ...ackProject, tilesets: tilesetsHeavyWireView(ackProject.tilesets as Record<string, unknown>) as Project["tilesets"] }
@@ -441,6 +467,10 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
   // 사용자 중단: 예전과 같이 AbortError 로 끝낸다(호출자가 「중단」 경로로 보낸다). 호스트에는 onUserAbort 가 이미 알렸다.
   if (options.signal?.aborted && !done) throw Object.assign(new Error("Request was aborted"), { name: "AbortError" });
   await checkpoints;
+  if (done?.project) {
+    const inflatedDoneProject = await inflateBundledTilesets(done.project);
+    if (inflatedDoneProject !== done.project) done = { ...done, project: inflatedDoneProject };
+  }
   if (!done && dropError && !stale && !checkpointError) {
     throw new PiAgentClientError("AI 작업 연결이 끊겼고 다시 이어 받지 못했습니다: " + (dropError instanceof Error ? dropError.message : String(dropError)));
   }

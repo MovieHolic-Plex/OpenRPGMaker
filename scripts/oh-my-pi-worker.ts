@@ -21,8 +21,9 @@ import { localCliIdOf } from "./lib/localCliAgent/types.ts";
 import { preparePiWorkerSharedContent } from "./lib/piWorkerSharedContent.ts";
 import { preparePiWorkerAudio } from "./lib/piWorkerAudio.ts";
 import { holdWorkerKeys, refreshWorkerKeys } from "./lib/piWorkerKeys.ts";
-import type { PiAgentRequest } from "../src/ai/piAgent/protocol.ts";
-import { BUNDLED_TILESET_DIFF, restoreBundledTilesetDiffs, withLazyBundledTilesets } from "../src/project/bundledTilesetDiff.ts";
+import type { PiAgentEvent, PiAgentRequest } from "../src/ai/piAgent/protocol.ts";
+import type { TilesetDef } from "../src/project/types.ts";
+import { BUNDLED_TILESET_DIFF, bundledTilesetDiffView, restoreBundledTilesetDiffs, withLazyBundledTilesets } from "../src/project/bundledTilesetDiff.ts";
 import { isPendingLazyTileset } from "../src/project/bundledTilesetLazy.ts";
 import { BUNDLED_TILESET_REF } from "../src/project/bundledTilesetRefs.ts";
 import { applyLegacyEnvAliases } from "./lib/oprnEnv.mjs";
@@ -209,6 +210,35 @@ function resolveWorkerHeavy(
   return { project: next as unknown as PiAgentRequest["project"] };
 }
 
+function shrinkWorkerOutboundProjectTilesets<T extends { tilesets?: unknown }>(project: T): T {
+  const tilesets = project?.tilesets;
+  if (!tilesets || typeof tilesets !== "object" || Array.isArray(tilesets)) return project;
+  let changed = false;
+  const out: Record<string, unknown> = {};
+  for (const [id, entry] of Object.entries(tilesets as Record<string, unknown>)) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry) || Object.prototype.hasOwnProperty.call(entry, BUNDLED_TILESET_DIFF) || Object.prototype.hasOwnProperty.call(entry, BUNDLED_TILESET_REF) || isPendingLazyTileset(entry)) {
+      out[id] = entry;
+      continue;
+    }
+    const diff = bundledTilesetDiffView(id, entry as TilesetDef, entry);
+    if (diff) { out[id] = diff; changed = true; }
+    else out[id] = entry;
+  }
+  return changed ? { ...project, tilesets: out } : project;
+}
+
+function shrinkWorkerOutboundEvent(event: PiAgentEvent): PiAgentEvent {
+  if (event.type === "agent_event") {
+    const inner = shrinkWorkerOutboundEvent(event.event);
+    return inner === event.event ? event : { ...event, event: inner };
+  }
+  if (event.type === "checkpoint" || event.type === "done" || event.type === "render_request") {
+    const nextProject = shrinkWorkerOutboundProjectTilesets(event.project);
+    return nextProject === event.project ? event : { ...event, project: nextProject };
+  }
+  return event;
+}
+
 const server = createServer(async (req, res) => {
   const abortController = new AbortController();
   res.on("close", () => {
@@ -308,26 +338,32 @@ const server = createServer(async (req, res) => {
       await preparePiWorkerAudio();
       configureWorkerStore(agentRequest.store, String(agentRequest.task ?? ""));
       const held = holdWorkerKeys(body.providerApiKeys, agentRequest.provider, apiKey);
-      const stream = createPiAgentNdjsonStream((onEvent) => (
-        agentRequest.leadOrchestrator === true
-          ? runPiAgent
-          : agentRequest.assistantVersion === "v2"
-            ? runAssistantV2
-            : agentRequest.mode === "team"
-              ? runPiTeam
-              : runPiAgent
-      )(agentRequest, {
-        apiKey,
-        providerApiKeys: held.keys,
-        codexApiKey: body.codexApiKey,
-        signal: abortController.signal,
-        onEvent,
-        renderToolImage: (project, toolName, data, signal, latestBase) => requestPiRender(project, latestBase ?? agentRequest.project, toolName, data, onEvent, signal ?? abortController.signal, undefined, !!latestBase),
-        generateOpeningImage: (project, args, signal) => requestPiOpeningGeneration(project, agentRequest.project, args, onEvent, signal ?? abortController.signal),
-        onCheckpoint: (checkpoint, signal) => requestPiCheckpoint(checkpoint, onEvent, signal ?? abortController.signal),
-        ...(agentRequest.readOnly || agentRequest.leadOrchestrator === true ? { readOnlyTools: true } : {}),
-        ...(agentRequest.timeoutMs ? { timeoutMs: agentRequest.timeoutMs } : {}),
-      }).finally(held.release), {
+      const clientAcceptsTilesetDiffs = Boolean((sentRequest as { clientTilesetDiffs?: unknown }).clientTilesetDiffs);
+      const stream = createPiAgentNdjsonStream((rawOnEvent) => {
+        const onEvent: (event: PiAgentEvent) => void = clientAcceptsTilesetDiffs
+          ? (event) => rawOnEvent(shrinkWorkerOutboundEvent(event))
+          : rawOnEvent;
+        return (
+          agentRequest.leadOrchestrator === true
+            ? runPiAgent
+            : agentRequest.assistantVersion === "v2"
+              ? runAssistantV2
+              : agentRequest.mode === "team"
+                ? runPiTeam
+                : runPiAgent
+        )(agentRequest, {
+          apiKey,
+          providerApiKeys: held.keys,
+          codexApiKey: body.codexApiKey,
+          signal: abortController.signal,
+          onEvent,
+          renderToolImage: (project, toolName, data, signal, latestBase) => requestPiRender(project, latestBase ?? agentRequest.project, toolName, data, onEvent, signal ?? abortController.signal, undefined, !!latestBase),
+          generateOpeningImage: (project, args, signal) => requestPiOpeningGeneration(project, agentRequest.project, args, onEvent, signal ?? abortController.signal),
+          onCheckpoint: (checkpoint, signal) => requestPiCheckpoint(checkpoint, onEvent, signal ?? abortController.signal),
+          ...(agentRequest.readOnly || agentRequest.leadOrchestrator === true ? { readOnlyTools: true } : {}),
+          ...(agentRequest.timeoutMs ? { timeoutMs: agentRequest.timeoutMs } : {}),
+        }).finally(held.release);
+      }, {
         onBackpressureOverflow: () => abortController.abort(new Error("client stream backpressure overflow")),
       });
 

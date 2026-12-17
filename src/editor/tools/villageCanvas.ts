@@ -2245,7 +2245,7 @@ function genericCanvasCatalog(ts: TilesetDef): string {
     "## 4. Layout Rules (validated automatically)",
     isUrban
       ? "- Use crisp orthogonal `rects` for city sidewalk blocks, straight/stepped avenues, tight 2–4 tile cross-alleys, and recessed plazas; reserve `paths`/`ellipses` with `organic: true` for canals or parks — avoid wavy rural blobs or empty voids."
-      : "- Use multi-point stepped/curving `paths` (`width: 2–3`, gentle lateral jogs, `organic: true` on 47-blob autotiles — NOT rigid straight crossbars!) and `ellipses` (ponds, oases, plazas, groves, yards) alongside `rects` so the map feels handcrafted, not boxy.",
+      : "- Use multi-point stepped/curving `paths` (`width: 2–3`, gentle lateral jogs, `organic: true` on 47-blob autotiles — NEVER carve ruler-straight vertical ditches or sterile grid blocks!) and `ellipses` (ponds, oases, plazas, groves, yards) alongside `rects` so rivers, roads, and districts feel handcrafted, not boxy.",
     isUrban
       ? "- Pack buildings tightly along both sides of streets & alleys (use `buildingRows[]` with `gap: 0` and optional `background: true` skyline row, 10–18 buildings total) and dress streets richly with overhead cables/pipes, lamps (`lines[]`), stalls, wall-mounts (`wallMount: true`), and vehicles."
       : "- Cluster buildings tightly along streets/squares (`buildingRows[]` or `vignettes[]`, 0–2 tile side gaps, staggered 3/4 depth rows — the 4-layer engine auto Y-sorts buildings/trees north-to-south and composites front roofs & canopies onto Layer 4 cleanly) and frame perimeters with `scatter:[{region:'border', overlap:true, kitIds:[...]}]`.",
@@ -2323,7 +2323,7 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
     "- **Curbed Focal Plazas & Harbour Quays (`beodeul_plaza_autotile`, alias `beodeul_stone_court`)**: 4×4 varied flagstones with rounded 47-blob curbed edges! Use ONLY for genuine gathering squares (royal forecourt, cathedral parvis, market plaza `12×7–18×9`, village well square `6×5–9×6`, and the harbour stone wharf strip along the water) — compose stepped/chamfered shapes rather than one huge monotonous box!",
     "- **Stepped Medieval Stone Avenues (`beodeul_road_autotile`, width `2`)**: curbed stone streets that seamlessly open into `beodeul_plaza_autotile` squares! Use `width: 2` and multi-point stepped/gently-jogging paths (`1–2` tile lateral jogs around blocks/corners) so avenues read like authentic medieval streets.",
     "- **Organic Wavy Dirt/Sand Lanes, Yards & Snowy Trails (`beodeul_sand_autotile`, `beodeul_yard_dirt`, `beodeul_yard_cobble`, `beodeul_yard_flag`, `beodeul_snow_road`, width `2`)**: feathered wavy-edged earthen lanes, cobbled/flagged house yards, and snow-dusted mountain roads! ALWAYS use `beodeul_sand_autotile` (or `beodeul_yard_*` / `beodeul_snow_road`) for rural/riverside village lanes, outer countryside exits, hillside trails, residential back-alleys, smithy/service yards, and coastal fringes (list earthen/yard surfaces BEFORE stone roads/plazas in `surfaces[]`).",
-    "- **Water / Harbour / River / Canal (`beodeul_canal_lake_47`, blocked unless bridged)**: engine auto-renders crisp 3/4 stone quay embankment walls wherever it borders `beodeul_plaza_autotile`/`beodeul_road_autotile`, organic rounded biome banks wherever it borders `beodeul_grass`, and 3-band shimmering water depth in the map's `water` hue (`clear` | `jade` | `deep` | `tarn`)!",
+    "- **Water / Harbour / River / Canal (`beodeul_canal_lake_47`, blocked unless bridged)**: engine auto-renders crisp 3/4 stone quay embankment walls wherever it borders `beodeul_plaza_autotile`/`beodeul_road_autotile`, organic rounded biome banks wherever it borders `beodeul_grass`, and 3-band shimmering water depth in the map's `water` hue (`clear` | `jade` | `deep` | `tarn`)! Curve rivers & canals gently across 3–5 waypoints (avoid ruler-straight vertical channels) and vary building Y-baselines by ±1–3 tiles so districts feel organic rather than a rigid checkerboard.",
     "- **Rural Farmland & Fields**: `farmland` (tilled brown crop fields), `farmland_watered` (dark watered furrows), `beodeul_farm_lane` (farm dirt path) — dress fields with `bd-c-wheat-patch`, `bd-pick-riverside-mill-haystack`, `bd-pick-riverside-mill-scarecrow`, `bd-pick-riverside-mill-wheat-stooks-a/b`, and paddock rails!",
     "",
     "## 2. Official 3/4 Stone Town Walls (`wallRings`) — for Walled Capitals & Citadel Cities",
@@ -6465,18 +6465,22 @@ export function layVillageCanvasInDraft(
     if (bw < 3 || bh < 3) continue;
     const doorXs = doorFrontByBuilding.get(`${ba.x},${ba.y},${ba.kitId}`);
     const occ = new Uint8Array(bw * bh);
+    const hasKitRows = Array.isArray(ba.kit.rows) && ba.kit.rows.length > 0;
     for (let dy = 0; dy < bh; dy++) {
+      const row = hasKitRows ? ba.kit.rows[dy] : undefined;
       for (let dx = 0; dx < bw; dx++) {
         const gx = ba.x + dx;
         const gy = ba.y + dy;
         if (gx < 0 || gy < 0 || gx >= W || gy >= H) continue;
-        const idx = gy * W + gx;
-        if (
-          (map.upperTiles[idx] ?? -1) >= 0 ||
-          (map.upperOverlayTiles?.[idx] ?? -1) >= 0 ||
-          (map.lowerOverlayTiles?.[idx] ?? -1) >= 0
-        ) {
-          occ[dy * bw + dx] = 1;
+        if (hasKitRows) {
+          if ((row?.tiles?.[dx] ?? -1) >= 0 || (row?.upperTiles?.[dx] ?? -1) >= 0) {
+            occ[dy * bw + dx] = 1;
+          }
+        } else {
+          const idx = gy * W + gx;
+          if ((map.upperTiles[idx] ?? -1) >= 0 || (map.upperOverlayTiles?.[idx] ?? -1) >= 0) {
+            occ[dy * bw + dx] = 1;
+          }
         }
       }
     }
@@ -6527,10 +6531,35 @@ export function layVillageCanvasInDraft(
     warnings.push(`${skippedOverlaps} prop/line stamp(s) skipped to avoid overlapping existing upper objects.`);
   }
 
+  // 타일 깨짐(범위 밖/비정상 타일 ID) 무결성 검사 — 4개 레이어에 칩셋 범위를 벗어난 타일 번호가 찍히면 즉시 차단한다.
+  let brokenTileCells = 0;
+  let maxValidTile = Math.max(ts.passability?.length ?? 0, ts.priority?.length ?? 0);
+  for (const g of ts.tileGrafts ?? []) {
+    const end = (g.targetTile ?? 0) + 1;
+    if (end > maxValidTile) maxValidTile = end;
+  }
+  if (maxValidTile > 0) {
+    for (const arr of [map.lowerTiles, map.lowerOverlayTiles, map.upperTiles, map.upperOverlayTiles]) {
+      if (!arr) continue;
+      for (let i = 0; i < arr.length; i++) {
+        const tid = arr[i];
+        if (typeof tid !== "number" || !Number.isInteger(tid) || tid < -1 || tid >= maxValidTile) {
+          brokenTileCells++;
+        }
+      }
+    }
+  }
+  if (brokenTileCells > 0) {
+    warnings.push(`${brokenTileCells} cell(s) contain out-of-range/corrupt tile IDs (max valid ${maxValidTile - 1}).`);
+  }
+
   // 안티슬롭 하드 게이트(mode:"replace"): 문 도달 0/11, 건물 3회+ 복붙, 건물 1채 황량한 마을, 물 위/겹친 건물, 빈땅 >68% 를
   // 소프트 경고로 흘려보내지 않고 즉시 거절해 모델이 다음 호출에서 구조를 제대로 고쳐 짓게 한다.
   if (mode === "replace") {
     const hardGateIssues: string[] = [];
+    if (brokenTileCells > 0) {
+      hardGateIssues.push(`${brokenTileCells} broken out-of-range tile cell(s) detected across layers — use only valid catalog kitIds/materials for "${ts.id}".`);
+    }
     if (doorsTotal > 0 && doorsReachable < doorsTotal) {
       hardGateIssues.push(
         `Unreachable building doors (${doorsReachable}/${doorsTotal} reachable): ${unreachableDoors.slice(0, 6).join(", ")} — connect walkable road/sidewalk surfaces directly to every door front (x+dx, y+H) and link it to your main entrance road!`,
@@ -6561,6 +6590,11 @@ export function layVillageCanvasInDraft(
     if (bareGrassPct > 68 && totalCells >= 1600) {
       hardGateIssues.push(
         `Empty wasteland (${bareGrassPct}% bare uniform ground on ${W}×${H}) — fill out districts with curving roads, yards/plazas, buildingRows[]/vignettes[], water/canals, and multi-species border forests[]/scatter[] so bare ground is <= 65%.`,
+      );
+    }
+    if (totalCells >= 2500 && stampedProps < 45 && !(layout.forests?.length) && !(layout.scatter?.length)) {
+      hardGateIssues.push(
+        `Barren large map (${stampedProps} props/trees across ${W}×${H} = ${totalCells} cells) — populate outer borders, plazas, and roadsides with multi-species scatter[] groves, bushes, rocks, market stalls, lamps, and walls/fences (at least 50+ environmental pieces).`,
       );
     }
     if (hardGateIssues.length > 0) {

@@ -80,12 +80,22 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
     }
     if (mode === "step") await approveStage(next, checkpoint.label);
     const rawLoss = mapLossConfirmRequest(project, next);
+    const linkedMapIds = new Set<string>();
+    for (const m of Object.values(project.maps)) {
+      const json = JSON.stringify(m.events ?? []);
+      for (const id of Object.keys(project.maps)) {
+        if (id !== m.id && json.includes(`"${id}"`)) linkedMapIds.add(id);
+      }
+    }
     const turnProtectedBefore: Project = {
       ...project,
       maps: Object.fromEntries(
         Object.entries(project.maps).filter(([id]) => {
           const initial = base.maps[id];
-          return initial !== undefined && !isUntouchedMap(initial);
+          if (initial === undefined || isUntouchedMap(initial)) return false;
+          // 시작 맵도 아니고 이벤트도 없고 다른 맵 포털과도 연결되지 않은 고아 빈 껍데기 맵은 정리 삭제 시 모달로 30분 멈추지 않게 한다.
+          if (id !== project.startMapId && (initial.events?.length ?? 0) === 0 && !linkedMapIds.has(id)) return false;
+          return true;
         }),
       ),
     };
