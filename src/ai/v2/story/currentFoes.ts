@@ -275,6 +275,17 @@ const DEFAULT_BOSS_SHEETS: readonly string[] = [
 ];
 
 const BOSS_NAME_RE = /(?:boss|final|chronos|kraken|lord|king|emperor|sovereign|guardian|omega|pharaoh|behemoth|chimera|보스|최종|군주|수호자|거신|거수|마왕|여왕|대장|선장|크라켄|구미호|오메가|파라오|키메라)/iu;
+const HUMANOID_BOSS_RE = /(?:bandit|raider|pirate|captain|commander|knight|assassin|chief|general|mage|witch|soldier|guard|samurai|ronin|lord|noble|magistrate|도적|두령|산적|기사|장군|사령관|대장|선장|관원|자객|검사|무사|마법사|주술사|병사|현감|군관|부하|수장)/iu;
+const HUMANOID_BOSS_SHEETS: readonly string[] = [
+  "generated-enemy-fallen-commander",
+  "generated-enemy-ghost-captain",
+  "generated-enemy-winter-archon",
+  "generated-enemy-sun-pharaoh",
+  "generated-enemy-lich-sovereign",
+  "generated-enemy-mummy-priest",
+  "generated-enemy-anubis-guard",
+];
+const BEAST_MONSTER_ART_RE = /(?:gumiho|wolf|fox|bear|boar|snake|dragon|kraken|golem|spider|slime|bat|crab|beetle|mantis|chimera|behemoth|yeti|troll|hound|basilisk|scarab|eel|jelly|moth|bird|rat|worm)/i;
 
 /**
  * 게임 안에서 보스 적이 잡몹(순찰/필드 적)과 같은 전투 스프라이트를 중복 사용(예: 스팀펑크 보스가 clockwork-soldier 를 185% 확대 재사용)하면
@@ -349,13 +360,22 @@ export function dedupeBossSpritesIn(project: Project): string[] {
     const ts = enemyMapTileset.get(bossId) ?? project.maps[project.startMapId]?.tilesetId ?? "";
     const curTail = stripPrefix(curArt, "generated-enemy-").replaceAll("-", "_");
     const kinSheets = (BOSS_KIN[curTail] ?? []).map((t) => `generated-enemy-${t.replaceAll("_", "-")}`);
-    const candidates = [
+    // 인간형 보스(도적 두령·지휘관·자객 등)를 구미호·크라켄·드래곤 같은 짐승/괴물 시트로 바꿔치기하면
+    // 필드 걷기 칩(사람)과 전투 스프라이트(요괴)가 완전히 불일치한다 — 인간형 보스는 인간형 시트 또는 색조 변형만 허용한다.
+    const looksHumanoid = HUMANOID_BOSS_RE.test(`${enemy.id ?? ""} ${enemy.name ?? ""}`) || (Boolean(curArt) && !BEAST_MONSTER_ART_RE.test(curArt));
+    const rawCandidates = [
       ...(WORLD_BOSS_SHEETS[ts] ?? []),
       ...kinSheets,
       ...DEFAULT_BOSS_SHEETS,
     ];
+    const candidates = looksHumanoid
+      ? [...HUMANOID_BOSS_SHEETS, ...rawCandidates.filter((art) => !BEAST_MONSTER_ART_RE.test(art))]
+      : rawCandidates;
     const replacement = candidates.find((art) => isCurrentMonsterArt(art) && !mobArts.has(art) && !usedBossArts.has(art));
     if (!replacement) {
+      if (looksHumanoid && curArt && (enemy as { graphicHue?: number }).graphicHue === 0) {
+        (enemy as { graphicHue?: number }).graphicHue = 28;
+      }
       if (curArt) usedBossArts.add(curArt);
       continue;
     }

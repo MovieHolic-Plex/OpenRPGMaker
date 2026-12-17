@@ -325,6 +325,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   // 지금 엔트리를 친 배우의 착탄 섬광 색(ActorRecord.battleHitFlash). 없거나 적이 치면 기본 섬광.
   let entryHitFlash: BattleHitFlashTint | undefined;
   let entryImpactShape: BattleImpactShape = "slash";
+  let entrySuppressDefaultSlashFx = false;
   let activeAnimation: BattleAnimationPlayback | undefined;
   // 프레젠테이션 HP 원장 — 시퀀스가 도는 동안 화면은 이 원장을 본다.
   // 런타임 스냅샷(즉시 최종 상태)이 연출을 앞지르는 결함의 단일 수정 지점.
@@ -627,8 +628,10 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       entryHitFlash = entry.side === "actor" && entry.userRecordId && entry.userId && entry.userId !== entry.targetId
         ? store.getCurrent().database.actors.find((actor) => actor.id === entry.userRecordId)?.battleHitFlash
         : undefined;
-      // 몬스터·적의 기본 물리 공격(enemyAttack)은 검 베기가 아니라 방사형 충격파·둔탁한 타격(blunt)으로 그린다.
-      entryImpactShape = entry.side === "enemy" && entry.commandKind === "enemyAttack" ? "blunt" : "slash";
+      // 몬스터·적의 기본 물리 공격(enemyAttack 및 skill_attack)은 검 베기 시트(anim_px_slash) 대신 방사형 충격파·둔탁한 타격(blunt)으로 그린다.
+      const isEnemyBasicAttack = entry.side === "enemy" && (entry.commandKind === "enemyAttack" || (entry.commandKind === "enemySkill" && entry.skillId === "skill_attack"));
+      entryImpactShape = isEnemyBasicAttack ? "blunt" : "slash";
+      entrySuppressDefaultSlashFx = isEnemyBasicAttack;
       if (pokemonMotion) {
         const skill = entry.skillId || entry.skillName ? battleEntrySkillRecord(entry) : undefined;
         pokemonMove = { motion: pokemonMoveMotion(skill), color: pokemonMoveColor(skill), fromBelow: pokemonStrikeFromBelow(skill), actionId: entry.actionId };
@@ -678,9 +681,11 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       const skipFrames = animation && animationPlan?.animationId === animation.animationId ? animationPlan.skipFrames : 0;
       if (skipFrames > 0) root.dataset.battleAnimationSkipFrames = String(skipFrames);
       else delete root.dataset.battleAnimationSkipFrames;
+      const resolvedRetroAnim = retroPixelAnimation(animation);
+      const suppressMonsterSlash = entrySuppressDefaultSlashFx && resolvedRetroAnim?.animationId === "anim_px_slash";
       activeAnimation = syncBattleAnimationLayer(
         animationLayer,
-        { ...options.runtime.snapshot(), lastAnimation: !retroMotion ? animation : (hasRetroChoreography(field) && !isStoreBattleAnimationId(animation?.animationId)) || isTravellingEffect(animation) ? undefined : retroPixelAnimation(animation) },
+        { ...options.runtime.snapshot(), lastAnimation: !retroMotion ? animation : (hasRetroChoreography(field) && !isStoreBattleAnimationId(animation?.animationId)) || isTravellingEffect(animation) || suppressMonsterSlash ? undefined : resolvedRetroAnim },
         root,
       );
     },

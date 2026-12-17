@@ -6581,6 +6581,15 @@ export function layVillageCanvasInDraft(
         `Copy-paste building slop detected: ${repeatedBuildingIds.join(", ")} (each building kit may appear at most 2 times; ${availableBuildingFamilies} distinct building families are available in ${tilesetId} — diversify silhouettes!).`,
       );
     }
+    if (placedBuildings.length >= 6) {
+      const colBuckets = new Set(placedBuildings.map((b) => Math.round(b.x / 3)));
+      const rowBuckets = new Set(placedBuildings.map((b) => Math.round(b.y / 3)));
+      if (colBuckets.size <= 4 && rowBuckets.size <= 4 && colBuckets.size * rowBuckets.size <= placedBuildings.length + 2) {
+        hardGateIssues.push(
+          `Mechanical spreadsheet-grid slop detected (${placedBuildings.length} buildings aligned into a rigid ${colBuckets.size}×${rowBuckets.size} grid) — break up rows/columns with asymmetric clusters, a central plaza, staggered courtyards, varied yard sizes, and organic curved lanes!`,
+        );
+      }
+    }
     const hasWildFeature = (layout.forests?.length ?? 0) > 0 || (layout.plateaus?.length ?? 0) > 0 || waterCells >= totalCells * 0.25;
     if (placedBuildings.length > 0 && placedBuildings.length < 3 && totalCells >= 1600 && !hasWildFeature) {
       hardGateIssues.push(

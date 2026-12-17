@@ -138,7 +138,8 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
   },
   joseon_baram: {
     base: { still: "edo-town", wantedBackdrop: "misty Joseon mountain village / shrine road", foes: ["baram_dokkaebi", "baram_ghost", "baram_bandit", "baram_fox", "baram_boar", "baram_snake"], bosses: ["gumiho", "dokkaebi_club", "jiangshi", "baram_bear"], wantedFoes: "산적, 호랑이, 구미호, 도깨비" },
-    indoor: { still: "edo-town", wantedBackdrop: "traditional Joseon hanok / palace interior", foes: ["baram_ghost", "jiangshi", "baram_dokkaebi", "baram_bandit"] },
+    // 실내(법당·관아·한옥)에 야외 성벽(edo-town)을 깔지 않고 실제 실내 맵 배경(battle-scenery-field)을 쓴다.
+    indoor: { wantedBackdrop: "traditional Joseon hanok / temple interior", foes: ["baram_ghost", "jiangshi", "baram_dokkaebi", "baram_bandit"] },
     kinds: {
       capital: { ...NO_BACKDROP, still: "edo-town", wantedBackdrop: "walled Joseon fortress capital street" },
       cave: { ...NO_BACKDROP, backdrop: B.cave, foes: ["baram_dokkaebi", "baram_bear", "baram_snake", "baram_ghost", "bat_cave"] },
@@ -146,7 +147,7 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
   },
   murim_wuxia: {
     base: { still: "edo-town", wantedBackdrop: "misty martial arts mountain path", foes: ["baram_bandit", "assassin", "bandit_archer", "baram_fox", "mantis_blade"], bosses: ["fallen_commander", "dokkaebi_club", "jiangshi", "gumiho"], wantedFoes: "사파 검객, 마교 무사, 산적, 호랑이" },
-    indoor: { still: "edo-town", wantedBackdrop: "wuxia inn / martial sect hall interior", foes: ["baram_bandit", "assassin", "battle_mage", "baram_ghost"] },
+    indoor: { wantedBackdrop: "wuxia inn / martial sect hall interior", foes: ["baram_bandit", "assassin", "battle_mage", "baram_ghost"] },
     kinds: {
       "bamboo-hermitage": { ...NO_BACKDROP, backdrop: B.forest, foes: ["baram_snake", "mantis_blade", "baram_fox", "wisp_blue"] },
       "demon-sanctum": { ...NO_BACKDROP, still: "edo-town", wantedBackdrop: "blood cult fortress crag", foes: ["assassin", "hex_witch", "baram_dokkaebi", "hound_hell"], bosses: ["archdemon", "fallen_commander", "gumiho"] },
@@ -244,9 +245,20 @@ function fittingBackdrop(project: Project, mapId: string): { readonly id: string
   const kindId = theme?.kind?.id ?? blueprintKindId(project, map);
   const entry = theme?.entry ?? (world && kindId ? CLASSIC_BACKDROPS[world.id]?.[kindId] : undefined);
   if (!entry || !world) return undefined;
-  const still = "still" in entry && entry.still ? battleSceneryStill(`battle-scenery-${entry.still}`)?.resourceId : undefined;
-  const id = entry.backdrop ?? still;
   const themeId = theme?.id ?? `${world.id}/${kindId}`;
+  const label = `${map.name ?? ""} ${map.id ?? ""}`;
+  // 실내(법당·사당·신전·객잔·주막·관아·내부·방)인데 야외 도시/성벽 스틸이 걸려 있으면 실제 실내 맵(battle-scenery-field)을 쓴다.
+  const looksIndoor = /(?:법당|대웅전|사당|신전|성전|전각|실내|내부|객잔|주막|관아|집안|안채|밀실|방|hall|interior|room|temple|sanctum|inn|tavern|shrine|chamber)/iu.test(label);
+  const looksWildMountain = /(?:산길|고개|고갯길|능선|숲|산림|계곡|밀림|들판|forest|mountain|pass|ridge|woods|trail|valley)/iu.test(label);
+  const entryStill = "still" in entry ? entry.still : undefined;
+  if (looksIndoor && entryStill === "edo-town") {
+    return { id: FIELD_BATTLE_BACKGROUND_ID, theme: themeId, wanted: entry.wantedBackdrop ?? "indoor hall interior" };
+  }
+  if (looksWildMountain && entryStill === "edo-town") {
+    return { id: B.forest, theme: themeId };
+  }
+  const still = entryStill ? battleSceneryStill(`battle-scenery-${entryStill}`)?.resourceId : undefined;
+  const id = entry.backdrop ?? still;
   if (id) return { id, theme: themeId };
   return { id: FIELD_BATTLE_BACKGROUND_ID, theme: themeId, wanted: entry.wantedBackdrop ?? theme?.kind?.about ?? theme?.world.name ?? "this place" };
 }

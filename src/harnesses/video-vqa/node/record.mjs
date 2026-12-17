@@ -130,6 +130,17 @@ function findPrimaryNpc(proj, mapId) {
   return visible[0] ?? candidates[0] ?? null;
 }
 
+function findShopEvent(proj, mapId) {
+  const map = proj?.maps?.[mapId];
+  if (!map) return null;
+  return (map.events ?? []).find(ev =>
+    (ev.pages ?? []).some(p => {
+      const s = JSON.stringify(p.commands ?? []);
+      return s.includes('"kind":"shop"') || s.includes('"kind":"shopProcessing"');
+    })
+  ) ?? null;
+}
+
 function findOtherMap(proj, mapId) {
   const ids = Object.keys(proj?.maps ?? {}).filter(id => id !== mapId && id !== 'map_blank_start');
   return ids[0] ?? Object.keys(proj?.maps ?? {}).find(id => id !== mapId) ?? null;
@@ -220,7 +231,12 @@ const errors = [];
 const stills = {};
 const mapListInit = Object.values(project?.maps ?? {});
 const ratiosInit = mapListInit.filter(m => m?.width > 0 && m?.height > 0).map(m => m.width / m.height);
+const logicalRes = project?.system?.playResolution ?? { width: 320, height: 240 };
+const hasAtmosphere = mapListInit.some(m => Boolean(m?.defaultLighting?.ambient || m?.defaultLighting?.lights?.length || m?.weather || m?.tint || m?.fog));
 const gameplayTelemetry = {
+  logicalResolution: `${logicalRes.width}x${logicalRes.height}`,
+  isWidescreenHighRes: (logicalRes.width ?? 320) >= 480,
+  hasAtmosphere,
   mapCount: mapListInit.length,
   mapDimensions: mapListInit.map(m => `${m.name ?? m.id}:${m.width}x${m.height}`),
   hasLargeMap: mapListInit.some(m => (m.width ?? 0) * (m.height ?? 0) >= 4000),
@@ -327,7 +343,41 @@ try {
       await page.keyboard.press('Enter');
       await page.waitForTimeout(1000);
       const shopNow = await page.evaluate(() => Boolean(document.querySelector('.runtime-shop-overlay, .runtime-commerce-overlay'))).catch(() => false);
-      if (shopNow) gameplayTelemetry.shopOpened = true;
+      if (shopNow) {
+        gameplayTelemetry.shopOpened = true;
+        if (!stills.shop) {
+          await page.screenshot({ path: resolve(outDir, 'still-3b-shop.png') });
+          stills.shop = resolve(outDir, 'still-3b-shop.png');
+        }
+      }
+    }
+  }
+
+  // If Map 1 has a Shop NPC that wasn't already triggered by npc1, open it cleanly so Shop UI is verified on video!
+  if (!gameplayTelemetry.shopOpened) {
+    const shopEv = findShopEvent(project, map1Id);
+    if (shopEv && (!npc1 || shopEv.id !== npc1.id)) {
+      await drainOverlays(page, 6);
+      const map1 = project.maps[map1Id];
+      await page.evaluate(({ mapId, x, y, eventId }) => {
+        const dbg = window.__oprnDebug;
+        if (dbg?.teleport) try { dbg.teleport(mapId, x, y); } catch {}
+        if (dbg?.runEvent) try { dbg.runEvent(eventId); } catch {}
+      }, { mapId: map1Id, x: shopEv.x, y: Math.min((map1?.height ?? 14) - 2, shopEv.y + 1), eventId: shopEv.id }).catch(() => {});
+      for (let k = 0; k < 6; k++) {
+        await page.waitForTimeout(850);
+        const shopNow = await page.evaluate(() => Boolean(document.querySelector('.runtime-shop-overlay, .runtime-commerce-overlay'))).catch(() => false);
+        if (shopNow) {
+          gameplayTelemetry.shopOpened = true;
+          await page.waitForTimeout(600);
+          await page.screenshot({ path: resolve(outDir, 'still-3b-shop.png') });
+          stills.shop = resolve(outDir, 'still-3b-shop.png');
+          await page.keyboard.press('Escape');
+          await page.waitForTimeout(450);
+          break;
+        }
+        await page.keyboard.press('Enter');
+      }
     }
   }
 

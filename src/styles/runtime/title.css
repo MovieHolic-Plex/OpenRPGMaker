@@ -356,7 +356,7 @@
   padding: 5px 8px;
 }
 
-.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"]::after {
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"]:not([data-menu-style="plain"])::after {
   background: var(--oprn-title-menu-accent);
   content: "";
   height: 5px;
