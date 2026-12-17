@@ -478,6 +478,9 @@ export function validateTileset(id: string, value: unknown): void {
           }
         }
       }
+      if (record.interiorMode !== undefined && record.interiorMode !== "grid" && record.interiorMode !== "hash") {
+        throw new Error(`tileset ${id}.autotileGroups[${index}].interiorMode must be "grid" or "hash"`);
+      }
     }
   }
   if (tileset.interiorRoomKinds !== undefined) {

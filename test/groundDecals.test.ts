@@ -35,6 +35,7 @@ import {
   type GroundPatch,
 } from "../src/project/groundPatches";
 import { autotileVariantForMask } from "../src/project/defaults/autotileEngine";
+import atlasBiomeInteriorTilesetJson from "../src/assets/atlasBiomeInteriorTileset.json";
 import type { AutotileGroup } from "../src/project/types";
 
 describe("B-Option Hybrid Free-Pixel Ground Decals & Aperiodic Interior Hash", () => {
@@ -272,5 +273,17 @@ describe("B-Option Hybrid Free-Pixel Ground Decals & Aperiodic Interior Hash", (
       if (out.data[i] === 255) opaque += 1;
     }
     expect(opaque).toBeGreaterThan(2500);
+  });
+
+  it("enables Track C interiorMode='hash' across 100+ edge-verified autotile pools in atlasBiomeInteriorTileset", () => {
+    const groups = (atlasBiomeInteriorTilesetJson.autotileGroups ?? []) as unknown as AutotileGroup[];
+    const hashed = groups.filter((g) => g.interiorMode === "hash");
+    expect(hashed.length).toBeGreaterThanOrEqual(100);
+    const sample = hashed.find((g) => g.id === "ai-at-biome-dungeon-stone-floor") ?? hashed[0]!;
+    // Verify real baked group breaks strict 4-cell horizontal wallpaper repetition
+    const diffs = [0, 1, 2, 3, 4, 5, 6, 7].filter(
+      (x) => autotileVariantForMask(sample, 255, x, 3) !== autotileVariantForMask(sample, 255, x + 4, 3),
+    );
+    expect(diffs.length).toBeGreaterThanOrEqual(3);
   });
 });

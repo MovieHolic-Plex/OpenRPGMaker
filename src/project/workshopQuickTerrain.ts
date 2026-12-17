@@ -254,6 +254,7 @@ export function installQuickTerrain(
     memberTileIds: members,
     variantMap: Object.fromEntries(Object.entries(input.source.variantMap).map(([mask, tile]) => [mask, re(tile)])),
     ...(input.source.interiorVariants ? { interiorVariants: input.source.interiorVariants.map((row) => row.map(re)) } : {}),
+    ...(input.source.interiorMode ? { interiorMode: input.source.interiorMode } : {}),
     ...(input.source.edgeConnects ? { edgeConnects: true } : {}),
     ...(input.source.outsideConnects ? { outsideConnects: true } : {}),
   };

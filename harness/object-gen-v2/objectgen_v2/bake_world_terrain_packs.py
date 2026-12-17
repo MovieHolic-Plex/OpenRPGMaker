@@ -2245,6 +2245,7 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 "connectTileIds": members,
                 "variantMap": vm,
                 "interiorVariants": [interior_4x4],
+                "interiorMode": "hash",
                 "layer": "lowerOverlay" if is_alpha else "lower",
                 "edgeConnects": True,
             }
