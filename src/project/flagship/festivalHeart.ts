@@ -1042,9 +1042,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     toastMsg("『축제 예산 봉투 (5만 원)』 획득!", "한유나에게 반강제로 임명됐다", "item"),
     ...say("siwoo", "잠깐만요, 부장님?! 저 전학생이라 아직 부실 위치도 모르는데—", "surprised"),
     ...say("yuna", "괜찮아, 지금 바로 데려가 줄게! 도현 선배랑 소라도 기다리고 있거든. 민재야, 너도 따라와!", "happy"),
-    ...fadeOut(400),
-    transfer(FH_MAP.clubroom, spots.clubroomEntry.x, spots.clubroomEntry.y, "up", "none"),
-    ...fadeIn(400),
+    transfer(FH_MAP.clubroom, spots.clubroomEntry.x, spots.clubroomEntry.y, "up", "black"),
   ];
 
   classroom.events.push({
@@ -1223,10 +1221,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             setVar(FH_VAR.day, "=", 7),
             setVar(FH_VAR.slot, "=", 2),
             setSw(FH_SW.ddayReady, true),
-            ...fadeOut(400),
-            transfer(FH_MAP.riverpark, spots.riverparkEntry.x, spots.riverparkEntry.y, "right", "none"),
+            transfer(FH_MAP.riverpark, spots.riverparkEntry.x, spots.riverparkEntry.y, "right", "black"),
             tint(PHASE_TINT_PRESETS.night.tintValue, 200),
-            ...fadeIn(400),
           ],
         },
         {

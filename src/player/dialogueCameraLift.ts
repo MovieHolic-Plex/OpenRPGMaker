@@ -26,6 +26,7 @@ type Bounds = { readonly x: number; readonly y: number; readonly width: number; 
 type LiftCamera = {
   readonly worldView: { readonly height: number };
   readonly followOffset: { readonly y: number };
+  readonly scrollY?: number;
   setFollowOffset(x?: number, y?: number): unknown;
   getBounds?(): Bounds;
   setBounds?(x: number, y: number, width: number, height: number): unknown;
@@ -33,6 +34,9 @@ type LiftCamera = {
 
 /** 카메라마다 늘리기 전 경계와 늘린 경계. */
 const extendedBounds = new WeakMap<object, { readonly original: Bounds; readonly extended: Bounds }>();
+/** 연속 대사 사이 짧은 빈 프레임(효과음·토스트 등) 동안 카메라가 튕겨 내려가지 않게 버티는 시작 시각(ms). */
+const releasePendingSince = new WeakMap<object, number>();
+const RELEASE_GRACE_MS = 380;
 
 function sameBounds(a: Bounds, b: Bounds): boolean {
   return Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01 && Math.abs(a.width - b.width) < 0.01 && Math.abs(a.height - b.height) < 0.01;
@@ -48,13 +52,25 @@ function extendBoundsDown(camera: LiftCamera, by: number): void {
   extendedBounds.set(camera, { original, extended });
 }
 
-function restoreBounds(camera: LiftCamera): void {
+function restoreBounds(camera: LiftCamera, force = false): boolean {
   const prior = extendedBounds.get(camera);
-  extendedBounds.delete(camera);
-  if (!prior || !camera.getBounds || !camera.setBounds) return;
-  if (sameBounds(camera.getBounds(), prior.extended)) {
-    camera.setBounds(prior.original.x, prior.original.y, prior.original.width, prior.original.height);
+  if (!prior || !camera.getBounds || !camera.setBounds) {
+    extendedBounds.delete(camera);
+    return true;
   }
+  if (!sameBounds(camera.getBounds(), prior.extended)) {
+    extendedBounds.delete(camera);
+    return true;
+  }
+  // 카메라가 아직 늘린 하단 영역에 머무는 동안 경계를 즉시 줄이면 scrollY 가 한 프레임에 스냅된다.
+  // followOffset(0, 0) 복귀 러프가 원래 경계 안으로 들어온 뒤에 경계를 닫는다.
+  const maxOriginalScrollY = prior.original.y + prior.original.height - camera.worldView.height;
+  if (!force && typeof camera.scrollY === "number" && Number.isFinite(camera.scrollY) && camera.scrollY > maxOriginalScrollY + 1) {
+    return false;
+  }
+  extendedBounds.delete(camera);
+  camera.setBounds(prior.original.x, prior.original.y, prior.original.width, prior.original.height);
+  return true;
 }
 
 type LiftScene = {
@@ -63,12 +79,19 @@ type LiftScene = {
   readonly game: { readonly canvas?: HTMLCanvasElement | null };
 };
 
-/** 덮개(하단 대사창·선택지 창)의 가장 위 화면 y(px). 머리 위 말풍선(.dialogue-balloon)은 하단 덮개가 아니므로 제외한다. 없으면 undefined. */
+/**
+ * 덮개(하단 대사창·선택지 창)의 가장 위 화면 y(px).
+ * - 머리 위 말풍선(.dialogue-balloon)은 하단 덮개가 아니므로 제외한다.
+ * - 양쪽 스탠딩 VN 무대([data-dialogue-stage], cinematic-bust-veil 등)는 좌우 초상화 무대가 주연이고
+ *   하단 띠만 얇게 깔리므로 배경 맵을 위아래로 들썩이게 하지 않는다(Festival Heart 카메라 요요 버그 수정).
+ * - 등장/퇴장 애니메이션 중(enter/exit)인 창은 바운딩이 매 프레임 변하므로 건너뛴다.
+ */
 function coverTopPx(host: HTMLElement): number | undefined {
   let top: number | undefined;
   const nodes = host.querySelectorAll<HTMLElement>(".dialogue-overlay .dialogue-box:not(.dialogue-balloon), [data-testid='runtime-choices']");
   for (const node of nodes) {
-    if (node.dataset.dialoguePhase === "exit") continue;
+    if (node.closest("[data-dialogue-stage]")) continue;
+    if (node.dataset.dialoguePhase === "exit" || node.dataset.dialoguePhase === "enter") continue;
     const rect = node.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) continue;
     top = top === undefined ? rect.top : Math.min(top, rect.top);
@@ -99,14 +122,29 @@ export function syncDialogueCameraLift(
     }
   }
   if (target > 0) {
+    releasePendingSince.delete(camera);
     // Phaser: 카메라 중심 = 대상 - followOffset. 중심을 아래로 내리려면 음수.
     extendBoundsDown(camera, target);
     if (Math.abs(camera.followOffset.y + target) > 0.5) camera.setFollowOffset(0, -target);
     return true;
   }
   if (lifted) {
-    camera.setFollowOffset(0, 0);
-    restoreBounds(camera);
+    // 대사창이 잠시 내려간 연속 대사 사이(효과음·토스트 등)에서는 즉시 스냅 복귀하지 않고 잠깐 유지한다.
+    if (enabled && host && following) {
+      const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+      const since = releasePendingSince.get(camera);
+      if (since === undefined) {
+        releasePendingSince.set(camera, now);
+        return true;
+      }
+      if (now - since < RELEASE_GRACE_MS) return true;
+    }
+    releasePendingSince.delete(camera);
+    if (Math.abs(camera.followOffset.y) > 0.01) camera.setFollowOffset(0, 0);
+    else if (!host || !enabled || !following) camera.setFollowOffset(0, 0);
+    const closed = restoreBounds(camera, !enabled || !host || !following);
+    return !closed;
   }
+  releasePendingSince.delete(camera);
   return false;
 }
