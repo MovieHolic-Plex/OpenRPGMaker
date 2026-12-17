@@ -477,11 +477,11 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
         reserved: new Set([`${cafeDoorAccess.x},${cafeDoorAccess.y}`]),
       });
 
-  downtownMap.events.push(
+  project.maps[FH_MAP.downtown]!.events.push(
     makeTransferEvent("fh_tr_dt_to_cafe", "카페 '블루아워' 들어가기", cafeDoorAccess, FH_MAP.cafe, cafeEntry, "up"),
     makeTransferEvent("fh_tr_dt_to_konbini", "24시 편의점 들어가기", konbiniDoorAccess, FH_MAP.konbini, konbiniEntry, "up"),
   );
-  cafeMap.events.push(
+  project.maps[FH_MAP.cafe]!.events.push(
     makeTransferEvent(
       "fh_tr_cafe_to_dt",
       "번화가로 나가기",
@@ -491,7 +491,7 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
       "down",
     ),
   );
-  konbiniMap.events.push(
+  project.maps[FH_MAP.konbini]!.events.push(
     makeTransferEvent(
       "fh_tr_konbini_to_dt",
       "번화가로 나가기",
@@ -568,14 +568,14 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reachable: downtownReach, reserved: downtownReserved },
   );
 
-  plazaMap.events.push(
+  project.maps[FH_MAP.campusPlaza]!.events.push(
     makeTransferEvent("fh_tr_plaza_to_dt", "한빛역 앞 번화가로", plazaSouthGate, FH_MAP.downtown, downtownFromCampus, "down"),
   );
-  downtownMap.events.push(
+  project.maps[FH_MAP.downtown]!.events.push(
     makeTransferEvent("fh_tr_dt_to_plaza", "한빛고 교정으로", downtownNorthExit, FH_MAP.campusPlaza, plazaFromDowntown, "up"),
     makeTransferEvent("fh_tr_dt_to_river", "한빛 강변 불꽃공원으로", downtownRiverExit, FH_MAP.riverpark, riverparkEntry, "right"),
   );
-  riverparkMap.events.push(
+  project.maps[FH_MAP.riverpark]!.events.push(
     makeTransferEvent("fh_tr_river_to_dt", "한빛역 앞 번화가로", riverparkExit, FH_MAP.downtown, downtownFromRiver, "left"),
   );
 
