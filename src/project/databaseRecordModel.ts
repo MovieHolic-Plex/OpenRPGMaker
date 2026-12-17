@@ -519,12 +519,17 @@ export function normalizeTimeSystemConfig(config: Partial<TimeSystemConfig> | un
     MIN_DAYS_PER_SEASON,
     MAX_DAYS_PER_SEASON
   );
+  const startSeason =
+    config.startSeason === "spring" || config.startSeason === "summer" || config.startSeason === "fall" || config.startSeason === "winter"
+      ? config.startSeason
+      : undefined;
   return {
     enabled,
     minutesPerRealSecond: positiveNumber(config.minutesPerRealSecond, DEFAULT_TIME_MINUTES_PER_REAL_SECOND),
     dayStartHour,
     dayEndHour,
     daysPerSeason,
+    ...(startSeason ? { startSeason } : {}),
     forceSleep: config.forceSleep === true,
     ...(onDayEnd ? { onDayEnd } : {}),
     ...(restMenu ? { restMenu } : {}),

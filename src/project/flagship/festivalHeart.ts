@@ -119,10 +119,13 @@ export const FH_SW = {
   guitarSuccess: "fh_sw_guitar_success",
   yunaEvent1: "fh_sw_yuna_ev1",
   yunaEvent2: "fh_sw_yuna_ev2",
+  yunaEvent3: "fh_sw_yuna_ev3",
   dohyunEvent1: "fh_sw_dohyun_ev1",
   dohyunEvent2: "fh_sw_dohyun_ev2",
+  dohyunEvent3: "fh_sw_dohyun_ev3",
   soraEvent1: "fh_sw_sora_ev1",
   soraEvent2: "fh_sw_sora_ev2",
+  soraEvent3: "fh_sw_sora_ev3",
   giftedYunaToday: "fh_sw_gifted_yuna_today",
   giftedDohyunToday: "fh_sw_gifted_dohyun_today",
   giftedSoraToday: "fh_sw_gifted_sora_today",
@@ -259,6 +262,7 @@ function advanceOneSlot(): Command[] {
         tint(PHASE_TINT_PRESETS.evening.tintValue, 320),
         wait(320),
         toastMsg("방과후 · 노을 (17:00)", "유나(옥상)·도현(카페)·소라(강변)로 이동했다. (남은 행동 2칸)"),
+        ...buildD4DoubleBookingCheck(),
       ],
       [
         ifCond(
@@ -379,10 +383,13 @@ function setupDatabaseAndState(project: Project): void {
     [FH_SW.guitarSuccess, "옥상 기타 리듬 성공"],
     [FH_SW.yunaEvent1, "한유나 부실 속마음 이벤트 완료"],
     [FH_SW.yunaEvent2, "한유나 옥상 노을 데이트 완료"],
+    [FH_SW.yunaEvent3, "한유나 고백 전야 이벤트 완료"],
     [FH_SW.dohyunEvent1, "서도현 기타 합주 이벤트 완료"],
     [FH_SW.dohyunEvent2, "서도현 카페 음악 고민 이벤트 완료"],
+    [FH_SW.dohyunEvent3, "서도현 고백 전야 이벤트 완료"],
     [FH_SW.soraEvent1, "채소라 편의점 야간 알바 이벤트 완료"],
     [FH_SW.soraEvent2, "채소라 강변 스케치 이벤트 완료"],
+    [FH_SW.soraEvent3, "채소라 고백 전야 이벤트 완료"],
     [FH_SW.giftedYunaToday, "오늘 한유나 선물 완료"],
     [FH_SW.giftedDohyunToday, "오늘 서도현 선물 완료"],
     [FH_SW.giftedSoraToday, "오늘 채소라 선물 완료"],
@@ -443,6 +450,7 @@ function configureSystemAndTitle(project: Project): void {
     dayStartHour: 8,
     dayEndHour: 24,
     daysPerSeason: 7,
+    startSeason: "fall",
     startWeekday: 1,
     forceSleep: false,
   };
@@ -1151,7 +1159,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   });
   clubroom.events.push(
     makeIntroGuest("fh_intro_dohyun", "서도현(첫 모임)", "dohyun", 5, 4, "down"),
-    makeIntroGuest("fh_intro_minjae", "강민재(첫 모임)", "minjae", 6, 8, "left"),
+    makeIntroGuest("fh_intro_minjae", "강민재(첫 모임)", "minjae", 2, 8, "right"),
   );
 
   // (a2) 부실 첫 모임 오토런 (전원 5인 집합 → 각자 담당 장소로 해산!)
@@ -1397,10 +1405,36 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               {
                 text: "교정 부스 동선 같이 점검하기 (유나 호감↑ · 준비도↑)",
                 then: [
-                  ...say("yuna", "늦은 시간까지 같이 챙겨 줘서 진짜 고마워, 시우야. 내일 아침에도 부실에서 보자!", "blush"),
-                  ...addAffection("yuna", 8),
-                  ...addStat("empathy", 1),
-                  ...addPrep(8),
+                  ifCond(
+                    swOff(FH_SW.yunaEvent3),
+                    [
+                      ifCond(
+                        stageAtLeast(FH_VAR.affYuna, 38),
+                        [
+                          setSw(FH_SW.yunaEvent3, true),
+                          ...say("yuna", "잠깐만, 시우야... 가로등 아래서 말하려니까 좀 떨리는데.", "blush"),
+                          ...say("yuna", "축제 끝나고 나서도... 지금처럼 둘이서 하교해도 돼? 부장 권한이 아니라, 그냥 한유나로서 부탁하는 거야.", "blush"),
+                          ...say("siwoo", "당연하지. 축제가 끝나도, 그다음 주에도 같이 걷자.", "happy"),
+                          ...say("yuna", "...약속했다? D-DAY 불꽃 아래서, 제대로 답 들을 거야!", "blush"),
+                          ...addAffection("yuna", 12),
+                          ...addStat("empathy", 1),
+                          ...addPrep(8),
+                        ],
+                        [
+                          ...say("yuna", "늦은 시간까지 같이 챙겨 줘서 진짜 고마워, 시우야. 내일 아침에도 부실에서 보자!", "blush"),
+                          ...addAffection("yuna", 8),
+                          ...addStat("empathy", 1),
+                          ...addPrep(6),
+                        ],
+                      ),
+                    ],
+                    [
+                      ...say("yuna", "늦은 시간까지 같이 챙겨 줘서 진짜 고마워, 시우야. 내일 아침에도 부실에서 보자!", "blush"),
+                      ...addAffection("yuna", 8),
+                      ...addStat("empathy", 1),
+                      ...addPrep(6),
+                    ],
+                  ),
                   ...advanceOneSlot(),
                 ],
               },
@@ -1579,10 +1613,35 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                   {
                     text: "밤 무대 사운드 체크 돕기 (도현 호감↑ · 용기↑ · 준비도↑)",
                     then: [
-                      ...say("dohyun", "객석에서 네가 고개 끄덕여 주니까 긴장이 싹 사라지네. 본 공연 때도 거기 서 있어 줘.", "blush"),
-                      ...addAffection("dohyun", 8),
-                      ...addStat("courage", 1),
-                      ...addPrep(8),
+                      ifCond(
+                        swOff(FH_SW.dohyunEvent3),
+                        [
+                          ifCond(
+                            stageAtLeast(FH_VAR.affDohyun, 38),
+                            [
+                              setSw(FH_SW.dohyunEvent3, true),
+                              ...say("dohyun", "시우야, 방금 네가 써 준 가사로 데모 녹음 끝냈어. 제일 먼저 들려주고 싶어서.", "blush"),
+                              ...say("siwoo", "선배 목소리랑 기타가 강물 소리랑 섞이니까... 진짜 영화 같아요.", "happy"),
+                              ...say("dohyun", "부모님한테도 말씀드렸어. 음악 계속 하겠다고. ...네가 내 편 해 줘서 용기가 났어. D-DAY 밤, 무대 끝나고 꼭 기다려 줘.", "blush"),
+                              ...addAffection("dohyun", 12),
+                              ...addStat("courage", 2),
+                              ...addPrep(8),
+                            ],
+                            [
+                              ...say("dohyun", "객석에서 네가 고개 끄덕여 주니까 긴장이 싹 사라지네. 본 공연 때도 거기 서 있어 줘.", "blush"),
+                              ...addAffection("dohyun", 8),
+                              ...addStat("courage", 1),
+                              ...addPrep(6),
+                            ],
+                          ),
+                        ],
+                        [
+                          ...say("dohyun", "객석에서 네가 고개 끄덕여 주니까 긴장이 싹 사라지네. 본 공연 때도 거기 서 있어 줘.", "blush"),
+                          ...addAffection("dohyun", 8),
+                          ...addStat("courage", 1),
+                          ...addPrep(6),
+                        ],
+                      ),
                       ...advanceOneSlot(),
                     ],
                   },
@@ -1780,9 +1839,33 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                           ...addPrep(8),
                         ],
                         [
-                          ...say("sora", "스케치북에 벌써 네 얼굴이 세 장째야. ...쳐다보지 마, 연습용이니까.", "blush"),
-                          ...addAffection("sora", 8),
-                          ...addStat("sense", 1),
+                          ifCond(
+                            swOff(FH_SW.soraEvent3),
+                            [
+                              ifCond(
+                                stageAtLeast(FH_VAR.affSora, 38),
+                                [
+                                  setSw(FH_SW.soraEvent3, true),
+                                  ...say("sora", "...시우야, 잠깐 스케치북 좀 봐. 맨 뒷장, 아직 비워 뒀어.", "blush"),
+                                  ...say("siwoo", "여긴 뭘 그리려고 남겨 둔 거야?", "base"),
+                                  ...say("sora", "D-DAY 밤, 불꽃 밑에서 나랑 나란히 서 있는 사람. ...바보야, 누구겠어. 그날 밤 꼭 옆에 있어.", "blush"),
+                                  ...addAffection("sora", 12),
+                                  ...addStat("sense", 2),
+                                  ...addPrep(8),
+                                ],
+                                [
+                                  ...say("sora", "스케치북에 벌써 네 얼굴이 세 장째야. ...쳐다보지 마, 연습용이니까.", "blush"),
+                                  ...addAffection("sora", 8),
+                                  ...addStat("sense", 1),
+                                ],
+                              ),
+                            ],
+                            [
+                              ...say("sora", "스케치북에 벌써 네 얼굴이 세 장째야. ...쳐다보지 마, 연습용이니까.", "blush"),
+                              ...addAffection("sora", 8),
+                              ...addStat("sense", 1),
+                            ],
+                          ),
                         ],
                       ),
                       ...advanceOneSlot(),

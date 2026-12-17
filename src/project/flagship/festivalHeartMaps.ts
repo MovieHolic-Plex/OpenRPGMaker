@@ -628,9 +628,9 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   plzUsed.add(`${plazaSouthGate.x},${plazaSouthGate.y}`);
   const plazaNotice = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 3, y: plazaStart.y - 2 });
   const plazaYuna = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 2, y: plazaStart.y - 2 });
-  const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 6, y: plazaStart.y + 1 });
-  const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 6, y: plazaStart.y + 2 });
-  const plazaMinjae = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 2, y: plazaStart.y + 3 });
+  const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 6, y: plazaStart.y - 4 });
+  const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 6, y: plazaStart.y - 4 });
+  const plazaMinjae = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 3, y: plazaStart.y - 5 });
 
   // 4) Rooftop
   const roofUsed = new Set<string>([
