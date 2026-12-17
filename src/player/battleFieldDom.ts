@@ -1,5 +1,4 @@
 import { stateBadgeLabel } from "@/player/battleStatusLabel";
-import { enemyWeaknesses } from "@/battle/battlePredict";
 import { enemyHidesHp } from "@/project/enemyHpVisibility";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
 import { STAT_STAGE_ABBREVIATIONS, STAT_STAGE_KEYS, STAT_STAGE_LABELS } from "@/battle/statStages";
@@ -1598,26 +1597,9 @@ function enemyIndexBadge(index: number): HTMLElement {
   return badge;
 }
 
-function enemyWeaknessRow(enemy: BattleBattlerSnapshot): HTMLElement | null {
-  const project = store.getCurrent();
-  if (isEmeraldMonsterStyle(project)) return null;
-  const weaknesses = enemyWeaknesses(project, enemy.recordId).slice(0, 3);
-  if (weaknesses.length === 0) return null;
-  const row = document.createElement("span");
-  row.className = "battle-enemy-weaknesses";
-  row.dataset.testid = `battle-enemy-weaknesses-${enemy.id}`;
-  const label = document.createElement("span");
-  label.className = "battle-enemy-weakness-tag";
-  label.textContent = "약점";
-  row.append(label);
-  for (const w of weaknesses) {
-    const chip = document.createElement("span");
-    chip.className = "battle-enemy-weakness-pill";
-    chip.dataset.elementId = w.elementId;
-    chip.textContent = w.name;
-    row.append(chip);
-  }
-  return row;
+function enemyWeaknessRow(_enemy: BattleBattlerSnapshot): HTMLElement | null {
+  // 적 약점을 HP바 아래 상시 노출하지 않는다(고전 FF6식 클린 HUD — 약점은 실제 속성 공격/간파로 체감).
+  return null;
 }
 
 function enemyHpHud(enemy: BattleBattlerSnapshot): HTMLElement {

@@ -1,101 +1,64 @@
 ---
 name: editor-adversarial-video-vqa
-description: Build diverse simple games using OpenRPGMaker's real editor and tools, record BOTH Editor authoring/Test-Play and Packaged Player gameplay as 10-second H.264 MP4 clips, directly watch every 10-second clip for adversarial QA/VQA, aggressively fix root-cause Editor & Engine bugs, and prove measurable Before→After improvements with SHA-256 bound verdicts and visual HTML reports.
+description: Author diverse playable RPGs using OpenRPGMaker's REAL in-editor assistant (gpt-6.3-astra medium), inspect 1:1 lossless full-map renders for building placement & tile integrity, record BOTH Editor (Track A) and Packaged Player multi-turn gameplay + telemetry (Track B) as 1280x720 H.264 10-second MP4 clips, directly watch every clip as a ruthless FF6/Octopath critic scoring both craft AND actual gameplay/fun, aggressively fix root-cause Editor & Engine bugs, and deliver embedded MP4 videos + SHA-256 bound verdicts.
 ---
 
-# `editor-adversarial-video-vqa` — 에디터 실제작 · 10초 분할 MP4 적대적 VQA · 에디터/엔진 공격적 개선 스킬
-
-## 언제 쓰는가
-- OpenRPGMaker 에디터와 플레이어 엔진의 실제 결함·성능 병목·UI/시각 버그를 **간단한 실전 게임 여러 종을 직접 만들며** 끝까지 파헤쳐 고칠 때
-- 정지 스크린샷으로 안 잡히는 **시간축 결함**(FOUC 거대 SVG 플래시, 30초 캔버스 스피너 정체, 227MB 미사용 타일셋 프리로드, ESC 메뉴 1프레임 반투명 고스트, 전투 배너 말줄임 잘림, 단축키 힌트 가장자리 잘림, 리소스 404 배지)을 **10초 분할 MP4 직접 시청**으로 잡아내고 공격적으로 수정·재검증할 때
+# `editor-adversarial-video-vqa` (v2.0) — 실제 에디터 조수 제작 · 10초 분할 MP4 적대 VQA · 실전 게임성 채점 스킬
 
 ## 절대 규칙 (Non-Negotiable)
-1. **실제작 + SQLite 정본**: 최소 3종 이상의 서로 다른 세계관·UI 룩 간단한 게임을 실제 에디터 내 조수(`wholeGameSession.mjs --v2 --engine codex:gpt-6.3-astra:medium`) 또는 도구로 짓고 `qa:game check`로 막힘 0 · 자동 플레이 엔딩 도달을 확인한다.
-2. **이중 트랙 10초 MP4 녹화**:
-   - **Track A (에디터 저작·DB·저장·재로드·테스트 실행)**: 실제 `scripts/oprn-serve.mjs` 위에서 Chromium 녹화 → 10초 분할 MP4 + SHA-256 매니페스트
-   - **Track B (패키지 플레이어 게임플레이)**: 모든 게임에 대해 `npm run harness -- video-vqa record --segment-sec 10` 실행 → 10초 분할 MP4 + SHA-256 매니페스트
-3. **모든 10초 MP4 클립 직접 시청 필수**: `video-manifest.json`의 첫 클립(`clip-01-00s-10s.mp4`)부터 마지막 클립까지 **빠짐없이 `read_file`로 `.mp4` 원본을 직접 시청**한다. 콘택트 시트 단독 채점 금지.
-4. **월드·건축·타일셋·스케일 Veto 상한 (점수 인플레 엄금)**:
-   - 전투/UI/타이틀이 아무리 좋아도 **맵·건물 배치·타일셋 외형이 슬롭(문 도달 실패, 동일 건물 3회+ 복붙, 건물 1~2채 빈 들판, 테두리 일렬 복붙 나무, 부유/벽 뚫린 소품, 건물 접지 그림자 없는 스티커 배치, 42~48×34 획일 우표 크기 반복)**이면 **총점은 최대 55/100 하드캡**한다.
-   - 라운드마다 **대형 맵(예: 84×62~108×74 다구역 도시, 100×44 횡축 대가도, 54×88 종축 등반)**과 종횡비 다양성을 반드시 검증하고, 46×34 복제 패턴이 나오면 즉시 감점·수정한다.
-5. **공격적 루트코즈 수정**: 결함을 발견하면 게임 데이터 땜질로 덮지 말고 **에디터(`src/editor/`) · 엔진(`src/player/`, `src/battle/`, `src/styles/`) · 인프라(`vite.config.ts`)의 근본 원인**을 고친다.
-6. **Before → After 재녹화·재시청 증명**: 수정 후 반드시 재빌드(`npm run typecheck:app && npm run build:fast && node scripts/build-electron.mjs && npm run build:player`) → 새 라운드 폴더에 재녹화 → 새 10초 MP4 전수 직접 시청 → SHA-256 결박 `verdict.json` 저장 → 무손실 640×360 PNG 기반 Before/After HTML 리포트를 `html_render`로 보고한다.
+1. **실제 에디터 내 조수(`gpt-6.3-astra` medium) 단독 제작**:
+   - 헤드리스 더미 스크립트(`build-simple-games.mts` 등)로 가짜 게임을 찍지 않는다.
+   - 반드시 실제 로컬 편집기 입력 경로(`wholeGameSession.mjs --v2 --engine codex:gpt-6.3-astra:medium --ai-config harness-data/assistant-capability/ai-configs/local-codex-astra-6-3-medium.json`)로 빈 프로젝트(`createBlankProject`)에서 게임을 제작한다.
+   - 라운드마다 **서로 다른 세계관·테마·맵 크기·종횡비**(예: `92×68` 왕도, `104×44` 가로 해안 대가도, `56×88` 세로 협곡)를 강제하고, 비슷한 게임·48×34 소형 박스 맵 반복 시 즉시 감점한다.
+2. **원커맨드 풀 QA + 1280×720 H.264 10초 분할 MP4 이중 트랙 녹화**:
+   ```bash
+   node scripts/qa/adversarial-game-vqa/run-skill-qa.mjs \
+     --project-dir qa-runs/<round>/project \
+     --live qa-runs/<round>/session/live.json \
+     --out qa-runs/<round>/qa-v2 \
+     --segment-sec 10
+   ```
+   - `qa-game/check.mts` (정적 결함 + 자동 플레이 엔딩 도달 검증)
+   - `qa-game/render.mts` (전체 맵 무손실 PNG 렌더링 → 건물 배치·그림자·타일 깨짐 1:1 육안 검수)
+   - **Track A (에디터)**: 1280×720 H.264 10초 분할 MP4 (`editor-video/full.mp4` + `clip-*.mp4`)
+   - **Track B (패키지 플레이어)**: 다중 턴 실전 전투·상점·대화·오프닝 + `gameplayTelemetry` 1280×720 H.264 10초 분할 MP4 (`player-video/full.mp4` + `clip-*.mp4`)
+3. **모든 10초 MP4 클립 + 1:1 맵 렌더링 직접 시청 필수**:
+   - `player-video/video-manifest.json`과 `editor-video/video-manifest.json`의 **모든 `clip-XX-*.mp4`를 `read_file`로 빠짐없이 직접 시청**한다.
+   - `map-renders/render/*.png` 풀맵 원본을 `read_file`로 직접 열어 건물 중복·문 연결·접지 그림자·타일 깨짐·직선 바둑판/기둥 슬롭을 육안 검수한다.
+4. **적대적 FF6 / 옥토패스 심사관 채점 — 5대 게임성 지표 + 슬롭 상한선 (`≤55` 하드캡)**:
+   - **월드·건축·타일셋·스케일 Veto 상한**: 맵/건물/타일 품질이 슬롭(문 도달 실패, 동일 건물 3회+ 복붙, 빈 들판 1~2채, 46×34 반복, 타일 깨짐, 접지 그림자 누락)이면 **총점 최대 55/100 하드캡**한다.
+   - **실전 게임성(재미) 필수 검증 (`gameplayTelemetry` 실측 기반)**:
+     1. **전투 긴장감·밸런스**: 다중 턴 실전 전투에서 `partyHpLossPct` 5~70%의 실질적 긴장감이 있는지(`brainless-stomp` 즉각 감점 — 예: HP 514 vs 공격력 45 무긴장 연타).
+     2. **전술·경제 체감**: 스킬/마법 선택(`battleUsedSkill`)과 시작 골드·상점 구매(`shopOpened`)가 실제 전투/성장에 의미 있는지.
+     3. **탐험 동선·페이싱**: 대형 맵 이동 중 랜드마크·단서·보물상자 밀도가 충분한지(빈 공간 30칸 걷기 감점).
+     4. **서사 완결·오프닝/엔딩 회수**: 타이틀·이중 초상화 오프닝·보스 대사·`triggerEnding` 자동 플레이 완주(`blockers === 0`).
+     5. **장르·기믹 독창성**: 이전 라운드 복붙("대화→이동→보스" 단조 루프) 감점.
+   - **전투 UI 원칙**: 적 HP바 아래에 약점 속성을 상시 스포일러 배지로 깔지 않는다(고전 FF6식 클린 HUD 유지 — 약점은 실제 플레이·타격으로 체감).
+5. **실제 MP4 동영상 직접 임베드 & SHA-256 판정 저장 의무**:
+   - 판정은 반드시 `validateAndSaveVerdict`로 모든 클립 `sha256`에 결박해 `verdict.json`으로 저장한다.
+   - 최종 사용자 보고에는 **실제 녹화된 `full.mp4`를 마크다운 임베드(`![Round N 실기 녹화](/abs/path/full.mp4)`)로 직접 첨부**하고, 무손실 PNG + 텔레메트리 HTML 리포트를 `html_render`로 함께 제시한다.
+6. **공격적 루트코즈 수정 & 전체 재빌드**:
+   - 결함은 게임 데이터 땜질로 덮지 말고 `src/editor/`, `src/player/`, `src/ai/`, `scripts/`의 근본 코드를 고친다.
+   - 수정 후 `npm run typecheck:app && npm run build:fast && node scripts/build-electron.mjs && npm run build:player`로 4대 타깃을 모두 재빌드하고 재검증한다 (`npm run gates`·`vitest`·`git stash`는 로컬 금지).
 
-## 표준 6단계 실행 루프
-
-### 1단계: 번들 빌드 & 다양한 간단한 게임 3종 이상 제작 + 정적/자동플레이 QA
+## 표준 실행 절차
 ```bash
-npm run typecheck:app && npm run build:electron && npm run build:fast && npm run build:player
+# 1. 빈 SQLite 프로젝트 준비 후 실제 에디터 조수(gpt-6.3-astra medium)로 게임 제작
+node src/harnesses/assistant-capability/node/wholeGameSession.mjs \
+  --project-dir qa-runs/<round>/project \
+  --out qa-runs/<round>/session \
+  --v2 \
+  --engine codex:gpt-6.3-astra:medium \
+  --ai-config harness-data/assistant-capability/ai-configs/local-codex-astra-6-3-medium.json \
+  --turn-timeout-ms 720000 \
+  --host-log
 
-# 3종 간단한 게임(설원 JRPG · 고딕 추리 · 해적 모험) SQLite + live.json 생성
-bun scripts/qa/adversarial-game-vqa/build-simple-games.mts --out qa-runs/<round-before>
-
-# 막힘·기본값 누출·시각 공백·자동 플레이 엔딩 완주 검증
-for g in 01-snow-jrpg 02-gothic-mystery 03-pirate-adventure; do
-  bun scripts/qa-game/check.mts qa-runs/<round-before>/$g
-done
-```
-- `check.mts`에서 도구 실패(`map-too-small` 등), 로더 거부, `visual-void`, `default-leak-*`가 나오면 **즉시 에디터/엔진 결함 목록에 기록**한다.
-
-### 2단계: Track A(에디터) + Track B(게임플레이) 10초 MP4 병렬 녹화
-```bash
-# Track A: 실제 에디터(oprn-serve.mjs) 저작 · DB · 맵 전환 · 저장/재로드 · 테스트 실행 10초 MP4
-node scripts/qa/adversarial-game-vqa/record-editor-vqa.mjs \
-  --project-dir qa-runs/<round-before>/01-snow-jrpg/project \
-  --out qa-runs/<round-before>/00-editor-authoring/qa/video \
+# 2. 원커맨드 적대 QA · 풀맵 렌더 · Track A/B 1280x720 10초 MP4 + gameplayTelemetry 실행
+node scripts/qa/adversarial-game-vqa/run-skill-qa.mjs \
+  --project-dir qa-runs/<round>/project \
+  --live qa-runs/<round>/session/live.json \
+  --out qa-runs/<round>/qa-v2 \
   --segment-sec 10
 
-# Track B: 각 게임 패키지 플레이어(타이틀→오프닝→맵1→대화→맵2→ESC메뉴→전투) 10초 MP4
-for g in 01-snow-jrpg 02-gothic-mystery 03-pirate-adventure; do
-  npm run harness -- video-vqa record \
-    --project-dir qa-runs/<round-before>/$g/project \
-    --live qa-runs/<round-before>/$g/live.json \
-    --out qa-runs/<round-before>/$g/qa/video \
-    --segment-sec 10
-done
+# 3. 모든 10초 MP4 클립 및 풀맵 PNG 직접 시청 → SHA-256 verdict.json 저장 → 루트코즈 수정 → 재빌드 → 다음 라운드 반복
 ```
-
-### 3단계: 모든 10초 MP4 클립 직접 시청 & 적대적 채점 (SHA-256 해시 결박)
-1. `00-editor-authoring` 및 모든 게임의 `qa/video/video-manifest.json`을 읽고 전체 `clips[]`를 확인한다.
-2. **모든 `clip-XX-YYs-ZZs.mp4`를 `read_file`로 직접 시청**하면서 타임스탬프(`00:03`, `01:06` 등)별 결함을 적대적으로 기록한다.
-   - **에디터 점검 초점**: 부팅·캔버스 첫 페인트 지연, 모달 오픈 시 미스타일 SVG/FOUC 플래시, DB 미리보기 공백, 워터마크·레이아웃 겹침, 저장/재로드 복원, 테스트 실행 진입/동작.
-   - **엔진/플레이어 점검 초점**: 미사용 타일셋 과다 프리로드(부팅 지연), 404/누락 리소스 배지, 게임 간 타이틀 화면 중복, HUD·조작 힌트 겹침, ESC 메뉴 1프레임 반투명/초상 지연, 전투 단축키 힌트 잘림, 전투 상단 배너 말줄임 잘림, 주인공 필드/초상/전투 스프라이트 불일치.
-3. 각 트랙마다 `watchedMode: "direct-mp4"` + 모든 클립의 정확한 `sha256`과 15자 이상 타임스탬프 소견을 담은 JSON으로 해시 결박 판정을 저장한다:
-```bash
-npm run harness -- video-vqa verdict --out qa-runs/<round-before>/<id>/qa/video --file <verdict-input.json>
-```
-
-### 4단계: 에디터 · 엔진 · 인프라 공격적 수정
-- P0(부팅/프리로드/크래시/FOUC/404/하네스 마비) → P1(UI 잘림/겹침/스프라이트 불일치/기본값 누출) 순으로 근본 코드를 수정한다.
-- 수정 원칙 및 상세 체크리스트는 `references/rubric-and-fixes.md`를 참고한다.
-- 코드 수정 후 반드시 타입체크와 번들 재빌드를 통과한다:
-```bash
-npm run typecheck:app && npm run build:fast && npm run build:player
-```
-- `npm run gates` / `vitest` / `git stash`는 로컬 에이전트에서 실행하지 않는다(CI 전용 — `openwiki/quickstart.md`).
-
-### 5단계: After 라운드 재빌드 · 재녹화 · 전 클립 직접 재시청
-- 새 폴더 `qa-runs/<round-after>`에 1~3단계를 **동일한 규격(10초 분할 MP4 + 전 클립 직접 시청 + SHA-256 해시 결박 `verdict.json`)**으로 다시 수행한다.
-- P0 결함이 남았거나 Before 대비 점수가 정체되었으면 4~5단계를 한 라운드 더 반복한다.
-
-### 6단계: Before → After 이미지 리치 HTML 리포트 생성 및 인라인 보고
-```bash
-npm run harness -- video-vqa status --dir qa-runs/<round-after>
-npm run harness -- video-vqa report \
-  --dir qa-runs/<round-after> \
-  --compare qa-runs/<round-before> \
-  --out qa-runs/<round-after>/before-after-report.html \
-  --title "Editor & Engine Adversarial Video VQA (Before → After)"
-```
-- 생성된 HTML 리포트(또는 커스텀 이미지 리치 비교 카드)를 `html_preview`로 높이 검증 후 `html_render`로 인라인 출력한다.
-
-## B급 게임 5분 고속 생산 & 선박·맵 다양성 게이트 (STEP 1~3)
-- **선박 7종 아키타입 + 5종 기후 자동 변주**: `compose_pirate_isles_map({ kind: "deck" | "ship", shipStyle, weather, seed })`
-  - `shipStyle`: `pirate`(해적 갤리온) · `merchant`(대형 상선) · `navy`(해군 전함) · `ghost`(유령선) · `passenger`(여객·연회선) · `sloop`(소형 슬루프/어선) · `boarding`(쌍선 접현 전투 갑판). 생략 시 맵 이름 추론 또는 프로젝트 내 미사용 스타일 자동 분산 + FNV-1a 자동 시드(`src/editor/tools/composerSeed.ts`).
-- **원클릭 B급 게임 스캐폴드**: `scaffold_quick_game({ genre, title, seed, world, shipStyle, weather, uiLook })`
-  - 5대 장르(`voyage` · `village-dungeon` · `mystery` · `survival` · `expedition`) × 12+ 세계관 × 7종 선박을 1회 호출로 `qa-game check` 막힘 0 · 경고 0 · 엔딩 도달 가능 상태로 조립한다.
-- **자동 다양성 + B급 공장 QA 게이트**:
-```bash
-bun scripts/qa/adversarial-game-vqa/diversity-gate.mts --out qa-runs/step3-diversity
-```
-  - 7연속 기본 선박 생성 시 고유 스타일 7/7, `unreachable=0`, 쌍별 타일 차이 ≥ 20%, 렌더 픽셀 차이 ≥ 15%, 6종 B급 게임 전부 `blocker=0 · warning=0 · endingReached=true`를 기계 검증한다.

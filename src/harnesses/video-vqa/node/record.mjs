@@ -175,6 +175,26 @@ async function drainOverlays(page, maxSteps = 10) {
 
 const errors = [];
 const stills = {};
+const mapListInit = Object.values(project?.maps ?? {});
+const ratiosInit = mapListInit.filter(m => m?.width > 0 && m?.height > 0).map(m => m.width / m.height);
+const gameplayTelemetry = {
+  mapCount: mapListInit.length,
+  mapDimensions: mapListInit.map(m => `${m.name ?? m.id}:${m.width}x${m.height}`),
+  hasLargeMap: mapListInit.some(m => (m.width ?? 0) * (m.height ?? 0) >= 4000),
+  aspectRatioSpread: ratiosInit.length >= 2 ? Math.round((Math.max(...ratiosInit) / Math.max(0.01, Math.min(...ratiosInit))) * 100) / 100 : 1,
+  shopOpened: false,
+  battleEntered: false,
+  battleRoundsPlayed: 0,
+  battleUsedSkill: false,
+  partyHpStart: null,
+  partyHpEnd: null,
+  partyHpLossPct: 0,
+  enemyHpStart: null,
+  enemyHpEnd: null,
+  enemyHpLossPct: 0,
+  combatTensionVerdict: 'no-battle',
+  bossEventDetected: false,
+};
 let rawVideoPath = null;
 let bootMs = null;
 const bootStart = Date.now();
@@ -259,6 +279,8 @@ try {
     for (let k = 0; k < 4; k++) {
       await page.keyboard.press('Enter');
       await page.waitForTimeout(1000);
+      const shopNow = await page.evaluate(() => Boolean(document.querySelector('.runtime-shop-overlay, .runtime-commerce-overlay'))).catch(() => false);
+      if (shopNow) gameplayTelemetry.shopOpened = true;
     }
   }
 
@@ -322,35 +344,115 @@ try {
       await page.waitForTimeout(500);
     }
   }
+  const readBattleHudStats = async () => page.evaluate(() => {
+    const scene = document.querySelector('[data-testid="battle-scene"]');
+    if (!scene) return null;
+    const parseFraction = (txt) => {
+      const m = String(txt || '').match(/(\d+)\s*\/\s*(\d+)/);
+      return m ? { cur: Number(m[1]), max: Number(m[2]) } : null;
+    };
+    let enemyCur = 0, enemyMax = 0;
+    for (const el of scene.querySelectorAll('[data-testid^="battle-enemy-hp-"]')) {
+      const f = parseFraction(el.textContent);
+      if (f) { enemyCur += f.cur; enemyMax += f.max; }
+    }
+    let partyCur = 0, partyMax = 0;
+    const partyRows = scene.querySelectorAll('.battle-party-row, [data-testid^="battle-party-member-"], [data-testid^="battle-actor-"]');
+    for (const row of partyRows) {
+      const txt = row.textContent || '';
+      const m = txt.match(/HP\s*(\d+)\s*\/\s*(\d+)/i);
+      if (m) { partyCur += Number(m[1]); partyMax += Number(m[2]); }
+    }
+    if (partyMax === 0) {
+      const allText = scene.textContent || '';
+      for (const m of allText.matchAll(/HP\s*(\d+)\s*\/\s*(\d+)/gi)) {
+        partyCur += Number(m[1]); partyMax += Number(m[2]);
+      }
+    }
+    return { enemyCur, enemyMax, partyCur, partyMax };
+  }).catch(() => null);
+
+  const findBossEndingEvent = (proj) => {
+    for (const [mapId, map] of Object.entries(proj?.maps ?? {})) {
+      for (const ev of map?.events ?? []) {
+        const s = JSON.stringify(ev.pages ?? []);
+        if (s.includes('"triggerEnding"') || s.includes('"ending"')) return { mapId, event: ev };
+      }
+    }
+    return null;
+  };
+  const bossHit = findBossEndingEvent(project);
+  gameplayTelemetry.bossEventDetected = Boolean(bossHit);
+
   const battleHit = findBattleEvent(project);
   const playBattleTurn = async () => {
     await page.waitForTimeout(900);
+    gameplayTelemetry.battleEntered = true;
     await page.screenshot({ path: resolve(outDir, 'still-6-battle.png') });
     stills.battle = resolve(outDir, 'still-6-battle.png');
-    // Confirm commands for ALL party members (up to 4 actors × command + target) so full Turn-1
-    // dash/VFX/damage popups & enemy counterattack play out inside the recorded MP4!
-    for (let k = 0; k < 10; k++) {
-      const state = await page.evaluate(() => {
-        const scene = document.querySelector('[data-testid="battle-scene"]');
-        if (!scene) return 'ended';
-        const step = scene.getAttribute('data-battle-director-step') || '';
-        const menuVisible = Boolean(scene.querySelector('.battle-command-menu:not([hidden]) button, .battle-target-list:not([hidden]) button'));
-        if (step === 'command' || step === 'target' || menuVisible) return 'input';
-        return 'acting';
-      }).catch(() => 'ended');
-      if (state === 'ended') break;
-      if (state === 'acting' && k >= 2) break;
-      await page.keyboard.press('Enter');
-      await page.waitForTimeout(550);
+    const startStats = await readBattleHudStats();
+    if (startStats) {
+      gameplayTelemetry.partyHpStart = startStats.partyCur;
+      gameplayTelemetry.enemyHpStart = startStats.enemyCur;
     }
-    // Let Turn-1 attack animations, slash VFX, damage numbers, and enemy counterattack play out cleanly.
-    await page.waitForTimeout(1400);
-    const stillInBattle = await page.evaluate(() => Boolean(document.querySelector('[data-testid="battle-scene"]'))).catch(() => false);
-    if (stillInBattle) {
-      await page.screenshot({ path: resolve(outDir, 'still-6b-battle-action.png') });
-      stills.battleAction = resolve(outDir, 'still-6b-battle-action.png');
+    // Play up to 3 full combat rounds (normal attack + skill command attempt) so real damage exchange,
+    // enemy counterattack, HP drain, and combat tension are captured in the MP4 and telemetry!
+    for (let round = 1; round <= 3; round++) {
+      const stillIn = await page.evaluate(() => Boolean(document.querySelector('[data-testid="battle-scene"]'))).catch(() => false);
+      if (!stillIn) break;
+      gameplayTelemetry.battleRoundsPlayed = round;
+      for (let k = 0; k < 10; k++) {
+        const state = await page.evaluate(() => {
+          const scene = document.querySelector('[data-testid="battle-scene"]');
+          if (!scene) return 'ended';
+          const step = scene.getAttribute('data-battle-director-step') || '';
+          const menuVisible = Boolean(scene.querySelector('.battle-command-menu:not([hidden]) button, .battle-target-list:not([hidden]) button'));
+          if (step === 'command' || step === 'target' || menuVisible) return 'input';
+          return 'acting';
+        }).catch(() => 'ended');
+        if (state === 'ended') break;
+        if (state === 'acting' && k >= 2) break;
+        if (round === 2 && k === 0) {
+          // Try Skill submenu on round 2 to verify tactical skill usability
+          const clickedSkill = await page.evaluate(() => {
+            const btns = [...document.querySelectorAll('[data-testid="battle-scene"] button')];
+            const skillBtn = btns.find(b => /스킬|기술|마법|Skill|Magic/i.test(b.textContent || '') && !b.disabled);
+            if (skillBtn) { skillBtn.click(); return true; }
+            return false;
+          }).catch(() => false);
+          if (clickedSkill) {
+            gameplayTelemetry.battleUsedSkill = true;
+            await page.waitForTimeout(450);
+          }
+        }
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(500);
+      }
+      await page.waitForTimeout(1600);
+      if (round === 1) {
+        const inB = await page.evaluate(() => Boolean(document.querySelector('[data-testid="battle-scene"]'))).catch(() => false);
+        if (inB) {
+          await page.screenshot({ path: resolve(outDir, 'still-6b-battle-action.png') });
+          stills.battleAction = resolve(outDir, 'still-6b-battle-action.png');
+        }
+      }
+      await page.waitForTimeout(1400);
     }
-    await page.waitForTimeout(2200);
+    const endStats = await readBattleHudStats();
+    if (startStats && endStats) {
+      gameplayTelemetry.partyHpEnd = endStats.partyCur;
+      gameplayTelemetry.enemyHpEnd = endStats.enemyCur;
+      if (startStats.partyMax > 0) {
+        gameplayTelemetry.partyHpLossPct = Math.round(((startStats.partyCur - endStats.partyCur) / startStats.partyMax) * 1000) / 10;
+      }
+      if (startStats.enemyMax > 0) {
+        gameplayTelemetry.enemyHpLossPct = Math.round(((startStats.enemyCur - endStats.enemyCur) / startStats.enemyMax) * 1000) / 10;
+      }
+      gameplayTelemetry.combatTensionVerdict =
+        gameplayTelemetry.partyHpLossPct < 5 ? 'brainless-stomp'
+        : gameplayTelemetry.partyHpLossPct <= 70 ? 'balanced-tension'
+        : 'deadly-spike';
+    }
   };
 
   if (inBattleAlready) {
@@ -456,6 +558,7 @@ const manifest = {
   clipCount: clips.length,
   clips,
   stills,
+  gameplayTelemetry,
   errors,
 };
 const manifestJson = JSON.stringify(manifest, null, 2);
