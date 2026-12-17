@@ -1,5 +1,6 @@
 import { NEW_PROJECT_CHOICES, type NewProjectChoiceId } from "@/editor/newProjectChoices";
 import type { GenrePackId } from "@/project/genrePackId";
+import { NEW_PROJECT_DEFAULT_CAMERA_ZOOM, NEW_PROJECT_DEFAULT_PLAY_RESOLUTION } from "@/project/playResolution";
 import type { PlayResolution } from "@/project/types";
 
 /** Shared by the lightweight launcher and the editor. Missing mode preserves old AI handoffs. */
@@ -10,34 +11,37 @@ export type ProjectStartScreenSize = "classic" | "wide";
 export const DEFAULT_START_SCREEN_SIZE: ProjectStartScreenSize = "wide";
 
 /**
- * 시작 화면 크기 → 저장할 논리 뷰포트. classic 은 기본값(320×240)이라 필드를 비워 둔다.
- * wide 기본은 480×270(30×17칸, FHD 4배·4K 8배)이며, 장르별 차등은 GENRE_START_VIEW_PROFILES 가 정한다.
+ * 시작 화면 크기 → 저장할 논리 뷰포트. classic 은 레거시 기본값(320×240)이라 필드를 비워 둔다.
+ * wide 기본은 1280×720 HD(배율 3 = 26.7×15칸)이며, 장르별 카메라 배율 차등은 GENRE_START_VIEW_PROFILES 가 정한다.
  */
 export const START_SCREEN_RESOLUTIONS: Readonly<Record<ProjectStartScreenSize, Readonly<PlayResolution> | undefined>> = {
   classic: undefined,
-  wide: { width: 480, height: 270 },
+  wide: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION,
 };
 
 export type GenreStartViewProfile = {
   readonly resolution: Readonly<PlayResolution>;
-  /** 640×360 처럼 넓은 야외 시야를 쓰는 장르는 작은 실내 방을 자동 확대(smallMapFill)해 휑함을 막는다. */
+  /** 1280×720 HD 논리 화면에서 타일 시야를 정하는 기본 카메라 배율(2×=40×22.5칸, 3×=26.7×15칸, 4×=20×11.25칸). */
+  readonly cameraZoom?: number;
+  /** 넓은 야외 시야(2× = 40×22.5칸)를 쓰는 장르는 작은 실내 방을 자동 확대(smallMapFill)해 휑함을 막는다. */
   readonly smallMapFill?: boolean;
 };
 
 /**
- * 장르별 와이드(wide) 데스크톱 기본 시야(2026-11-27).
- * 16px 타일 기준 FHD·4K 정수 배율이 딱 떨어지는 3단계(384×216·5x / 480×270·4x / 640×360·3x)로 나눈다:
- * - farm-life · action-rpg: 넓은 640×360(40×22.5칸) + 작은 방 자동 채움(smallMapFill: true)
- * - adventure-jrpg · story-cutscene: 균형 480×270(30×17칸)
- * - horror-chase: 밀착 384×216(24×13.5칸)
+ * 장르별 와이드(wide) 데스크톱 기본 시야(2026-12-17 HD 기본 전환).
+ * 논리 해상도는 전부 1280×720(16:9 HD)으로 통일해 UI·폰트·초상·CG를 선명하게 유지하고,
+ * 16px 타일 시야는 정수 카메라 배율(2× / 3× / 4×)로 나눈다:
+ * - farm-life · action-rpg: 1280×720 · 2×(40×22.5칸) + 작은 방 자동 채움(smallMapFill: true)
+ * - adventure-jrpg · story-cutscene: 1280×720 · 3×(26.7×15칸)
+ * - horror-chase: 1280×720 · 4×(20×11.25칸, 밀착 공포 시야)
  * - monster-collect: 에메랄드 전용 규격(480×320, configureEmeraldMonsterStyle)을 보존해 덮어쓰지 않는다.
  */
 export const GENRE_START_VIEW_PROFILES: Readonly<Partial<Record<GenrePackId, GenreStartViewProfile>>> = {
-  "farm-life": { resolution: { width: 640, height: 360 }, smallMapFill: true },
-  "action-rpg": { resolution: { width: 640, height: 360 }, smallMapFill: true },
-  "adventure-jrpg": { resolution: { width: 480, height: 270 } },
-  "story-cutscene": { resolution: { width: 480, height: 270 } },
-  "horror-chase": { resolution: { width: 384, height: 216 } },
+  "farm-life": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 2, smallMapFill: true },
+  "action-rpg": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 2, smallMapFill: true },
+  "adventure-jrpg": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM },
+  "story-cutscene": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM },
+  "horror-chase": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 4 },
 };
 
 /** 새 프로젝트 시작 시 적용할 화면 프로필. classic 이거나 몬스터 수집(전용 480×320 보존)이면 undefined. */
@@ -49,7 +53,7 @@ export function resolveStartViewProfile(
   if (packId === "monster-collect") return undefined;
   if (packId && GENRE_START_VIEW_PROFILES[packId]) return GENRE_START_VIEW_PROFILES[packId];
   const fallback = START_SCREEN_RESOLUTIONS[size];
-  return fallback ? { resolution: fallback } : undefined;
+  return fallback ? { resolution: fallback, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM } : undefined;
 }
 
 export const START_EXAMPLES = NEW_PROJECT_CHOICES.filter(choice => choice.featured);

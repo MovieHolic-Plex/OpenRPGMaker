@@ -1,4 +1,5 @@
 import type { BattleAnimationRecord, ProjectDatabaseRecords, ProjectSession, SystemRecords, Terms, TitleScreenSettings } from "../types";
+import { NEW_PROJECT_DEFAULT_CAMERA_ZOOM, NEW_PROJECT_DEFAULT_PLAY_RESOLUTION } from "../playResolution";
 import { STARTER_BATTLE_BGM_ID, STARTER_DEFAULT_BGM_ID, STARTER_TITLE_BGM_ID, STARTER_TITLE_SE_IDS } from "@/assets/bgmStarterTracks";
 import { defaultBattleRecords } from "./defaultDatabaseBattleRecords";
 import { defaultPartyRecords, defaultStarterActorIds } from "./defaultDatabasePartyRecords";
@@ -213,7 +214,13 @@ export function defaultSystem(newProject = false): SystemRecords {
     defaultBgmResourceId: STARTER_DEFAULT_BGM_ID,
     initialTroopId: DEFAULT_TROOP_ID,
     battleFlow: "gauge",
-    ...(newProject ? { battleUiStyle: "retro2003" as const } : {}),
+    ...(newProject
+      ? {
+          battleUiStyle: "retro2003" as const,
+          playResolution: { ...NEW_PROJECT_DEFAULT_PLAY_RESOLUTION },
+          cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM,
+        }
+      : {}),
     typeChart: {
       types: ["fire", "water", "grass"],
       multipliers: {

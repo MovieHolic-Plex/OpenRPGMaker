@@ -406,7 +406,7 @@ function configureSystemAndTitle(project: Project): void {
 
   project.system.playResolution = { width: 1280, height: 720 };
   project.system.cameraZoom = 3;
-  project.system.playSurfaceScale = "adaptive";
+  project.system.playSurfaceScale = "fit";
   project.system.dialogueStyle = "cinematic-bust-veil";
   project.system.portraitStyle = "smooth";
   project.system.dialogueKeepActorsVisible = true;

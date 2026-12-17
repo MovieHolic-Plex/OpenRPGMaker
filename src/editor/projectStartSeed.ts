@@ -59,9 +59,15 @@ function applyProjectStartOptions(
   size: ProjectStartScreenSize,
   packId?: import("@/project/genrePackId").GenrePackId | null,
 ): void {
+  if (size === "classic" && packId !== "monster-collect") {
+    delete project.system.playResolution;
+    delete project.system.cameraZoom;
+    return;
+  }
   const viewProfile = resolveStartViewProfile(packId, size);
   if (viewProfile) {
     project.system.playResolution = { ...viewProfile.resolution };
+    if (viewProfile.cameraZoom !== undefined) project.system.cameraZoom = viewProfile.cameraZoom;
     if (viewProfile.smallMapFill) project.system.smallMapFill = true;
   }
 }
