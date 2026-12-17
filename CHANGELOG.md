@@ -6,6 +6,67 @@
 
 <!-- releases -->
 
+## 0.656.0 — 2026-12-17
+
+### 주요 변경
+
+- **emerald,ai** — default monster-collect & Astra Horizon to 1280x720 HD 3x (26.7x15 tiles) (`30b887b`)
+- **ai,emerald** — steer assistant & monster-collect to 1280x720 HD zoom 3/4 presets + HD Emerald UI scaling (`137fa25`)
+- **editor,project** — make 1280x720 HD (zoom 3) the default logical play resolution for new projects (`413eec0`)
+- **festival-heart** — upgrade playResolution to 1280x720 HD (cameraZoom 3, smooth portraits) (`74ffbbc`)
+- **astra,festival-heart** — overhaul Astra terrain/battle/18-track OST & replace first-love with Festival Heart romance sim (`dd98858`)
+
+### 기능
+
+- **emerald,ai** — default monster-collect & Astra Horizon to 1280x720 HD 3x (26.7x15 tiles) (`30b887b`)
+- **ai,emerald** — steer assistant & monster-collect to 1280x720 HD zoom 3/4 presets + HD Emerald UI scaling (`137fa25`)
+- **editor,project** — make 1280x720 HD (zoom 3) the default logical play resolution for new projects (`413eec0`)
+- **festival-heart** — upgrade playResolution to 1280x720 HD (cameraZoom 3, smooth portraits) (`74ffbbc`)
+- **astra,festival-heart** — overhaul Astra terrain/battle/18-track OST & replace first-love with Festival Heart romance sim (`dd98858`)
+- **pokemon-biomes** — add 6 GBA-Pokemon biome chipsets (71 blocks) and 8 battle backdrops with pads (`f7b76d2`)
+- **scarloxy** — add GBA-Pokemon Metropolis chipset (21 blocks) and city battle backdrop (`b69e72d`)
+- **object-gen-v2** — add gba-pokemon craft spine, palette, and pokemon-tile-gen skill (`166760a`)
+- **emerald** — Step 3 pixel Pokeball capture, themed GBA PC box, nurse heal ritual & Route 1 wild encounters (`30b5df1`)
+- **emerald** — Step 1+2 native GBA battle HUD, pixel terrain pads, VS cut-in, grass immersion & overworld tile overhaul (`55e764d`)
+- **astra-horizon** — native 64x64 GBA portraits/trainers, 3-capsule starter UI, pixel battle arenas & visual overhaul (`13f8dcd`)
+- **monster** — upgrade Pokemon-like engine, editor tools, and Astra Horizon cast with Astra 6.3 Medium (`34c976e`)
+- **first-love** — full pixel-art memory exploration reboot and remove 14 AI CGs (`2289594`)
+- **astra-horizon** — rebuild as standalone 14-map coastal lighthouse monster RPG (`30d761d`)
+
+### 수정
+
+- **css** — drop redundant !important in emerald/juice & update CSS baselines (`42748b1`)
+- **player,emerald** — scale Emerald handheld dialogue overlay at exact 2x on 1280x720 HD stages (`8b93229`)
+- **emerald-crown,player** — fix Act 2-3 softlocks, gym puzzles, battle menu leak, and potion narration (`4a4f736`)
+- **runtime,emerald** — video-vqa 10s-MP4 audit fixes (stairs/door softlock, lab rival exit & branchOnResult, top nameplate, stuck BGM toast, PRESS START) (`8658d43`)
+- **player** — declare orb.png in runtimeAssets.json for web exports (`906ee44`)
+- **astra-horizon** — remove top-level movement field on GameEvent records (`f76ab61`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **emerald-crown** — reboot names, colloquial dialogue, town quests, and 3-stage rival arc (`382f788`)
+- **demos** — eliminate all deprecated/retired assets in Astra Horizon and First Love (`7f88eae`)
+- **demos** — retire shitamachi, maou-konbini, and storm-bastion to focus on 3 flagship demos (`f5ad619`)
+
+### 잡무
+
+- **ci** — re-bake bundled tileset digests, fresh views & assistantSkills bundle (`c355002`)
+
+### 기타
+
+- **festival-heart** — replace cast art with generative anime portraits/CGs & char-gen-v3 walk sprites (`c8eac51`)
+- **monster-gyms** — warm shadow-strip turf under greenhouse gym planters (`642ea37`)
+- **astra,emerald-monster** — synchronize all 14 tilesets to gba-pokemon high-key palette (`ef38596`)
+- **scarloxy** — overhaul all 56 chipset blocks with gba-pokemon craft spine (Astra 6.3 Medium) (`34559be`)
+- **astra** — redraw all 60 monsters at true 1:1 64x64 + overhaul 67 monster-kit map objects (`2d451a5`)
+- **astra-horizon** — clean-slate Derek Yu GBA rebuild of all portraits, opening, title, battle BGs, trainers & 60 monsters (`ba244bd`)
+- **astra-horizon** — 1:1 battle trainers, live QA HUD/banner/chest fixes (`3cfd72b`)
+
+</details>
+
 ## 0.655.0 — 2026-12-16
 
 ### 주요 변경
