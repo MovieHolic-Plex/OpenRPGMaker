@@ -35,7 +35,7 @@ export const EMERALD_CROWN_STYLE_LOCK: FlagshipStyleLock = {
   demoId: "emerald-crown",
   presetId: "monster-collect",
   resolution: { width: 1280, height: 720 },
-  cameraZoom: 4,
+  cameraZoom: 3,
   dialogueStyle: "handheld",
   allowedTilesetIds: [
     "monster_overworld",

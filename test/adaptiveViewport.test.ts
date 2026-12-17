@@ -191,7 +191,7 @@ describe("adaptive viewport & portrait layout modes", () => {
     });
     expect(resolveStartViewProfile("monster-collect", "wide")).toEqual({
       resolution: { width: 1280, height: 720 },
-      cameraZoom: 4,
+      cameraZoom: 3,
     });
     expect(resolveStartViewProfile(null, "wide")).toEqual({
       resolution: { width: 1280, height: 720 },

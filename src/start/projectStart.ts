@@ -31,8 +31,8 @@ export type GenreStartViewProfile = {
  * 장르별 와이드(wide) 데스크톱 기본 시야(2026-12-17 HD 기본 전환).
  * 논리 해상도는 전부 1280×720(16:9 HD)으로 통일해 UI·폰트·초상·CG를 선명하게 유지하고,
  * 16px 타일 시야는 주로 ② 밀착 HD(4× = 20×11.25칸)와 ③ 표준 HD(3× = 26.7×15칸) 위주로 배정한다:
- * - adventure-jrpg · story-cutscene: 1280×720 · 3×(26.7×15칸, 표준 HD 기본)
- * - monster-collect · horror-chase: 1280×720 · 4×(20×11.25칸, 밀착 HD 시야)
+ * - adventure-jrpg · story-cutscene · monster-collect: 1280×720 · 3×(26.7×15칸, 표준 HD 기본)
+ * - horror-chase: 1280×720 · 4×(20×11.25칸, 밀착 HD 시야)
  * - farm-life · action-rpg: 1280×720 · 2×(40×22.5칸, 넓은 필드) + 작은 방 자동 채움(smallMapFill: true)
  */
 export const GENRE_START_VIEW_PROFILES: Readonly<Partial<Record<GenrePackId, GenreStartViewProfile>>> = {
@@ -40,7 +40,7 @@ export const GENRE_START_VIEW_PROFILES: Readonly<Partial<Record<GenrePackId, Gen
   "action-rpg": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 2, smallMapFill: true },
   "adventure-jrpg": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM },
   "story-cutscene": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM },
-  "monster-collect": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 4 },
+  "monster-collect": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: NEW_PROJECT_DEFAULT_CAMERA_ZOOM },
   "horror-chase": { resolution: NEW_PROJECT_DEFAULT_PLAY_RESOLUTION, cameraZoom: 4 },
 };
 
