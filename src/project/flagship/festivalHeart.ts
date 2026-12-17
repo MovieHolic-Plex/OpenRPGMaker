@@ -43,6 +43,7 @@ import type {
   Trigger,
 } from "@/project/types";
 import { FLAGSHIP_BEAT_MANIFESTS } from "./beats";
+import { buildFestivalHeartOpening } from "./festivalHeartOpening";
 import {
   bgm,
   choices,
@@ -469,54 +470,8 @@ function configureSystemAndTitle(project: Project): void {
     },
   };
 
-  // 5컷 오프닝 시퀀스 (Flagship styleLock 최소 5컷 충족 + 신규 5종 CG 전원 활용)
-  project.system.opening = {
-    enabled: true,
-    skippable: false,
-    musicResourceId: FH_AUDIO.title,
-    scenes: [
-      {
-        id: "fh_op_01_sky",
-        kind: "image",
-        resourceId: FH_CG_IDS.title,
-        narration: "가을 불꽃축제까지 남은 시간은 딱 일주일 — D-7.\n전학 온 지 두 달, 평범할 줄 알았던 내 2학년 가을이 오늘 아침 뒤집혔다.",
-        durationMs: 3600,
-        motion: "zoom",
-      },
-      {
-        id: "fh_op_02_yuna",
-        kind: "image",
-        resourceId: FH_CG_IDS.yuna,
-        narration: "“올해 축제는 절대 망치면 안 돼!”\n완벽주의 축제 기획부장 한유나. 웃음 뒤에 숨긴 작년 축제의 상처.",
-        durationMs: 3400,
-        motion: "pan",
-      },
-      {
-        id: "fh_op_03_dohyun",
-        kind: "image",
-        resourceId: FH_CG_IDS.dohyun,
-        narration: "“이 무대가 끝나면, 나 기타 내려놓을지도 몰라.”\n옥상 노을 아래서 마지막 앙코르를 튜닝하는 밴드부 3학년 서도현.",
-        durationMs: 3400,
-        motion: "pan",
-      },
-      {
-        id: "fh_op_04_sora",
-        kind: "image",
-        resourceId: FH_CG_IDS.sora,
-        narration: "“...뭐야, 또 왔어? 참치마요면 하나 남겨 뒀는데.”\n편의점 야간 알바와 스케치북 사이에서 버티는 미술부 채소라.",
-        durationMs: 3400,
-        motion: "pan",
-      },
-      {
-        id: "fh_op_05_promise",
-        kind: "image",
-        resourceId: FH_CG_IDS.group,
-        narration: "7일 뒤 강변 하늘에 불꽃이 터지는 밤.\n그때 내 옆에 서 있을 사람은 — 과연 누구일까?",
-        durationMs: 3600,
-        motion: "fade",
-      },
-    ],
-  };
+  // 5컷 에디토리얼 애니메틱 오프닝 시퀀스 (`festivalHeartOpening.ts`, 1280×720 HD · 세로 명조 · 불꽃·조명 입자)
+  buildFestivalHeartOpening(project, FH_AUDIO.title);
 
   // 6종 멀티 엔딩
   const endings: EndingDef[] = [
