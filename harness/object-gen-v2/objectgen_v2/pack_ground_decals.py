@@ -31,6 +31,8 @@ PAL_FARM = "harness/object-gen-v2/palettes/farm-valley.json"
 PAL_FABLE = "harness/object-gen-v2/palettes/fable-city.json"
 PAL_EDO = "harness/object-gen-v2/palettes/sengoku-edo.json"
 PAL_GOTHIC = "harness/object-gen-v2/palettes/gothic-manor.json"
+PAL_GROUND_BASE28 = "harness/object-gen-v2/palettes/ground-decals-base28.json"
+PAL_GROUND_FULL = "harness/object-gen-v2/palettes/ground-decals.json"
 PAL_DESERT = "harness/object-gen-v2/chipsets/desert_east/palette.json"
 PAL_SNOW = "harness/object-gen-v2/palettes/snow-north.json"
 PAL_PREH = "harness/object-gen-v2/palettes/prehistoric.json"
@@ -54,14 +56,14 @@ SPECS: list[tuple[str, str, str, str, list[str], int, int, float, str]] = [
     ("decal-rain-puddle", "road", "얕은 빗물 웅덩이", "Shallow Rain Puddle", ["rain-puddle", "빗물웅덩이", "물웅덩이", "웅덩이"], 36, 24, 0.92, PAL_FABLE),
     ("decal-plank-repair", "road", "덧댄 목조 판자", "Patched Timber Deck Planks", ["plank-repair", "덧댄판자", "나무판자", "부두판자"], 32, 20, 1.0, PAL_EDO),
     ("decal-sakura-drift", "road", "쌓인 벚꽃잎 더미", "Fallen Sakura Petal Drift", ["sakura-drift", "벚꽃잎", "꽃잎더미", "사쿠라꽃잎"], 36, 24, 1.0, PAL_EDO),
-    # dungeon (8) — vibrant warm-fantasy fable-city.json (re-authored from gothic-manor)
-    ("decal-floor-grate", "dungeon", "매립형 철제 배수구", "Recessed Iron Floor Grate", ["floor-grate", "배수구", "철제그레이트", "바닥환기구"], 48, 32, 1.0, PAL_FABLE),
-    ("decal-stone-medallion", "dungeon", "석재 바닥 원형 문양", "Carved Stone Floor Medallion", ["stone-medallion", "바닥문양", "원형문양", "신전문양"], 48, 48, 1.0, PAL_FABLE),
-    ("decal-flagstone-crack", "dungeon", "갈라진 판석 균열", "Fractured Flagstone Crack", ["flagstone-crack", "판석균열", "바닥균열", "석재금"], 36, 24, 0.95, PAL_FABLE),
-    ("decal-moss-corner", "dungeon", "습한 석재 이끼 번짐", "Damp Dungeon Moss Patch", ["moss-corner", "석재이끼", "던전이끼", "이끼번짐"], 32, 24, 0.95, PAL_FABLE),
-    ("decal-rubble-bones", "dungeon", "무너진 돌조각과 유골", "Scattered Rubble & Bones", ["rubble-bones", "돌조각", "유골흔적", "던전잔해"], 36, 20, 1.0, PAL_FABLE),
-    ("decal-arcane-inlay", "dungeon", "고대 마법진 바닥 상감", "Arcane Floor Rune Inlay", ["arcane-inlay", "마법진상감", "바닥마법진", "룬문양"], 48, 48, 0.92, PAL_FABLE),
-    ("decal-damp-stain", "dungeon", "지하 수로 습기 물자국", "Damp Sewer Water Stain", ["damp-stain", "습기자국", "물자국", "수로얼룩"], 32, 24, 0.88, PAL_FABLE),
+    # dungeon (8) — dedicated calm Ground-Decal Base-28 (+ Focal-6 ONLY for arcane inlay)
+    ("decal-floor-grate", "dungeon", "매립형 철제 배수구", "Recessed Iron Floor Grate", ["floor-grate", "배수구", "철제그레이트", "바닥환기구"], 36, 24, 1.0, PAL_GROUND_BASE28),
+    ("decal-stone-medallion", "dungeon", "석재 바닥 원형 문양", "Carved Stone Floor Medallion", ["stone-medallion", "바닥문양", "원형문양", "신전문양"], 40, 40, 1.0, PAL_GROUND_BASE28),
+    ("decal-flagstone-crack", "dungeon", "갈라진 판석 균열", "Fractured Flagstone Crack", ["flagstone-crack", "판석균열", "바닥균열", "석재금"], 28, 16, 0.95, PAL_GROUND_BASE28),
+    ("decal-moss-corner", "dungeon", "습한 석재 이끼 번짐", "Damp Dungeon Moss Patch", ["moss-corner", "석재이끼", "던전이끼", "이끼번짐"], 24, 24, 0.95, PAL_GROUND_BASE28),
+    ("decal-rubble-bones", "dungeon", "무너진 돌조각과 유골", "Scattered Rubble & Bones", ["rubble-bones", "돌조각", "유골흔적", "던전잔해"], 32, 20, 1.0, PAL_GROUND_BASE28),
+    ("decal-arcane-inlay", "dungeon", "고대 마법진 바닥 상감", "Arcane Floor Rune Inlay", ["arcane-inlay", "마법진상감", "바닥마법진", "룬문양"], 40, 40, 0.92, PAL_GROUND_FULL),
+    ("decal-damp-stain", "dungeon", "지하 수로 습기 물자국", "Damp Sewer Water Stain", ["damp-stain", "습기자국", "물자국", "수로얼룩"], 28, 20, 0.88, PAL_GROUND_BASE28),
     ("decal-sunken-bricks", "dungeon", "주저앉은 벽돌 패치", "Sunken Brick Floor Patch", ["sunken-bricks", "벽돌패치", "주저앉은벽돌", "고벽돌"], 32, 24, 1.0, PAL_EDO),
     # wilderness (6)
     ("decal-sand-ripples", "wilderness", "바람결 모래 능선", "Wind-Carved Sand Ripples", ["sand-ripples", "모래물결", "사막능선", "바람결"], 48, 24, 0.92, PAL_DESERT),
@@ -78,7 +80,7 @@ SPECS: list[tuple[str, str, str, str, list[str], int, int, float, str]] = [
     ("decal-cyber-conduit", "modern", "사이버 바닥 발광 도관", "Cyber Recessed Floor Conduit", ["cyber-conduit", "사이버도관", "바닥배선", "네온도관"], 48, 16, 1.0, PAL_CYBER),
     ("decal-starship-hatch", "modern", "우주선 갑판 정비 해치", "Starship Deck Maintenance Hatch", ["starship-hatch", "갑판해치", "우주선해치", "정비해치"], 36, 36, 1.0, PAL_CYBER),
     ("decal-hazard-strip", "modern", "공업 구역 경고 띠", "Industrial Caution Hazard Strip", ["hazard-strip", "경고띠", "안전선", "위험빗금"], 48, 16, 0.95, PAL_CYBER),
-    ("decal-oil-sheen", "modern", "격납고 기름 얼룩", "Garage Oil Sheen Stain", ["oil-sheen", "기름얼룩", "오일얼룩", "차고자국"], 32, 20, 0.88, PAL_FABLE),
+    ("decal-oil-sheen", "modern", "격납고 기름 얼룩", "Garage Oil Sheen Stain", ["oil-sheen", "기름얼룩", "오일얼룩", "차고자국"], 28, 20, 0.88, PAL_GROUND_BASE28),
 ]
 
 
