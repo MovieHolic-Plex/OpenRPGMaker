@@ -385,7 +385,29 @@ export function shipBlockers(project: Project, task: string, asked: ReadonlySet<
       }
     }
   }
-  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...spriteMismatches.slice(0, 3), ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...endingsOnDefaultTitleArt(project), ...defaultPlaceLeaks(project, task), ...titleMismatch(project), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
+  // 자리표시 일반 NPC 명칭("약방 NPC", "상점 NPC", "마을 NPC") 금지 — 화자/이벤트에 진짜 인명·직함을 부여하게 한다.
+  const GENERIC_NPC_RE = /\bNPC\b/i;
+  const genericNpcLabels: string[] = [];
+  for (const map of Object.values(project.maps)) {
+    for (const ev of map.events ?? []) {
+      const evName = String(ev.name ?? "").trim();
+      if (GENERIC_NPC_RE.test(evName)) genericNpcLabels.push(`이벤트 「${evName}」(${map.name ?? map.id})`);
+      for (const page of ev.pages ?? []) {
+        for (const cmd of page.commands ?? []) {
+          const sp = typeof (cmd as { speaker?: unknown }).speaker === "string" ? (cmd as { speaker: string }).speaker.trim() : "";
+          if (sp && GENERIC_NPC_RE.test(sp)) genericNpcLabels.push(`화자 「${sp}」(${map.name ?? map.id})`);
+        }
+      }
+    }
+  }
+  const genericNpcBlockers: ShipBlocker[] = genericNpcLabels.length
+    ? [{
+        id: "generic-npc-name",
+        message: `화자 또는 이벤트 이름에 자리표시 「NPC」가 그대로 노출됩니다(${[...new Set(genericNpcLabels)].slice(0, 4).join(" · ")}) — '약제사 마르타', '성당 사제'처럼 세계관에 맞는 고유한 인물 이름·직함으로 바꾸세요.`,
+        evidence: [...new Set(genericNpcLabels)].slice(0, 6).join(" | "),
+      }]
+    : [];
+  const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...spriteMismatches.slice(0, 3), ...genericNpcBlockers, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...endingsOnDefaultTitleArt(project), ...defaultPlaceLeaks(project, task), ...titleMismatch(project), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
   // 첫 판 MVP 는 엔딩·결말을 만들지 않는다(2026-11-23 오너) — 엔딩 그림·맺음 글·엔딩 호출을 묻는 항목은 일감이 아니다.
   return endsAtMvp(project) ? all.filter((b) => !b.id.includes("ending")) : all;
 }

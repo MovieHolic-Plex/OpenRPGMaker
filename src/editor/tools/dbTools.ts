@@ -2895,10 +2895,14 @@ const setSessionStart: ToolDefinition = {
     }
     if (party) {
       draft.session.partyActorIds = [...party];
-      // 2인 이상 파티로 시작하는 게임은 오프닝 컷신과 필드 첫 프레임부터 동료 스프라이트가 실제로 함께 서 있어야 한다.
-      // 명시적으로 fromParty: false 를 끈 경우만 존중한다.
+      // 2인 이상 파티로 시작하는 게임은 오프닝 컷신과 필드 첫 프레임부터 동료 스프라이트가 주인공 뒤에 겹쳐 숨지 않고
+      // 실제로 나란히 서 있어야 한다(followMode: "spaced"). 명시적으로 fromParty: false 를 끈 경우만 존중한다.
       if (party.length >= 2 && draft.system.companions?.fromParty !== false) {
-        draft.system.companions = { ...draft.system.companions, fromParty: true };
+        draft.system.companions = {
+          ...draft.system.companions,
+          fromParty: true,
+          followMode: draft.system.companions?.followMode ?? "spaced",
+        };
       }
     }
     if (Array.isArray(args.partyActorIds) && !party) ignored.push("partyActorIds:[]");

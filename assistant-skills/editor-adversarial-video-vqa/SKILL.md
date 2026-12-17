@@ -3,7 +3,7 @@ name: editor-adversarial-video-vqa
 description: Author diverse playable RPGs using OpenRPGMaker's REAL in-editor assistant (gpt-6.3-astra medium), inspect 1:1 lossless full-map renders for building placement & tile integrity, record BOTH Editor (Track A) and Packaged Player multi-turn gameplay + telemetry (Track B) as 1280x720 H.264 10-second MP4 clips, directly watch every clip as a ruthless FF6/Octopath critic scoring both craft AND actual gameplay/fun, aggressively fix root-cause Editor & Engine bugs, and deliver embedded MP4 videos + SHA-256 bound verdicts.
 ---
 
-# `editor-adversarial-video-vqa` (v2.2) — 실제 에디터 조수 제작 · 10초 분할 MP4 적대 VQA · 실전 게임성·분위기·스케일 채점 스킬
+# `editor-adversarial-video-vqa` (v2.3) — 실제 에디터 조수 제작 · 10초 분할 MP4 적대 VQA · 실전 게임성·분위기·스케일·커스텀 에셋 채점 스킬
 
 ## 절대 규칙 (Non-Negotiable)
 0. **🚫 동영상 없음 = 검토 불가 (UNREVIEWABLE · 자동 FAIL / 0점 하드 베토)**:
@@ -29,11 +29,12 @@ description: Author diverse playable RPGs using OpenRPGMaker's REAL in-editor as
    - `player-video/video-manifest.json`과 `editor-video/video-manifest.json`의 **모든 `clip-XX-*.mp4`를 `read_file`로 빠짐없이 직접 시청**한다.
    - `map-renders/render/*.png` 풀맵 원본을 `read_file`로 직접 열어 건물 중복·문 연결·접지 그림자·타일 깨짐·직선 바둑판/기둥 슬롭을 육안 검수한다.
 4. **적대적 FF6 / 옥토패스 심사관 채점 — 분위기·도트 스케일·해상도·몬스터 일치·5대 게임성 지표 + 슬롭 상한선 (`≤50` 하드캡)**:
-   - **🚨 4대 즉시 중감점 & 슬롭 하드캡 (`≤50/100`) 규칙**:
+   - **🚨 5대 즉시 중감점 & 슬롭 하드캡 (`≤50/100`) 규칙**:
      - **A. 필드 걷기 칩 ↔ 전투 몬스터 불일치 (`-10`점 + P0 FAIL)**: 필드에서 사람 NPC(도적 두령·병사)로 서 있던 적이 전투 진입 시 구미호·거대 괴물·전혀 다른 외형의 몬스터로 변신하거나, 늑대/몬스터가 사람 칩을 쓰면 즉시 중감점한다.
-     - **B. 도트 스케일 / 믹셀(Mixel) 불일치 (`-8`점 + P0 FAIL)**: 16px 도트 맵·24×32 캐릭터칩·거대 고밀도 전투 몬스터·비도트 HD 일러스트(엔딩/타이틀)·서로 다른 배율의 전투 배경/UI가 한 게임 안에 섞여 이질감이 나면 즉시 감점한다.
-     - **C. 논리 해상도 협소 (`<480px` 폭 / `320×240` 필러박스 감점 `-6`점)**: `320×240`·`380px`대 초소형 화면에 굵은 검은 좌우 필러박스가 생기거나 화면에 집 1채만 꽉 차 시야가 답답하면 감점한다. 현대 2D 픽셀 RPG 기준 **와이드 논리 해상도(예: `480×270` 또는 `640×360` 16:9)** 와 쾌적한 시야를 기본으로 검증한다.
-     - **D. 분위기(Atmosphere) & 세계관 몰입 적대 평가 (`-10`점)**: 제목·서사(예: 암행·밀서·흑운·미스터리·던전)와 무관한 형광 연두 대낮 평면 조명, 4×3 엑셀 격자 복붙 마당, 유럽 설촌 기본 타이틀 누수, 실내 법당에서 야외 성벽 전투 배경 등 **"AI 슬롭 느낌"**이 조금이라도 나면 가차 없이 감점하고 50점 이하 하드캡을 건다.
+     - **B. 도트 스케일 / 믹셀(Mixel) 불일치 (`-8`점 + P0 FAIL)**: 16px 도트 맵·24×32 캐릭터칩·거대 고밀도 전투 몬스터·비도트 HD 일러스트(엔딩/타이틀/오프닝)·서로 다른 배율의 전투 배경/UI가 한 게임 안에 섞여 이질감이 나면 즉시 감점한다.
+     - **C. 논리 해상도 협소 (`<480px` 폭 / `320×240` 필러박스 감점 `-6`점)**: `320×240`·`380px`대 초소형 화면에 굵은 검은 좌우 필러박스가 생기거나 화면에 집 1채만 꽉 차 시야가 답답하면 감점한다. 현대 2D 픽셀 RPG 기준 **와이드 논리 해상도(예: `640×360` 16:9, 1280×720 2× 정수 배율)** 와 쾌적한 시야를 기본으로 검증한다.
+     - **D. 분위기(Atmosphere) & 세계관 몰입 적대 평가 (`-10`점)**: 제목·서사(예: 암행·밀서·흑운·미스터리·던전)와 무관한 형광 연두 대낮 평면 조명, 4×3 엑셀 격자 복붙 마당, 유럽 설촌 기본 타이틀 누수, 실내 법당·납골당에서 야외 성벽·이집트 석관 전투 배경 등 **"AI 슬롭 느낌"**이 조금이라도 나면 가차 없이 감점하고 50점 이하 하드캡을 건다.
+     - **E. 기본(스톡) 에셋만 사용 시 감점 (`-8`점 + P1)**: 내장 기본 에셋(스톡 타이틀/엔딩/오프닝 스틸, 스톡 BGM, 스톡 아이콘/전투배경)만 그대로 조립하고 이 게임 전용 커스텀 에셋(`generate_title_art`, `generate_original_bgm`, `generate_battle_backdrop`, `generate_item_icon`, `generate_opening_image` 등 최소 2종 이상 고유 창작 에셋)이 없으면 **즉시 `-8`점 감점**한다(`gameplayTelemetry.customAssets.stockOnlyPenalty`).
    - **월드·건축·타일셋·스케일 Veto 상한**: 맵/건물/타일 품질이 슬롭(문 도달 실패, 동일 건물·마당 3회+ 복붙, 기계적 체커보드 나무/바위, 빈 들판 1~2채, 46×34 반복, 타일 깨짐, 접지 그림자 누락)이면 **총점 최대 50/100 하드캡**한다.
    - **실전 게임성(재미) 필수 검증 (`gameplayTelemetry` 실측 기반)**:
      1. **전투 긴장감·밸런스**: 다중 턴 실전 전투에서 `partyHpLossPct` 5~70%의 실질적 긴장감이 있는지(`brainless-stomp` 즉각 감점 — 예: HP 514 vs 공격력 45 무긴장 연타).

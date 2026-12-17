@@ -157,6 +157,12 @@ export function tilesetBattleBackground(project: Project, mapId: string | undefi
       : (stillIfBundled("brick-street") ?? stillIfBundled("boiler-room"));
   }
   if (ts === "joseon_baram" || ts === "murim_wuxia" || ts === "sengoku_edo") {
+    if (/(?:법당|대웅전|사당|신전|성전|전각|실내|내부|객잔|주막|관아|안채|밀실|방|hall|interior|room|temple|sanctum|inn|tavern|shrine)/iu.test(name)) {
+      return FIELD_BATTLE_BACKGROUND_ID;
+    }
+    if (/(?:산길|고개|고갯길|능선|숲|산림|계곡|밀림|forest|mountain|pass|ridge|woods|trail)/iu.test(name)) {
+      return "battle-scenery-forest";
+    }
     if (DUNGEON_MAP_NAME.test(name) && !/사찰|폐사찰|절|성|저잣|마을/u.test(name)) return "battle-scenery-cave";
     return stillIfBundled("edo-town");
   }
@@ -179,7 +185,12 @@ export function tilesetBattleBackground(project: Project, mapId: string | undefi
       ? (stillIfBundled("boiler-room") ?? stillIfBundled("brick-street"))
       : (stillIfBundled("brick-street") ?? "battle-scenery-desert");
   }
-  if (ts === "gothic" || ts.includes("gothic") || ts === "wizarding") {
+  if (ts === "gothic" || ts.includes("gothic")) {
+    // 고딕 저택·성당·묘지·납골당에 이집트 사막 석관 스틸(tomb)을 깔면 세계관이 완전히 깨진다 —
+    // 실제 월광·촛불이 적용된 현재 고딕 맵 그대로(battle-scenery-field)를 배경으로 쓴다.
+    return FIELD_BATTLE_BACKGROUND_ID;
+  }
+  if (ts === "wizarding") {
     return stillIfBundled("tomb") ?? "battle-scenery-cave";
   }
   if (ts === "occult_zombie" || ts.includes("occult")) {

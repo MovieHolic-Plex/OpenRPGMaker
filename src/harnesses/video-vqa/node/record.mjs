@@ -153,20 +153,28 @@ function hasBattleCommand(node) {
   return Object.values(node).some(hasBattleCommand);
 }
 
-function findBattleEvent(proj) {
-  let gatedFallback = null;
+function findBattleEvent(proj, bossHit = null) {
+  let nonBossUngated = null;
+  let nonBossGated = null;
+  let bossFallback = null;
   for (const [mId, map] of Object.entries(proj.maps ?? {})) {
     for (const ev of map.events ?? []) {
+      const isBoss = Boolean(bossHit && bossHit.mapId === mId && bossHit.event?.id === ev.id);
       const pages = ev.pages ?? [];
       const ungatedPage = pages.find(p => (p.conditions?.length ?? 0) === 0 && hasBattleCommand(p.commands));
-      if (ungatedPage) return { mapId: mId, event: ev, page: ungatedPage, gated: false };
-      if (!gatedFallback) {
+      if (ungatedPage) {
+        if (!isBoss && !nonBossUngated) nonBossUngated = { mapId: mId, event: ev, page: ungatedPage, gated: false };
+        else if (isBoss && !bossFallback) bossFallback = { mapId: mId, event: ev, page: ungatedPage, gated: false };
+      } else {
         const gatedPage = pages.find(p => hasBattleCommand(p.commands));
-        if (gatedPage) gatedFallback = { mapId: mId, event: ev, page: gatedPage, gated: true };
+        if (gatedPage) {
+          if (!isBoss && !nonBossGated) nonBossGated = { mapId: mId, event: ev, page: gatedPage, gated: true };
+          else if (isBoss && !bossFallback) bossFallback = { mapId: mId, event: ev, page: gatedPage, gated: true };
+        }
       }
     }
   }
-  return gatedFallback;
+  return nonBossUngated ?? nonBossGated ?? bossFallback;
 }
 
 function extractSwitchConditions(conditions) {
@@ -233,10 +241,29 @@ const mapListInit = Object.values(project?.maps ?? {});
 const ratiosInit = mapListInit.filter(m => m?.width > 0 && m?.height > 0).map(m => m.width / m.height);
 const logicalRes = project?.system?.playResolution ?? { width: 320, height: 240 };
 const hasAtmosphere = mapListInit.some(m => Boolean(m?.defaultLighting?.ambient || m?.defaultLighting?.lights?.length || m?.weather || m?.tint || m?.fog));
+const uploadedList = Object.values(project?.assets?.uploaded ?? {}).filter(Boolean);
+const customTitleArt = Boolean(project?.system?.titleScreen?.backgroundResourceId && project?.assets?.uploaded?.[project.system.titleScreen.backgroundResourceId]);
+const customAudioCount = uploadedList.filter(a => a.kind === 'audio' || a.kind === 'bgm' || a.kind === 'se' || /audio/i.test(String(a?.ref?.mime ?? ''))).length;
+const customImageCount = uploadedList.filter(a => a.kind !== 'audio' && a.kind !== 'bgm' && a.kind !== 'se' && !/audio/i.test(String(a?.ref?.mime ?? ''))).length;
+const customAssetCategories = [
+  customTitleArt ? 'title' : null,
+  customAudioCount > 0 ? 'bgm' : null,
+  uploadedList.some(a => /battle|backdrop/i.test(`${a.id ?? ''} ${a.name ?? ''} ${a.kind ?? ''}`)) ? 'battle-backdrop' : null,
+  uploadedList.some(a => /icon/i.test(`${a.id ?? ''} ${a.name ?? ''}`)) ? 'item-icon' : null,
+  uploadedList.some(a => /opening/i.test(`${a.id ?? ''} ${a.name ?? ''}`)) ? 'opening-art' : null,
+].filter(Boolean);
 const gameplayTelemetry = {
   logicalResolution: `${logicalRes.width}x${logicalRes.height}`,
   isWidescreenHighRes: (logicalRes.width ?? 320) >= 480,
   hasAtmosphere,
+  customAssets: {
+    totalUploaded: uploadedList.length,
+    customImageCount,
+    customAudioCount,
+    hasCustomTitleArt: customTitleArt,
+    categories: customAssetCategories,
+    stockOnlyPenalty: customAssetCategories.length < 2,
+  },
   mapCount: mapListInit.length,
   mapDimensions: mapListInit.map(m => `${m.name ?? m.id}:${m.width}x${m.height}`),
   hasLargeMap: mapListInit.some(m => (m.width ?? 0) * (m.height ?? 0) >= 4000),
@@ -497,7 +524,7 @@ try {
   const bossHit = findBossEndingEvent(project);
   gameplayTelemetry.bossEventDetected = Boolean(bossHit);
 
-  const battleHit = findBattleEvent(project);
+  const battleHit = findBattleEvent(project, bossHit);
   const playBattleTurn = async () => {
     await page.waitForTimeout(900);
     gameplayTelemetry.battleEntered = true;
