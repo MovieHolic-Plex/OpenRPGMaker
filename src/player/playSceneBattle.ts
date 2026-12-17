@@ -357,6 +357,7 @@ export async function playBattle(
           } : undefined,
           fieldBackdropUrl,
           onField: onFieldAnchors,
+          mapAmbient: project.maps[session.currentMapId]?.defaultLighting?.ambient,
           emeraldTerrain: isEmeraldMonsterStyle(project)
             ? emeraldBattleTerrain(project, { mapId: scene.session.currentMapId, x: scene.session.x, y: scene.session.y }, step.troopId)
             : undefined,

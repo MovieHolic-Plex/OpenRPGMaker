@@ -180,6 +180,7 @@ function findBattleEvent(proj, bossHit = null) {
 function extractSwitchConditions(conditions) {
   const switches = [];
   const variables = [];
+  const items = [];
   const walk = (node) => {
     if (!node || typeof node !== 'object') return;
     if (Array.isArray(node)) { node.forEach(walk); return; }
@@ -188,12 +189,14 @@ function extractSwitchConditions(conditions) {
     } else if (node.kind === 'variable' && typeof node.variableId === 'string' && typeof node.value === 'number') {
       const val = node.op === '>' ? node.value + 1 : node.op === '<' ? node.value - 1 : node.value;
       variables.push({ variableId: node.variableId, value: val });
+    } else if (node.kind === 'item' && typeof node.itemId === 'string') {
+      items.push({ itemId: node.itemId, count: Math.max(1, Number(node.minCount ?? node.count ?? 1)) });
     }
     if (Array.isArray(node.conditions)) walk(node.conditions);
     if (node.condition) walk(node.condition);
   };
   walk(conditions);
-  return { switches, variables };
+  return { switches, variables, items };
 }
 
 async function driveKey(page, key, holdMs = 220, waitMs = 120) {
@@ -243,13 +246,18 @@ const logicalRes = project?.system?.playResolution ?? { width: 320, height: 240 
 const hasAtmosphere = mapListInit.some(m => Boolean(m?.defaultLighting?.ambient || m?.defaultLighting?.lights?.length || m?.weather || m?.tint || m?.fog));
 const uploadedList = Object.values(project?.assets?.uploaded ?? {}).filter(Boolean);
 const customTitleArt = Boolean(project?.system?.titleScreen?.backgroundResourceId && project?.assets?.uploaded?.[project.system.titleScreen.backgroundResourceId]);
-const customAudioCount = uploadedList.filter(a => a.kind === 'audio' || a.kind === 'bgm' || a.kind === 'se' || /audio/i.test(String(a?.ref?.mime ?? ''))).length;
+const originalBgmIds = new Set([
+  project?.system?.titleScreen?.musicResourceId,
+  ...mapListInit.map(m => m?.bgm?.resourceId),
+].filter(id => typeof id === 'string' && id.startsWith('original_bgm_')));
+const customAudioCount = uploadedList.filter(a => a.kind === 'audio' || a.kind === 'bgm' || a.kind === 'se' || /audio/i.test(String(a?.ref?.mime ?? ''))).length + originalBgmIds.size;
 const customImageCount = uploadedList.filter(a => a.kind !== 'audio' && a.kind !== 'bgm' && a.kind !== 'se' && !/audio/i.test(String(a?.ref?.mime ?? ''))).length;
+const uploadedItemIcon = (project?.database?.items ?? []).some(it => typeof it?.iconResourceId === 'string' && Boolean(project?.assets?.uploaded?.[it.iconResourceId]));
 const customAssetCategories = [
   customTitleArt ? 'title' : null,
   customAudioCount > 0 ? 'bgm' : null,
   uploadedList.some(a => /battle|backdrop/i.test(`${a.id ?? ''} ${a.name ?? ''} ${a.kind ?? ''}`)) ? 'battle-backdrop' : null,
-  uploadedList.some(a => /icon/i.test(`${a.id ?? ''} ${a.name ?? ''}`)) ? 'item-icon' : null,
+  (uploadedItemIcon || uploadedList.some(a => /icon/i.test(`${a.id ?? ''} ${a.name ?? ''}`))) ? 'item-icon' : null,
   uploadedList.some(a => /opening/i.test(`${a.id ?? ''} ${a.name ?? ''}`)) ? 'opening-art' : null,
 ].filter(Boolean);
 const gameplayTelemetry = {
@@ -601,11 +609,12 @@ try {
     const bMap = project.maps[battleHit.mapId];
     const bx = battleHit.event.x;
     const by = Math.min((bMap?.height ?? 14) - 2, battleHit.event.y + 1);
-    const unlock = unlockBattle && battleHit.gated ? extractSwitchConditions(battleHit.page?.conditions) : { switches: [], variables: [] };
+    const unlock = unlockBattle && battleHit.gated ? extractSwitchConditions(battleHit.page?.conditions) : { switches: [], variables: [], items: [] };
     await page.evaluate(({ mapId, x, y, eventId, unlock }) => {
       const dbg = window.__oprnDebug;
       for (const s of unlock.switches) { try { dbg?.setSwitch?.(s.switchId, s.value); } catch {} }
       for (const v of unlock.variables) { try { dbg?.setVariable?.(v.variableId, v.value); } catch {} }
+      for (const it of unlock.items ?? []) { try { dbg?.giveItem?.(it.itemId, it.count); } catch {} }
       if (dbg?.teleport) try { dbg.teleport(mapId, x, y); } catch {}
       if (dbg?.runEvent) try { dbg.runEvent(eventId); } catch {}
     }, { mapId: battleHit.mapId, x: bx, y: by, eventId: battleHit.event.id, unlock }).catch(() => {});
@@ -636,6 +645,7 @@ try {
         try { dbg?.heal?.(); } catch {}
         for (const s of unlock.switches) { try { dbg?.setSwitch?.(s.switchId, s.value); } catch {} }
         for (const v of unlock.variables) { try { dbg?.setVariable?.(v.variableId, v.value); } catch {} }
+        for (const it of unlock.items ?? []) { try { dbg?.giveItem?.(it.itemId, it.count); } catch {} }
         if (dbg?.teleport) try { dbg.teleport(mapId, x, y); } catch {}
         if (dbg?.runEvent) try { dbg.runEvent(eventId); } catch {}
       }, { mapId: bossHit.mapId, x: btx, y: bty, eventId: bossHit.event.id, unlock: bossUnlock }).catch(() => {});

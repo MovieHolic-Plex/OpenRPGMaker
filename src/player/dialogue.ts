@@ -1077,9 +1077,17 @@ export function createDialogueUI(
             : stageSlots.right && speakerKey !== "" && stageSlots.right.key === speakerKey
               ? stageSlots.right.face
               : undefined;
+        const autoBoxFace = !request.face && !isDualVeilStage && speakerName
+          ? (() => {
+            const found = resolveSpeakerFullPortraitFromProject(activeProject, speakerName, "bust");
+            return found?.resourceId ? { ...found, presentation: "face" as const } : undefined;
+          })()
+          : undefined;
         const baseFace = !allowPortrait
           ? undefined
-          : request.face ?? (isDualVeilStage ? (stagedSpeakerFace ?? resolveSpeakerFullPortraitFromProject(activeProject, speakerName, veilStageMode)) : undefined);
+          : request.face ?? (isDualVeilStage
+            ? (stagedSpeakerFace ?? resolveSpeakerFullPortraitFromProject(activeProject, speakerName, veilStageMode))
+            : autoBoxFace);
         // 공용 흉상·전신이면 줄의 표정으로 같은 모양의 표정 그림을 고른다(sharedPortraitAssets.ts).
         if (baseFace && isCinematicBustVeil) {
           faceForLine = promoteFaceToBustPortrait(baseFace, look.emotion, look.expressionFace);

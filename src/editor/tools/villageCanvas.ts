@@ -6596,14 +6596,101 @@ export function layVillageCanvasInDraft(
         `Sparse settlement slop: only ${placedBuildings.length} building(s) on a ${W}×${H} map — place at least 4–12+ distinct buildings (clustered into yards/streets with props & border woods) or add forests[]/plateaus[]/water.`,
       );
     }
-    if (bareGrassPct > 68 && totalCells >= 1600) {
+    if (bareGrassPct > 62 && totalCells >= 1600) {
       hardGateIssues.push(
-        `Empty wasteland (${bareGrassPct}% bare uniform ground on ${W}×${H}) — fill out districts with curving roads, yards/plazas, buildingRows[]/vignettes[], water/canals, and multi-species border forests[]/scatter[] so bare ground is <= 65%.`,
+        `Empty wasteland (${bareGrassPct}% bare uniform ground on ${W}×${H}) — fill out districts with curving roads, yards/plazas, buildingRows[]/vignettes[], ground decals/shade patches, water/canals, and multi-species border forests[]/scatter[] so bare ground is <= 60%.`,
       );
     }
-    if (totalCells >= 2500 && stampedProps < 45 && !(layout.forests?.length) && !(layout.scatter?.length)) {
+    // 자로 잰 듯한 수직/수평 일자 바다·운하 틈새(직선 도랑 슬롭) 차단: 맵 높이/너비의 85% 이상을 좌우(또는 상하) 육지 사이에서
+    // 굴곡 없이 똑같은 폭(2~5칸)으로 수직 절단하는 좁은 직선 수로는 자연 해안/하천이 아니므로 거절한다.
+    if (waterCells > 0 && W >= 24 && H >= 24) {
+      let straightVerticalTrenchCols = 0;
+      for (let x = 3; x <= W - 4; x++) {
+        let waterRows = 0;
+        let borderedByLandRows = 0;
+        for (let y = 0; y < H; y++) {
+          if (isWaterTile(ts, map.lowerTiles[y * W + x] ?? -1)) {
+            waterRows++;
+            // Check narrow 1..5 tile horizontal water span bounded by land on both left & right
+            let lx = x;
+            while (lx > 0 && isWaterTile(ts, map.lowerTiles[y * W + (lx - 1)] ?? -1)) lx--;
+            let rx = x;
+            while (rx < W - 1 && isWaterTile(ts, map.lowerTiles[y * W + (rx + 1)] ?? -1)) rx++;
+            const span = rx - lx + 1;
+            if (span <= 5 && lx > 0 && rx < W - 1) borderedByLandRows++;
+          }
+        }
+        if (waterRows >= Math.floor(H * 0.85) && borderedByLandRows >= Math.floor(H * 0.78)) {
+          straightVerticalTrenchCols++;
+        }
+      }
+      if (straightVerticalTrenchCols > 0) {
+        hardGateIssues.push(
+          `Ruler-straight vertical water trench detected (${straightVerticalTrenchCols} full-height narrow water column(s) slicing straight across ${W}×${H}) — carve organic curved coastlines, coves, or stepped winding rivers instead of a straight vertical slit!`,
+        );
+      }
+    }
+    // pirate_isles: pi:auto:at-quay 는 남쪽 벽면이 바다를 향하는 부두 난간용 오토타일이다.
+    // 물과 맞닿지 않은 내륙 광장 바닥으로 칠하면 벽돌 담장처럼 깨져 보이므로 즉시 차단해 pi:floor:cobble / pi:floor:sand 로 유도한다.
+    if (tilesetId === "pirate_isles" && Array.isArray(layout.surfaces)) {
+      const hasInlandQuay = layout.surfaces.some((s) => typeof s.material === "string" && s.material.includes("at-quay"));
+      if (hasInlandQuay) {
+        const quayTiles = new Set<number>();
+        for (const t of ts.autotileGroups ?? []) {
+          if (t.id.includes("at-quay")) {
+            for (const tid of t.memberTileIds ?? []) {
+              if (typeof tid === "number" && tid >= 0) quayTiles.add(tid);
+            }
+          }
+        }
+        let quayTotal = 0;
+        let quayNearWater = 0;
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const tid = map.lowerTiles[y * W + x] ?? -1;
+            if (!quayTiles.has(tid)) continue;
+            quayTotal++;
+            let near = false;
+            for (let dy = -2; dy <= 2 && !near; dy++) {
+              for (let dx = -2; dx <= 2 && !near; dx++) {
+                const nx = x + dx;
+                const ny = y + dy;
+                if (nx >= 0 && ny >= 0 && nx < W && ny < H && isWaterTile(ts, map.lowerTiles[ny * W + nx] ?? -1)) {
+                  near = true;
+                }
+              }
+            }
+            if (near) quayNearWater++;
+          }
+        }
+        if (quayTotal >= 12 && quayNearWater < quayTotal * 0.35) {
+          hardGateIssues.push(
+            `pi:auto:at-quay used as inland plaza floor (${quayTotal} cells, only ${quayNearWater} near water) — at-quay renders brick seawall parapets! Use pi:floor:cobble or pi:floor:sand for inland plazas/streets and reserve at-quay strictly for waterfront piers.`,
+          );
+        }
+      }
+    }
+    // 단조로운 동일 프롭 복붙 슬롭(예: 야자수 2그루+바위 1개 조합만 20곳 도배) 경고/차단
+    if (totalCells >= 1600 && Array.isArray(layout.scatter) && layout.scatter.length > 0) {
+      const scatterKits = new Set<string>();
+      let scatterRequested = 0;
+      for (const sc of layout.scatter) {
+        scatterRequested += Math.max(0, Number(sc.count ?? 0));
+        for (const k of sc.kits ?? []) {
+          if (typeof k === "string" && k.trim()) scatterKits.add(k.trim());
+        }
+      }
+      if (scatterRequested >= 18 && scatterKits.size <= 2) {
+        hardGateIssues.push(
+          `Copy-paste scatter slop (${scatterRequested} scatter stamps using only ${scatterKits.size} kit(s): ${[...scatterKits].join(", ")}) — diversify scatter[].kits with at least 4–6 distinct trees, bushes, flowers, rocks, crates, lamps, or ground-shade decals!`,
+        );
+      }
+    }
+    // 대형 야외 맵 황량한 빈 들판 슬롭 방지: scatter[]를 8개만 넣어 게이트를 우회하지 못하도록 실제 stampedProps 및 upperCoveragePct로 검사한다.
+    const minRequiredProps = Math.min(75, Math.max(36, Math.round(totalCells / 48)));
+    if (totalCells >= 1600 && upperCoveragePct < 14 && stampedProps < minRequiredProps && waterCells < totalCells * 0.45) {
       hardGateIssues.push(
-        `Barren large map (${stampedProps} props/trees across ${W}×${H} = ${totalCells} cells) — populate outer borders, plazas, and roadsides with multi-species scatter[] groves, bushes, rocks, market stalls, lamps, and walls/fences (at least 50+ environmental pieces).`,
+        `Barren outdoor map slop (${stampedProps} environmental props, upper coverage ${upperCoveragePct}% across ${W}×${H} = ${totalCells} cells; need >= ${minRequiredProps} props or >= 14% upper canopy/foliage) — frame map borders with dense forests[]/lines[] (tree rows, hedges, fences, stone walls) and populate roadsides & plazas with varied multi-species scatter[] groves, flowerbeds, benches, lamps, statues, and rocks!`,
       );
     }
     if (hardGateIssues.length > 0) {

@@ -75,12 +75,43 @@ function projectHasEnding(project: Project): boolean {
   return false;
 }
 
+const OPENING_CUTSCENE_KINDS = new Set([
+  "text",
+  "showText",
+  "showChoice",
+  "moveRoute",
+  "fadeOut",
+  "fadeIn",
+  "transfer",
+  "battleProcessing",
+  "controlSwitch",
+  "setSwitch",
+  "playBgm",
+]);
+
+function projectHasInMapOpening(project: Project): boolean {
+  const startMap = project.startMapId ? project.maps[project.startMapId] : undefined;
+  if (!startMap) return false;
+  for (const ev of startMap.events ?? []) {
+    for (const page of ev.pages ?? []) {
+      if (page.trigger?.kind !== "auto") continue;
+      if ((page.commands ?? []).some((cmd) => OPENING_CUTSCENE_KINDS.has(cmd.kind))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function projectHasOpening(project: Project): boolean {
   const op = project.system?.opening;
-  if (op && isUntouchedDefaultOpening(op, project.meta?.title?.trim() || "새 프로젝트")) return false;
-  if ((op?.scenes?.length ?? 0) > 0) return true;
-  if (op?.stage?.mapId) return true;
+  const isDefaultOpening = Boolean(op && isUntouchedDefaultOpening(op, project.meta?.title?.trim() || "새 프로젝트"));
+  if (!isDefaultOpening) {
+    if ((op?.scenes?.length ?? 0) > 0) return true;
+    if (op?.stage?.mapId) return true;
+  }
   if ((project.system?.titleIntro?.scenes?.length ?? 0) > 0) return true;
+  if (projectHasInMapOpening(project)) return true;
   return false;
 }
 

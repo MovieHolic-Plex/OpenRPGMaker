@@ -126,6 +126,8 @@ export interface BattleDomOptions {
   readonly onField?: OnFieldAnchors;
   /** 에메랄드 전투 배경 갈래(emeraldBattleTerrain). CSS 가 [data-emerald-terrain] 로 배경 그림·발판 색을 고른다. */
   readonly emeraldTerrain?: string;
+  /** 전투 진입 직전 맵의 기본 조도(defaultLighting.ambient). 황혼/야간 맵에서 낮 전투 배경을 자연스럽게 틴트한다. */
+  readonly mapAmbient?: number;
 }
 
 export interface BattleDomController {
@@ -326,6 +328,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   let entryHitFlash: BattleHitFlashTint | undefined;
   let entryImpactShape: BattleImpactShape = "slash";
   let entrySuppressDefaultSlashFx = false;
+  let entryOverrideSlashToArcane = false;
   let activeAnimation: BattleAnimationPlayback | undefined;
   // 프레젠테이션 HP 원장 — 시퀀스가 도는 동안 화면은 이 원장을 본다.
   // 런타임 스냅샷(즉시 최종 상태)이 연출을 앞지르는 결함의 단일 수정 지점.
@@ -337,7 +340,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   let shiftHeld = false;
   let shiftCombined = false;
 
-  const field = battleField(initialSnapshot);
+  const field = battleField(initialSnapshot, { mapAmbient: options.mapAmbient });
   const impactContact = createBattleImpactController(field);
   field.dataset.testid = "battle-field";
   // 롤링 HP(system.battleRollingHp): 아군 HP 표시가 미터처럼 굴러간다. 규칙 엔진은 건드리지 않고,
@@ -630,8 +633,32 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
         : undefined;
       // 몬스터·적의 기본 물리 공격(enemyAttack 및 skill_attack)은 검 베기 시트(anim_px_slash) 대신 방사형 충격파·둔탁한 타격(blunt)으로 그린다.
       const isEnemyBasicAttack = entry.side === "enemy" && (entry.commandKind === "enemyAttack" || (entry.commandKind === "enemySkill" && entry.skillId === "skill_attack"));
-      entryImpactShape = isEnemyBasicAttack ? "blunt" : "slash";
+      // 지팡이·완드·마도서·마법사 계열 아군의 기본 평타(attack)는 검 베기가 아니라 비전 마법 타격(anim_px_arcane + blunt)으로 분리한다.
+      const isStaffCasterAttack = entry.side === "actor" && entry.commandKind === "attack" && (() => {
+        const proj = store.getCurrent();
+        const actorRec = proj.database.actors.find((a) => a.id === entry.userRecordId);
+        if (!actorRec) return false;
+        const cls = proj.database.classes.find((c) => c.id === actorRec.classId);
+        const eqWeaponId = actorRec.initialEquipment?.weapon;
+        const weapon = eqWeaponId ? proj.database.equipment.find((e) => e.id === eqWeaponId) : undefined;
+        return /(?:지팡이|완드|스태프|마도서|법장|성서|staff|wand|rod|tome|book|마도사|마법사|성직자|의녀|무녀|연금술사|힐러|mage|wizard|cleric|priest|healer|alchemist)/iu.test(
+          `${weapon?.name ?? ""} ${weapon?.id ?? ""} ${cls?.name ?? ""} ${actorRec.name ?? ""}`,
+        );
+      })();
+      // 적 마법사·수습생의 마법(mind) 스킬에 기본 검 베기(anim_px_slash)가 묶여 있어도 비전 마법 타격(anim_px_arcane + blunt)으로 교체한다.
+      const isEnemyMagicSkill = entry.side === "enemy" && entry.commandKind === "enemySkill" && entry.skillId !== "skill_attack" && (() => {
+        const proj = store.getCurrent();
+        const skill = entry.skillId ? proj.database.skills.find((s) => s.id === entry.skillId) : undefined;
+        const enemyRec = proj.database.enemies.find((e) => e.id === entry.userRecordId);
+        const isMindSkill = skill?.effect?.kind === "damage" && skill.effect.statistic === "mind";
+        const isCasterEnemy = /(?:wizard|mage|sorcerer|witch|warlock|cultist|acolyte|마도사|마법사|수습생|주술사|사제|현자)/iu.test(
+          `${enemyRec?.monsterResourceId ?? ""} ${enemyRec?.name ?? ""}`,
+        );
+        return isMindSkill || isCasterEnemy;
+      })();
+      entryImpactShape = isEnemyBasicAttack || isStaffCasterAttack || isEnemyMagicSkill ? "blunt" : "slash";
       entrySuppressDefaultSlashFx = isEnemyBasicAttack;
+      entryOverrideSlashToArcane = isStaffCasterAttack || isEnemyMagicSkill;
       if (pokemonMotion) {
         const skill = entry.skillId || entry.skillName ? battleEntrySkillRecord(entry) : undefined;
         pokemonMove = { motion: pokemonMoveMotion(skill), color: pokemonMoveColor(skill), fromBelow: pokemonStrikeFromBelow(skill), actionId: entry.actionId };
@@ -681,7 +708,16 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       const skipFrames = animation && animationPlan?.animationId === animation.animationId ? animationPlan.skipFrames : 0;
       if (skipFrames > 0) root.dataset.battleAnimationSkipFrames = String(skipFrames);
       else delete root.dataset.battleAnimationSkipFrames;
-      const resolvedRetroAnim = retroPixelAnimation(animation);
+      const rawRetroAnim = retroPixelAnimation(animation);
+      const resolvedRetroAnim = entryOverrideSlashToArcane && rawRetroAnim?.animationId === "anim_px_slash"
+        ? {
+          ...rawRetroAnim,
+          animationId: retroPixelAnimationId("arcane"),
+          resourceId: retroPixelFxResourceId("arcane"),
+          soundResourceIds: [RETRO_PIXEL_FX_SOUNDS.arcane],
+          frameCount: RETRO_PIXEL_FX_FRAMES,
+        }
+        : rawRetroAnim;
       const suppressMonsterSlash = entrySuppressDefaultSlashFx && resolvedRetroAnim?.animationId === "anim_px_slash";
       activeAnimation = syncBattleAnimationLayer(
         animationLayer,

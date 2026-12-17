@@ -4,7 +4,7 @@
 // 무작위 조우로 깎인 HP 가 돌아올 길이 없어 보스에서 무한 게임 오버가 났고, 승리 직후 자동 저장(HP 1)을 «이어하기»로 불러도 그대로였다.
 // 약초 숲(jrpg-herb)은 첫 숲의 말벌·박쥐 떼가 시작 레벨 파티를 거의 다 쓰러뜨렸다(모의 승률 0.58·남은 HP 12%).
 // 조수가 «다 됐다»고 하기 전에 이 검사가 끝맺음 관문에 올린다. 순수 함수(전투 모의는 결정적 시드).
-import { simulateBattle } from "@/battle/simulate";
+import { SENSIBLE_POTION_HP_RATIO, simulateBattle } from "@/battle/simulate";
 import { normalizeActorRecord, parameterValueAtLevel } from "@/project/actorModel";
 import { classLearnedSkillIdsUpToLevel } from "@/project/sessionClass";
 import type { Project } from "@/project/types";
@@ -181,6 +181,81 @@ function firstAreaAttrition(project: Project): { mapId: string; troopId: string;
   return out;
 }
 
+const BOSS_NAME_RE = /boss|보스|우두머리|군주|대장|여왕|왕|수호자|마왕|원령|악령|선장|총독|드래곤|고룡|사신|현자|마도사장/i;
+
+/** 이벤트 전투(battleProcessing, canLose 제외) 및 필드 스폰 적의 2타 즉사(단일 평타 ≥ 최대 HP 48%)·과도한 승률 붕괴를 점검한다. */
+function eventBattleOverkill(project: Project): { troopId: string; troopName: string; isBoss: boolean; winRate: number; maxSingleHitShare: number; worstEnemyName: string; level: number }[] {
+  if (project.system.battleParty === "monsters" || project.system.monsterBattleParty === true) return [];
+  const party = (project.system.startActorIds ?? []).filter((id) => project.database.actors.some((a) => a.id === id));
+  if (!party.length) return [];
+  const actors = party.map((id) => normalizeActorRecord(project.database.actors.find((a) => a.id === id)!));
+  const baseLevel = Math.max(1, ...actors.map((a) => a.initialLevel));
+  const healItems = [...healingItemIds(project)];
+  const potionItemId = healItems[0];
+  const candidateTroopIds = new Set<string>();
+  for (const r of allCommands(project)) {
+    if (r.cmd.kind === "battleProcessing" && r.cmd.canLose !== true && typeof r.cmd.troopId === "string") {
+      candidateTroopIds.add(r.cmd.troopId);
+    }
+  }
+  for (const map of Object.values(project.maps)) {
+    for (const sp of map.fieldSpawns ?? []) {
+      if (typeof sp.troopId === "string") candidateTroopIds.add(sp.troopId);
+    }
+  }
+  const out: { troopId: string; troopName: string; isBoss: boolean; winRate: number; maxSingleHitShare: number; worstEnemyName: string; level: number }[] = [];
+  let checked = 0;
+  for (const troopId of candidateTroopIds) {
+    if (checked >= 8) break;
+    const troop = project.database.troops.find((t) => t.id === troopId);
+    const members = troop?.members ?? [];
+    if (!troop || !members.length) continue;
+    checked += 1;
+    const enemies = members
+      .map((m) => project.database.enemies.find((e) => e.id === m.enemyId))
+      .filter((e): e is NonNullable<typeof e> => Boolean(e));
+    if (!enemies.length) continue;
+    const isBoss =
+      BOSS_NAME_RE.test(`${troop.id} ${troop.name}`)
+      || enemies.some((e) => BOSS_NAME_RE.test(`${e.id} ${e.name}`) || (e.stats?.maxHp ?? 0) >= 180);
+    const level = isBoss ? baseLevel + 1 : baseLevel;
+    const minHeroMaxHp = Math.max(1, Math.min(...actors.map((a) => parameterValueAtLevel(a.parameterCurves.maxHp, level))));
+    const minHeroDef = Math.min(...actors.map((a) => parameterValueAtLevel(a.parameterCurves.defense, level)));
+    let maxSingleHitShare = 0;
+    let worstEnemyName = enemies[0]!.name;
+    for (const enemy of enemies) {
+      const atk = enemy.stats?.attack ?? 10;
+      const estBasic = Math.max(1, atk + Math.floor(atk / 2) - Math.floor(minHeroDef / 2));
+      const share = estBasic / minHeroMaxHp;
+      if (share > maxSingleHitShare) {
+        maxSingleHitShare = share;
+        worstEnemyName = enemy.name;
+      }
+    }
+    let winRate = 1;
+    try {
+      const sim = simulateBattle({
+        project,
+        troopId,
+        heroLevel: level,
+        partyActorIds: party,
+        ...(potionItemId ? { inventory: { [potionItemId]: 3 }, potionItemId, potionHpRatio: SENSIBLE_POTION_HP_RATIO } : {}),
+        n: 10,
+        seed: 13,
+        useSkills: true,
+      });
+      winRate = sim.winRate;
+    } catch {
+      continue;
+    }
+    const minWin = isBoss ? 0.4 : 0.75;
+    if (maxSingleHitShare >= 0.48 || winRate < minWin) {
+      out.push({ troopId, troopName: troop.name || troopId, isBoss, winRate, maxSingleHitShare, worstEnemyName, level });
+    }
+  }
+  return out;
+}
+
 /** 걸음당 발생률 → 평균 몇 걸음마다 한 번(런타임 누적 규칙: 걸음마다 rate 씩 쌓여 1000 분의 누적값 확률). */
 export function stepsPerEncounter(rate: number): number {
   if (rate <= 0) return Infinity;
@@ -215,6 +290,15 @@ export function combatProblems(before: Project, after: Project, task: string, as
     const list = hard.slice(0, 3).map((h) => `「${after.maps[h.mapId]!.name}」 ${h.troopId} 승률 ${Math.round(h.winRate * 100)}%·남은 HP ${Math.round(h.hpShare * 100)}%`).join(", ");
     const rate = after.maps[hard[0]!.mapId]!.encounterRate ?? 0;
     problems.push(tagged("game", "전투 난이도", `시작 파티(Lv${hard[0]!.level})로 첫 전투 구역의 조우를 모의 12판 해 보니 너무 세다: ${list} — 첫 숲에서 몇 번 만에 전멸하고 레벨을 올릴 틈이 없다. 첫 구역 적은 시작 파티가 대개 이기고(승률 ${Math.round(FIRST_AREA_MIN_WIN * 100)}% 이상) HP 가 ${Math.round(FIRST_AREA_MIN_HP_SHARE * 100)}% 넘게 남도록 upsert_enemy 로 HP·공격을 낮추거나 그 무리를 뒤쪽 맵(또는 conditions.minPartyLevel)으로 옮긴다. 조우율 ${rate}(약 ${stepsPerEncounter(rate)}걸음마다 한 번)${rate > 10 ? "도 잦다 — 6~10 으로 낮춘다" : ""}. simulate_battle{troopId, heroLevel:${hard[0]!.level}} 로 다시 확인한다.`));
+  }
+  // 이벤트 전투·보스·필드 스폰의 2타 즉사(단일 평타 ≥ 최저 HP 아군 48%) 및 과도한 전멸 방지.
+  const overkill = eventBattleOverkill(after);
+  if (overkill.length) {
+    const list = overkill
+      .slice(0, 3)
+      .map((o) => `「${o.troopName}」(${o.troopId}${o.isBoss ? ", 보스" : ""}, Lv${o.level} 승률 ${Math.round(o.winRate * 100)}%, ${o.worstEnemyName} 평타 ≈ 최저 HP의 ${Math.round(o.maxSingleHitShare * 100)}%)`)
+      .join(", ");
+    problems.push(tagged("game", "전투 난이도", `이벤트/필드 전투가 너무 가혹하거나 2타 즉사 위험이 크다: ${list} — 시작 파티가 대응·회복할 틈 없이 2턴 만에 쓰러지면 불합리하다. upsert_enemy 로 해당 적의 attack 을 낮춰 단일 평타가 파티 최저 최대 HP 의 35~42% 이하가 되게 조절하고, simulate_battle 로 다시 확인한다.`));
   }
   // MP 기술이 공짜 기술보다 약하다(J8) — 기술·배우를 건드린 실행이나 게임 만들기 요청일 때.
   problems.push(...weakPaidSkills(after).slice(0, 3));
