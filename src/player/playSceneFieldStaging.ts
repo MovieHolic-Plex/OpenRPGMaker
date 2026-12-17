@@ -25,6 +25,7 @@ import {
 } from "@/project/eventCommands/cinematicStaging";
 import { mapTileSize } from "@/project/tileGeometry";
 import { store } from "@/project/store";
+import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { runtimeEventViewById, runtimeEventViewsForMap } from "@/project/runtimeEventState";
 import { fieldGuidesOn, objectiveTargetViews } from "@/player/objectiveTarget";
 import { objectiveArrowAim, objectiveRoute, type ObjectiveRoute } from "@/player/objectiveRoute";
@@ -1045,6 +1046,15 @@ export function syncExamineMarkers(scene: PlaySceneContext, now: number): void {
   const map = scene.map;
   if (!map || !scene.session || !scene.add) return;
   let state = examineMarkerStates.get(scene);
+  // GBA 에메랄드 몬스터 수집 스타일은 NPC·사물 머리 위에 모바일 RPG 식 노란 ▼ 표식을 띄우지 않는다.
+  if (isEmeraldMonsterStyle(store.getCurrent())) {
+    if (state) {
+      for (const m of state.markers.values()) m.destroy();
+      state.markers.clear();
+      state.want.clear();
+    }
+    return;
+  }
   if (!state || state.mapId !== map.id) {
     for (const m of state?.markers.values() ?? []) m.destroy();
     state = { mapId: map.id, markers: new Map(), nextCheck: 0, want: new Map() };

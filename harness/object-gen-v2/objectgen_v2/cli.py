@@ -8,9 +8,9 @@ import os
 import sys
 from pathlib import Path
 
-from .craft_sheet import build_house_craft_sheet
+from .craft_sheet import build_house_craft_sheet, build_pokemon_craft_sheet
 from .pack import build_store_pack
-from .palette import URBAN_SCALE_CLASSES, load_palette, verify_sprite
+from .palette import CRAFT_SPINES, URBAN_SCALE_CLASSES, load_palette, verify_sprite
 from .sheet import build_contact_sheets, build_gallery_html
 from .style_sheet import build_chipset_style_sheet
 from .terrain import (
@@ -100,7 +100,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     rows = []
     max_dl = args.max_oklab_dl if args.max_oklab_dl is not None else (20.0 if args.terrain else None)
     max_adj = args.max_adj_dl if args.max_adj_dl is not None else (3.2 if args.terrain else None)
-    forbid_bldg = bool(args.forbid_building_footprint and not args.allow_large_prop)
+    forbid_bldg = bool(args.forbid_building_footprint and not args.allow_large_prop and args.craft_spine != "gba-pokemon")
     for p in pngs:
         rep = verify_sprite(
             p,
@@ -111,13 +111,19 @@ def cmd_verify(args: argparse.Namespace) -> int:
             urban_class=args.urban_class,
             check_craft=args.check_craft,
             forbid_building_footprint=forbid_bldg,
+            craft_spine=args.craft_spine,
         )
         rows.append(rep)
         status = "PASS" if rep.ok else "FAIL"
         if not rep.ok:
             failed += 1
         err_s = f" | {'; '.join(rep.errors)}" if rep.errors else ""
-        craft_s = f" dk={rep.dark_outline_ratio:.2f} fl={rep.flat_rect_ratio:.2f}" if args.check_craft else ""
+        if args.check_craft and args.craft_spine == "gba-pokemon":
+            craft_s = f" dk={rep.dark_outline_ratio:.2f} fl={rep.flat_rect_ratio:.2f} hk={rep.high_key_ratio:.2f} dc={rep.dark_crevice_ratio:.2f}"
+        elif args.check_craft:
+            craft_s = f" dk={rep.dark_outline_ratio:.2f} fl={rep.flat_rect_ratio:.2f}"
+        else:
+            craft_s = ""
         print(
             f"[{status}] {p.name:36s} {rep.width:3d}x{rep.height:<3d} "
             f"colors={rep.unique_colors:2d} dL={rep.oklab_dl_span:4.1f} adj={rep.adj_oklab_dl:4.2f} "
@@ -354,8 +360,13 @@ def cmd_terrain(args: argparse.Namespace) -> int:
 def cmd_build_craft_sheet(args: argparse.Namespace) -> int:
     root = _pkg_root()
     refs_dir = Path(args.refs_dir) if args.refs_dir else (root / "references")
-    out_path = Path(args.out) if args.out else (refs_dir / "guides" / "house-craft-sheet.png")
     hero = Path(args.hero) if args.hero else (refs_dir / "guides" / "hero-scale-24x32.png")
+    if args.craft_spine == "gba-pokemon":
+        out_path = Path(args.out) if args.out else (refs_dir / "guides" / "pokemon-craft-sheet.png")
+        written = build_pokemon_craft_sheet(refs_dir, out_path, hero_sprite=hero if hero.is_file() else None)
+        print(f"Wrote GBA/DS Pokemon Craft Sheet -> {written}")
+        return 0
+    out_path = Path(args.out) if args.out else (refs_dir / "guides" / "house-craft-sheet.png")
     written = build_house_craft_sheet(refs_dir, out_path, hero_sprite=hero if hero.is_file() else None)
     print(f"Wrote global House Craft Sheet -> {written}")
     return 0
@@ -379,7 +390,7 @@ def cmd_chipset_sheet(args: argparse.Namespace) -> int:
         print("No anchor PNGs provided for chipset-sheet", file=sys.stderr)
         return 1
 
-    if not args.allow_large_prop:
+    if not args.allow_large_prop and getattr(args, "craft_spine", "oprn-beodeul") != "gba-pokemon":
         for sp in sprites:
             with Image.open(sp) as im:
                 iw, ih = im.size
@@ -443,8 +454,9 @@ def cmd_init_task(args: argparse.Namespace) -> int:
         print("At least one item is required via --items id:WxH[:label]", file=sys.stderr)
         return 1
 
-    # v5 Non-Building Guard
-    if not args.allow_large_prop:
+    craft_spine = getattr(args, "craft_spine", "oprn-beodeul")
+    # v5 Non-Building Guard (gba-pokemon spine allows Pokémon town buildings/centers/gyms natively)
+    if not args.allow_large_prop and craft_spine != "gba-pokemon":
         for it in items:
             if int(it["width"]) >= 64 and int(it["height"]) >= 80:
                 print(
@@ -483,9 +495,13 @@ def cmd_init_task(args: argparse.Namespace) -> int:
         return 1
 
     palette_p = Path(args.palette) if args.palette else _resolve_chipset_palette(args.chipset)
+    if palette_p is None and craft_spine == "gba-pokemon":
+        cand_pkmn = root / "palettes" / "gba-pokemon.json"
+        if cand_pkmn.is_file():
+            palette_p = cand_pkmn
     if args.phase == 0:
-        palette_mode = "free-palette"
-        palette_ref = None
+        palette_mode = "palette-guided" if palette_p is not None and palette_p.is_file() else "free-palette"
+        palette_ref = str(palette_p) if palette_p is not None and palette_p.is_file() else None
     else:
         if palette_p is None or not palette_p.is_file():
             print(
@@ -498,14 +514,16 @@ def cmd_init_task(args: argparse.Namespace) -> int:
         palette_ref = str(palette_p)
 
     view34_p = root.parent.parent / "harness-data" / "object-gate" / "view34-pairs.png"
-    house_craft_p = root / "references" / "guides" / "house-craft-sheet.png"
+    craft_sheet_name = "pokemon-craft-sheet.png" if craft_spine == "gba-pokemon" else "house-craft-sheet.png"
+    house_craft_p = root / "references" / "guides" / craft_sheet_name
 
     brief = {
         "schema": "oprn-object-gen-v5-task/1",
         "chipset": args.chipset,
+        "craftSpine": craft_spine,
         "phase": args.phase,
-        "model": "gemini-4-carbon (thought_level: medium)",
-        "nonBuildingOnly": True,
+        "model": "gpt-6.3-astra (reasoningEffort: medium)" if craft_spine == "gba-pokemon" else "gemini-4-carbon (thought_level: medium)",
+        "nonBuildingOnly": craft_spine != "gba-pokemon",
         "paletteMode": palette_mode,
         "palette": palette_ref,
         "contextBudgetUnits": budget_units,
@@ -562,7 +580,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("--chipset", help="Resolve chipset palette automatically from chipsets/<id>/palette.json or palettes/<id>.json")
     p_ver.add_argument("--free-palette", action="store_true", help="Phase 0 free-color seed mode (skip palette allowlist, enforce av=0 & no #000000)")
     p_ver.add_argument("--no-pure-black", action="store_true", help="Fail if any #000000 pixel is present")
-    p_ver.add_argument("--check-craft", action="store_true", help="Enable v5 OPRN craft gates (sel-out dark_outline_ratio & anti-fillRect flat_rect_ratio)")
+    p_ver.add_argument("--check-craft", action="store_true", help="Enable v5 craft gates (sel-out, anti-fillRect, and craft-spine checks)")
+    p_ver.add_argument("--craft-spine", choices=CRAFT_SPINES, default="oprn-beodeul", help="Art craft spine: oprn-beodeul (default) or gba-pokemon (high-key cel)")
     p_ver.add_argument("--forbid-building-footprint", action="store_true", help="Reject >=64x80 building-sized footprints (buildings must use building-gen)")
     p_ver.add_argument("--allow-large-prop", action="store_true", help="Allow >=64x80 non-building landmark props when --forbid-building-footprint is set")
     p_ver.add_argument("--terrain", action="store_true", help="Apply walkable terrain low-contrast defaults (max_oklab_dl=20, max_adj_dl=3.2, no pure black)")
@@ -611,30 +630,33 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--force", action="store_true")
     p_init.set_defaults(func=cmd_init_batch)
 
-    p_craft = sub.add_parser("build-craft-sheet", help="Build global OPRN House Craft Sheet PNG (v5 · IMG 2/3)")
+    p_craft = sub.add_parser("build-craft-sheet", help="Build Craft Spine Sheet PNG (v5 · IMG 2/3)")
+    p_craft.add_argument("--craft-spine", choices=CRAFT_SPINES, default="oprn-beodeul", help="Craft spine to build: oprn-beodeul or gba-pokemon")
     p_craft.add_argument("--refs-dir", help="References directory (default: package references/)")
-    p_craft.add_argument("--out", help="Output PNG path (default: references/guides/house-craft-sheet.png)")
+    p_craft.add_argument("--out", help="Output PNG path (default: references/guides/{house,pokemon}-craft-sheet.png)")
     p_craft.add_argument("--hero", help="Optional 24x32 hero sprite PNG for scale anchor")
     p_craft.set_defaults(func=cmd_build_craft_sheet)
 
     p_cs = sub.add_parser("chipset-sheet", help="Build per-chipset Style Sheet PNG (v5 · IMG 3/3) + optional extracted palette")
-    p_cs.add_argument("chipset", help="Chipset id (e.g. modern_city, cyberpunk_city, desert_east)")
-    p_cs.add_argument("sprites", nargs="+", help="4-6 gold anchor PNGs or directories of non-building anchors")
+    p_cs.add_argument("chipset", help="Chipset id (e.g. modern_city, cyberpunk_city, desert_east, scarloxy_pkmn)")
+    p_cs.add_argument("sprites", nargs="+", help="4-6 gold anchor PNGs or directories of anchors")
     p_cs.add_argument("--out-dir", help="Output directory (default: chipsets/<chipset>/)")
     p_cs.add_argument("--palette", help="Existing palette JSON to bind (or merge when --extract-palette is set)")
     p_cs.add_argument("--extract-palette", action="store_true", help="Extract chipsets/<id>/palette.json from these Phase 0 seed anchors")
     p_cs.add_argument("--title", help="Optional sheet header title")
     p_cs.add_argument("--no-copy-anchors", action="store_true", help="Do not copy anchor PNGs into chipsets/<id>/anchors/")
     p_cs.add_argument("--allow-large-prop", action="store_true", help="Allow >=64x80 non-building landmark anchors")
+    p_cs.add_argument("--craft-spine", choices=CRAFT_SPINES, default="oprn-beodeul", help="Craft spine: oprn-beodeul or gba-pokemon")
     p_cs.set_defaults(func=cmd_chipset_sheet)
 
     p_task = sub.add_parser("init-task", help="Scaffold a v5 1-shot worker folder with 3-image Reference Pack & context hard-cap")
     p_task.add_argument("dir", help="Worker task directory to create")
-    p_task.add_argument("--chipset", required=True, help="Target chipset id (e.g. cyberpunk_city, desert_east)")
+    p_task.add_argument("--chipset", required=True, help="Target chipset id (e.g. cyberpunk_city, desert_east, scarloxy_pkmn)")
     p_task.add_argument("--items", nargs="+", required=True, help="Items as id:WxH[:label] (max 4 standard or 2 large)")
-    p_task.add_argument("--phase", type=int, choices=(0, 1), default=1, help="0=free-color seed, 1=chipset style-sheet locked")
+    p_task.add_argument("--phase", type=int, choices=(0, 1), default=1, help="0=seed, 1=chipset style-sheet locked")
     p_task.add_argument("--palette", help="Optional explicit palette JSON override")
     p_task.add_argument("--allow-large-prop", action="store_true", help="Allow >=64x80 non-building landmarks")
+    p_task.add_argument("--craft-spine", choices=CRAFT_SPINES, default="oprn-beodeul", help="Craft spine: oprn-beodeul (default) or gba-pokemon (high-key cel)")
     p_task.add_argument("--force", action="store_true")
     p_task.set_defaults(func=cmd_init_task)
 

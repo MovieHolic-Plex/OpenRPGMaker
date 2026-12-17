@@ -86,89 +86,137 @@
   image-rendering: pixelated;
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy, .battle-actor-group .battle-actor)::before {
-  background: var(--emerald-base);
-  border: 4px solid var(--emerald-base-rim);
-  border-radius: 50%;
-  box-shadow: inset 0 4px var(--emerald-base-light);
+  background: var(--emerald-pad-enemy) center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  image-rendering: pixelated;
   width: 192px;
   height: 40px;
   bottom: -12px;
 }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-actor-group .battle-actor::before { width: 208px; height: 40px; bottom: -8px; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-actor-group .battle-actor::before {
+  background-image: var(--emerald-pad-player);
+  width: 208px;
+  height: 40px;
+  bottom: -8px;
+}
 /* 받침 위치는 소개 장면(emeraldTrainerIntro.css 의 ::before/::after)과 같은 좌표다 — 어긋나면 「가라!」 순간 두 타원이 겹쳐 보이고
    아래쪽이 대사 창에 잘린다(VQA R9-1). 한쪽을 옮기면 다른 쪽도 같이. */
 /* 피격 번쩍임·hit 포즈 밝기는 노드(filter)가 아니라 그림에만 건다. 노드에 brightness 를 걸면 ::before 받침 타원까지 흰 덩어리로 날아간다
-   (관장 브램보어 전투 21b 프레임, VQA R7-3) — 받침은 몬스터 크기·피격 상태와 무관하게 늘 같은 지형색 타원이어야 한다. */
+   (관장 브램보어 전투 21b 프레임, VQA R7-3) — 받침은 몬스터 크기·피격 상태와 무관하게 늘 같은 지형색 도트 발판이어야 한다. */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy, .battle-actor-group .battle-actor).battle-targeted { animation: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-enemy[data-battle-pose="hit"] { filter: none; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy, .battle-actor-group .battle-actor).battle-targeted :is(.battle-monster-image, .battle-monster-authored-back) { animation: oprn-target-flash 0.2s ease-out 2; }
-/* 지형 배경(emeraldBattleTerrain → data-emerald-terrain). 그림은 코드 도트 240×120(scripts/content/emerald/draw-battle-backgrounds.py),
-   발판은 같은 팔레트의 CSS 타원. 사막 마을에서도 늘 연두 바닥이던 결함(2026-10-07 사용자 지적). */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-field { background: var(--emerald-battle-bg) 0 0 / 480px 240px no-repeat, #e8f0d8; image-rendering: pixelated; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/grass.png"); --emerald-base: #a8d880; --emerald-base-rim: #78b058; --emerald-base-light: #c8e8a0; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="grass"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/grass.png"); --emerald-base: #a8d880; --emerald-base-rim: #78b058; --emerald-base-light: #c8e8a0; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="sand"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/sand.png"); --emerald-base: #e8c890; --emerald-base-rim: #c09858; --emerald-base-light: #f8e0b0; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="snow"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/snow.png"); --emerald-base: #e0ecf4; --emerald-base-rim: #a8bcd8; --emerald-base-light: #ffffff; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="water"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/water.png"); --emerald-base: #90c8f0; --emerald-base-rim: #5090c8; --emerald-base-light: #c8ecf8; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="cave"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/cave.png"); --emerald-base: #988068; --emerald-base-rim: #6c5440; --emerald-base-light: #b09880; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="indoor"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/indoor.png"); --emerald-base: #d0c8b8; --emerald-base-rim: #a09080; --emerald-base-light: #e8e0d0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy, .battle-actor-group .battle-actor).battle-targeted :is(.battle-monster-image, .battle-monster-authored-back, .battle-enemy-image) {
+  animation: oprn-emerald-hit-blink 0.34s steps(1, end) 1;
+}
+@keyframes oprn-emerald-hit-blink {
+  0% { opacity: 1; filter: brightness(2.4) saturate(0.2); }
+  16% { opacity: 0.08; filter: none; }
+  32% { opacity: 1; filter: brightness(2.0); }
+  48% { opacity: 0.08; filter: none; }
+  64% { opacity: 1; filter: brightness(1.5); }
+  80% { opacity: 0.15; filter: none; }
+  100% { opacity: 1; filter: none; }
+}
+/* 지형 배경(emeraldBattleTerrain → data-emerald-terrain). 장소별 실제 도트 전투 배경과 같은 팔레트의 네이티브 1:1 GBA 도트 발판. */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-field { background: var(--emerald-battle-bg) center bottom / cover no-repeat, #e8f0d8; image-rendering: pixelated; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/grass.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/grass-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/grass-player.png"); --emerald-base: #98cc74; --emerald-base-rim: #5c8a48; --emerald-base-light: #c8e8a0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="grass"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/grass.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/grass-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/grass-player.png"); --emerald-base: #98cc74; --emerald-base-rim: #5c8a48; --emerald-base-light: #c8e8a0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="forest"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/forest.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/forest-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/forest-player.png"); --emerald-base: #88b868; --emerald-base-rim: #446e3c; --emerald-base-light: #b8dc94; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="sand"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/sand.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/sand-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/sand-player.png"); --emerald-base: #ecd098; --emerald-base-rim: #b89054; --emerald-base-light: #f8e8c0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="beach"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/beach.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/beach-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/beach-player.png"); --emerald-base: #f6d68c; --emerald-base-rim: #5ec6f8; --emerald-base-light: #fff2c6; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="snow"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/snow.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/snow-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/snow-player.png"); --emerald-base: #e0ecf4; --emerald-base-rim: #a8bcd8; --emerald-base-light: #ffffff; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="water"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/water.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/water-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/water-player.png"); --emerald-base: #90c8f0; --emerald-base-rim: #5090c8; --emerald-base-light: #c8ecf8; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="cave"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/cave.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/cave-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/cave-player.png"); --emerald-base: #6c7688; --emerald-base-rim: #3e4658; --emerald-base-light: #96a2b6; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="shrine"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/shrine.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/shrine-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/shrine-player.png"); --emerald-base: #b8c2d8; --emerald-base-rim: #626c88; --emerald-base-light: #e2e8f8; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="indoor"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/indoor.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/indoor-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/indoor-player.png"); --emerald-base: #cfd8dc; --emerald-base-rim: #788894; --emerald-base-light: #edf2f4; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="city"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/city.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/city-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/city-player.png"); --emerald-base: #e2e8f4; --emerald-base-rim: #66748e; --emerald-base-light: #fcf8ec; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="gym_grass"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/gym_grass.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/gym_grass-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/gym_grass-player.png"); --emerald-base: #d0f4ee; --emerald-base-rim: #308c74; --emerald-base-light: #eefcf9; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="volcano"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/volcano.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/volcano-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/volcano-player.png"); --emerald-base: #faa84e; --emerald-base-rim: #84361c; --emerald-base-light: #fcd07e; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="autumn"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/autumn.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/autumn-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/autumn-player.png"); --emerald-base: #eeead6; --emerald-base-rim: #be7e28; --emerald-base-light: #faf8ec; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="swamp"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/swamp.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/swamp-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/swamp-player.png"); --emerald-base: #a6e4da; --emerald-base-rim: #387a72; --emerald-base-light: #d0f4ee; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="sunset"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/sunset.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/sunset-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/sunset-player.png"); --emerald-base: #fcd07e; --emerald-base-rim: #bc5426; --emerald-base-light: #feecba; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-emerald-terrain="league"] { --emerald-battle-bg: url("/assets/emerald-monster/battle/league.png"); --emerald-pad-enemy: url("/assets/emerald-monster/battle/pads/league-enemy.png"); --emerald-pad-player: url("/assets/emerald-monster/battle/pads/league-player.png"); --emerald-base: #e0dcf6; --emerald-base-rim: #be8226; --emerald-base-light: #f4f2fc; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-enemy-list-panel {
-  left: 12px;
-  top: 30px;
+  left: 10px;
+  top: 16px;
   right: auto;
   bottom: auto;
-  width: 220px;
+  width: 202px;
   padding: 0;
   background: transparent;
   border: 0;
   box-shadow: none;
-  gap: 8px;
+  gap: 6px;
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party {
   left: auto;
   top: auto;
-  right: 12px;
-  bottom: 84px;
-  width: 224px;
+  right: 10px;
+  bottom: 88px;
+  width: 210px;
   background: none;
   border: 0;
   padding: 0;
   filter: none;
-  gap: 8px;
+  gap: 6px;
 }
-/* 쓰러진 상대 행(.defeated)은 뺀다 — 이 파일은 층 밖이고 :is 특이도가 (0,7,0)이라, 여기서 display: grid 를 주면 runtime 층의
-   「쓰러진 행 숨김」(19-adversarial-review-3.css)을 이겼다. 트레이너가 다음 몬스터를 낼 때 쓰러진 행이 06 의 opacity .42 로
-   새 상자 옆에 반투명하게 되살아났다(2026-10-20 실측). */
+/* GBA 포켓몬 에메랄드 규격 HP 상자: 컴팩트 비율 + 계단 픽셀 베벨 + 하단 대각 꼬리 레일(::after) + 다크 캡슐 HP 바. */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-row:not(.defeated), .battle-party .battle-actor-status, .battle-party:has(> .battle-actor-status:only-child) .battle-actor-status) {
   display: grid;
   position: relative;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 24px 10px auto;
-  gap: 4px;
-  padding: 8px 12px;
-  border: 4px solid #486050;
-  border-radius: 0;
-  background: #f8f8e8;
+  grid-template-rows: 20px 12px auto;
+  gap: 2px;
+  padding: 5px 10px 6px;
+  border: 3px solid #304440;
+  border-radius: 6px 2px 6px 2px;
+  background: linear-gradient(180deg, #fcfce8 0 65%, #f0f0d8 65% 100%);
   clip-path: none;
-  box-shadow: 4px 4px #90a080;
+  box-shadow: inset 0 2px 0 #ffffff, inset 0 -2px 0 #d8dcc0, 3px 3px 0 rgba(36, 52, 48, 0.45);
   min-height: 0;
   filter: none;
+  overflow: visible;
+}
+/* 에메랄드 시그니처: 상대 상자 아래 오른쪽 뾰족 꼬리 / 내 상자 아래 왼쪽 뾰족 꼬리 레일 */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-enemy-list-row:not(.defeated)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: -3px;
+  right: -12px;
+  bottom: -6px;
+  height: 4px;
+  background: #304440;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: -12px;
+  right: -3px;
+  bottom: -6px;
+  height: 4px;
+  background: #304440;
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-row, .battle-party .battle-actor-status)::before { content: none; display: none; }
-/* 쓰러지는 동안(pkmn-battler-faint 0.55s)에는 상대 HP 상자도 같이 남는다 — 그림만 가라앉고 상자가 먼저 사라지면 어느 쪽이 쓰러졌는지 읽히지 않는다(VQA R10-1).
-   쓰러진 행·빈 패널은 애니메이션이 끝나면 visibility:hidden 으로 닫히고 forwards 로 거기 머문다(다시 켜지지 않는다).
-   행은 다음 몬스터 상자 옆에서 되살아나지 않도록 끝에서 자리까지 접는다(max-height 0). */
+/* 쓰러지는 동안(pkmn-battler-faint 0.55s)에는 상대 HP 상자도 같이 남는다. */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-enemy-list-row.defeated {
   display: grid;
   position: relative;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 24px 10px auto;
-  gap: 4px;
-  padding: 8px 12px;
-  border: 4px solid #486050;
-  border-radius: 0;
-  background: #f8f8e8;
-  box-shadow: 4px 4px #90a080;
+  grid-template-rows: 20px 12px auto;
+  gap: 2px;
+  padding: 5px 10px 6px;
+  border: 3px solid #304440;
+  border-radius: 6px 2px 6px 2px;
+  background: #f8f8e4;
+  box-shadow: 3px 3px 0 rgba(36, 52, 48, 0.45);
   opacity: 1;
   overflow: hidden;
   animation: pkmn-enemy-row-linger 0.6s linear forwards;
@@ -198,34 +246,110 @@
   visibility: visible;
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-name, .battle-party .battle-actor-name, .battle-party:has(> .battle-actor-status:only-child) .battle-actor-name) {
-  font: 18px/24px var(--runtime-pixel-font);
-  color: #384840;
-  text-shadow: none;
+  font: 16px/20px var(--runtime-pixel-font);
+  color: #283834;
+  text-shadow: 1px 1px #dcdcc4;
   white-space: nowrap;
   grid-area: 1 / 1;
 }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-level, .battle-actor-level) { font-size: 18px; line-height: 24px; color: #384840; flex: none; margin-left: auto; padding-left: 8px; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-level, .battle-actor-level) { font-size: 15px; line-height: 20px; color: #283834; text-shadow: 1px 1px #dcdcc4; flex: none; margin-left: auto; padding-left: 6px; }
 /* 긴 이름·별명은 「…」로 줄고 Lv 는 항상 남는다(D21). 이름 글자만 줄어드는 칸이라 Lv 가 상자 밖으로 밀리지 않는다. */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-name, .battle-party .battle-actor-name) { display: flex; align-items: baseline; min-width: 0; overflow: hidden; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-name-text { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-actor-level { display: inline-flex; gap: 0; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-actor-level > * { margin: 0; padding: 0; font: inherit; color: inherit; background: none; border: 0; }
+/* GBA 포켓몬 에메랄드 다크 캡슐 HP 게이지: 어두운 청록 슬롯 안에 주황 HP 뱃지 + 2톤 광택 체력바 */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-bar, .battle-party .battle-stat-bar-hp, .battle-party:has(> .battle-actor-status:only-child) .battle-stat-bar-hp) {
-  width: 128px;
-  height: 10px;
+  width: 118px;
+  height: 12px;
   margin: 0;
-  border: 2px solid #586058;
-  border-radius: 0;
-  background: #f8f8e8;
+  border: 2px solid #304440;
+  border-radius: 0 3px 3px 0;
+  background: #485850;
+  box-shadow: -30px 0 0 0 #304440, inset 0 1px 0 rgba(0, 0, 0, 0.35);
   justify-self: end;
   grid-area: 2 / 1;
   box-sizing: border-box;
   overflow: visible;
 }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp::after { content: "HP"; font: 18px/20px var(--runtime-pixel-font); right: calc(100% + 8px); top: -4px; color: #d8a020; text-shadow: none; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp::before { background: #48b888; border-radius: 0; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp[data-hp-state="mid"]::before { background: #e8c040; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp[data-hp-state="low"]::before { background: #e85848; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp::after {
+  content: "HP";
+  font: 10px/10px var(--runtime-pixel-font);
+  right: calc(100% + 5px);
+  top: -1px;
+  color: #f8b838;
+  text-shadow: 1px 1px #1c2824;
+  letter-spacing: 0.04em;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp::before {
+  background: linear-gradient(180deg, #70e8a4 0 40%, #38b874 40% 100%);
+  border-radius: 0;
+  transition: width 320ms steps(12, end);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp[data-hp-state="mid"]::before {
+  background: linear-gradient(180deg, #ffe060 0 40%, #d89820 40% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp[data-hp-state="low"]::before {
+  background: linear-gradient(180deg, #ff7868 0 40%, #c83830 40% 100%);
+  animation: pkmn-hp-low-pulse 0.75s steps(2, end) infinite;
+}
+@keyframes pkmn-hp-low-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.32); }
+}
+/* 야생 조우 포획 완료(도감 등록) 몬스터볼 마크 — 에메랄드/파이어레드 규격 10×10 픽셀 볼 */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-caught-orb {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  align-self: center;
+  border-radius: 50%;
+  border: 2px solid #384840;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #e04838 0 44%, #384840 44% 56%, #f8f8f0 56% 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+/* 트레이너·아군 6-볼 파티 스트립 — 전투 중 남은 마리 수·상태이상을 한눈에 표시 */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-balls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 12px;
+  padding: 0 6px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-enemy-balls {
+  justify-content: flex-start;
+  margin-top: -4px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-player-balls {
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #384840;
+  box-sizing: border-box;
+  background: #d0d8c8;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="alive"] {
+  background: linear-gradient(180deg, #e04838 0 46%, #384840 46% 58%, #f8f8f0 58% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="status"] {
+  background: linear-gradient(180deg, #e0a828 0 46%, #384840 46% 58%, #f8f8e0 58% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="fainted"] {
+  background: linear-gradient(180deg, #788078 0 46%, #384840 46% 58%, #a8b0a8 58% 100%);
+  opacity: 0.78;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="empty"] {
+  border-color: #889888;
+  background: rgba(248, 248, 232, 0.45);
+}
 /* 상태 배지: HP 상자 안 셋째 줄 왼쪽(HP 막대·「HP」 글자 줄 밑 — 둘째 줄에 두면 「HP」 라벨을 가린다, R5-3). 내 몬스터 상자는 셋째 줄 오른쪽이 HP 숫자라 서로 비켜 선다. 스프라이트에 붙은 배지는 숨긴다. */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-actor-group .battle-actor, .battle-enemy) > .battle-status-icons { display: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-row, .battle-party .battle-actor-status) > .battle-status-icons { grid-area: 3 / 1; justify-self: start; align-self: center; display: flex; gap: 2px; position: static; margin: 0; z-index: 1; }
@@ -236,40 +360,42 @@
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-enemy-list-row > .battle-status-icons[data-has-stages="true"] { grid-row: 3; flex-wrap: wrap; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status > .battle-status-icons[data-has-stages="true"] { grid-row: 4; flex-wrap: wrap; row-gap: 4px; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status:has(> .battle-status-icons[data-has-stages="true"]) { grid-template-rows: 24px 10px auto auto; }
-/* 내 몬스터 상자 EXP 바: 상자 맨 아래 가는 줄(3세대). 승리 결과 단계에서 보상만큼 차오른다(syncExpBar). */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status:has(> .battle-actor-exp) { grid-template-rows: 24px 10px auto 8px; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status:has(> .battle-actor-exp):has(> .battle-status-icons[data-has-stages="true"]) { grid-template-rows: 24px 10px auto auto 8px; }
+/* 내 몬스터 상자 EXP 바: 상자 맨 아래 가는 줄(3세대). 왼쪽 EXP 픽셀 라벨 포함. */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status:has(> .battle-actor-exp) { grid-template-rows: 20px 12px 15px 10px; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status:has(> .battle-actor-exp):has(> .battle-status-icons[data-has-stages="true"]) { grid-template-rows: 20px 12px 15px auto 10px; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-status:has(> .battle-status-icons[data-has-stages="true"]) .battle-actor-exp { grid-area: 5 / 1; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-exp { grid-area: 4 / 1; align-self: end; position: relative; height: 6px; box-sizing: border-box; background: #384840; border: 1px solid #384840; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-exp-fill { display: block; height: 100%; width: var(--battle-exp, 0%); background: #40a8e8; transition: width 1.2s linear; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-exp { grid-area: 4 / 1; align-self: end; position: relative; height: 5px; margin-left: 28px; box-sizing: border-box; background: #304440; border: 1px solid #304440; overflow: visible; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-exp::before { content: "EXP"; position: absolute; right: calc(100% + 4px); top: -3px; width: max-content; white-space: nowrap; font: 10px/10px var(--runtime-pixel-font); color: #d89018; text-shadow: none; letter-spacing: 0.02em; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-exp-fill { display: block; height: 100%; width: var(--battle-exp, 0%); background: linear-gradient(180deg, #88e0ff 0 45%, #38a8f0 45% 100%); transition: width 1.1s linear; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-exp[data-exp-reset="true"] .battle-actor-exp-fill { transition: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-vitals { grid-area: 3 / 1; padding: 0; justify-content: flex-end; gap: 4px; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-hp { font: 18px/20px var(--runtime-pixel-font); color: #384840; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party .battle-actor-hp { font: 14px/15px var(--runtime-pixel-font); color: #283834; text-shadow: 1px 1px #dcdcc4; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-type-badges, .battle-actor-mp, .battle-atb-label, .battle-playback-status, .battle-flow-status, .battle-key-prompts, .battle-command-icon, .battle-command-tag, .battle-command-scroll-cue) { display: none; }
+/* GBA 포켓몬 에메랄드 시그니처 하단 대화창: 금빛 테두리 + 진청록 프레임 + 픽셀 그림자 */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-message-window {
   grid-area: 2 / 1;
-  background: #286878;
-  border: 4px solid #c85048;
+  background: linear-gradient(180deg, #2b5c6e 0%, #224a5c 100%);
+  border: 3px solid #243638;
   border-radius: 0;
-  box-shadow: inset 0 0 0 4px #f8f0c8;
+  box-shadow: inset 0 0 0 3px #d8a448, inset 0 0 0 5px #f8f0d8, inset 0 0 0 7px #1e3e4c;
   margin: 0;
-  padding: 12px 20px;
+  padding: 12px 18px;
   width: auto;
   min-width: 0;
   display: grid;
   align-content: center;
 }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-message-line { color: #f8f8e8; font: 18px/24px var(--runtime-pixel-font); text-shadow: 2px 2px #284050; white-space: pre-line; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-message-line { color: #fcfce8; font: 17px/22px var(--runtime-pixel-font); text-shadow: 2px 2px #1a3442; white-space: pre-line; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-host { grid-area: 2 / 2; padding: 0; min-height: 0; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-command-panel, .battle-command-panel:has(.battle-pokemon-root)) {
   width: 100%;
   height: 80px;
   min-height: 0;
-  padding: 4px 8px;
-  border: 4px solid #586050;
-  background: #f8f8e8;
+  padding: 5px 8px;
+  border: 3px solid #304448;
+  background: #fcfce8;
   border-radius: 0;
-  box-shadow: inset 0 0 0 2px #fff;
+  box-shadow: inset 0 0 0 3px #8098a0, inset 0 0 0 5px #ffffff;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -283,7 +409,7 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: #384840;
+  color: #283834;
   filter: none;
   display: flex;
   justify-content: flex-start;
@@ -291,38 +417,46 @@
   position: relative;
 }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu .battle-command:is([data-battle-command-cursor="true"], :focus-visible) { background: transparent; box-shadow: none; filter: none; outline: 0; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu .battle-command::before { content: ""; display: block; position: absolute; width: 0; height: 0; border: 6px solid transparent; border-left: 8px solid #384840; left: 2px; top: calc(50% - 6px); visibility: hidden; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu .battle-command::before { content: ""; display: block; position: absolute; width: 0; height: 0; border: 5px solid transparent; border-left: 8px solid #d04038; left: 3px; top: calc(50% - 5px); visibility: hidden; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu .battle-command[data-battle-command-cursor="true"]::before { visibility: visible; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-text { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; width: 100%; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-text strong { font: 18px/24px var(--runtime-pixel-font); color: #384840; text-shadow: none; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-text strong { font: 16px/22px var(--runtime-pixel-font); color: #283834; text-shadow: 1px 1px #dcdcc4; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-text small { font: 18px/20px var(--runtime-pixel-font); color: #586858; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-submenu-header { font-size: 18px; line-height: 20px; color: #384840; }
-/* Submenus use the whole bottom strip; list scroll keeps items/PP/targets reachable. */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:has(.battle-submenu-header, .battle-target-menu) .battle-command-host { grid-column: 1 / -1; z-index: 12; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:has(.battle-submenu-header, .battle-target-menu) .battle-message-window { visibility: hidden; }
+/* Submenus use the whole bottom strip; list scroll keeps items/PP/targets reachable.
+   Only apply when NOT playing an attack sequence — otherwise .battle-submenu-header staying in DOM
+   during sequenceBusy hides .battle-message-window and leaks a blank move box (▶ + PP only). */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:not([data-battle-sequence-busy="true"]):has(.battle-submenu-header, .battle-target-menu) .battle-command-host { grid-column: 1 / -1; z-index: 12; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:not([data-battle-sequence-busy="true"]):has(.battle-submenu-header, .battle-target-menu) .battle-message-window { visibility: hidden; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-submenu-header) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 16px; grid-auto-rows: 24px; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-submenu-header { grid-column: 1 / -1; min-height: 16px; height: 16px; line-height: 16px; padding: 0; margin: 0; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-submenu-header) .battle-command { min-height: 24px; }
 /* 기술 상자(3세대): 왼쪽 2×2 기술 이름 + 오른쪽 정보 상자(PP·타입). 정보 상자는 기술마다 하나씩 DOM 에 있고
    커서가 선 기술 것만 보인다(형제 선택자 — 커서 이동에 JS 가 끼지 않는다). 머리글 「싸운다」는 3세대 화면에 없다. */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 104px; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); /* clip: hidden 이면 아래 줄 기술에 커서가 갈 때 scrollIntoView 가 상자를 밀어 PP 글자 윗줄이 잘렸다 */ overflow: clip; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 124px; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); /* clip: hidden 이면 아래 줄 기술에 커서가 갈 때 scrollIntoView 가 상자를 밀어 PP 글자 윗줄이 잘렸다 */ overflow: clip; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-submenu-header { display: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) .battle-command { min-height: 0; height: 100%; align-items: center; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command-text { justify-content: flex-start; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command-text small { display: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command[data-battle-command-inert="true"] .battle-command-text strong { color: #98a090; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-info { display: grid; visibility: hidden; grid-column: 3; grid-row: 1 / 3; align-content: start; justify-items: start; grid-auto-rows: min-content; gap: 1px; margin: 0 -8px -4px 0; padding: 0 8px 26px; border-left: 4px solid #586050; box-sizing: border-box; font: 16px/18px var(--runtime-pixel-font); color: #384840; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-empty { display: flex; align-items: center; padding: 0 0 0 16px; font: 18px/24px var(--runtime-pixel-font); color: #9ca89c; user-select: none; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-info { display: grid; visibility: hidden; grid-column: 3; grid-row: 1 / 3; align-content: start; justify-items: start; grid-auto-rows: min-content; gap: 1px; margin: 0 -8px -4px 0; padding: 0 4px 18px; border-left: 4px solid #586050; box-sizing: border-box; font: 16px/16px var(--runtime-pixel-font); color: #384840; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command[data-move-slot="1"][data-battle-command-cursor="true"] ~ .battle-move-info[data-move-slot="1"],
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command[data-move-slot="2"][data-battle-command-cursor="true"] ~ .battle-move-info[data-move-slot="2"],
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command[data-move-slot="3"][data-battle-command-cursor="true"] ~ .battle-move-info[data-move-slot="3"],
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command[data-move-slot="4"][data-battle-command-cursor="true"] ~ .battle-move-info[data-move-slot="4"] { visibility: visible; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) .battle-command[data-testid="actor-command-back"] { grid-column: 3; grid-row: 2; justify-self: end; align-self: end; width: auto; height: 20px; min-height: 0; margin-bottom: -2px; padding: 0 4px 0 16px; z-index: 1; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command[data-testid="actor-command-back"] strong { font: 18px/20px var(--runtime-pixel-font); color: #586858; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) .battle-command[data-testid="actor-command-back"] { grid-column: 3; grid-row: 2; justify-self: end; align-self: end; width: auto; height: 18px; min-height: 0; margin-bottom: -2px; padding: 0 2px 0 14px; z-index: 1; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command[data-testid="actor-command-back"] strong { font: 14px/16px var(--runtime-pixel-font); color: #586858; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-info > * { text-shadow: none; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp { font: 16px/18px var(--runtime-pixel-font); color: #384840; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp { font: 15px/15px var(--runtime-pixel-font); color: #384840; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp[data-pp-state="low"] { color: #c88820; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp[data-pp-state="empty"] { color: #c85048; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type { display: inline-block; min-width: 48px; padding: 0 6px; box-sizing: border-box; text-align: center; font: 16px/16px var(--runtime-pixel-font); color: #fff; text-shadow: 1px 1px #384840; background: #686868; border: 2px solid #384840; border-radius: 0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type { display: inline-block; min-width: 44px; padding: 0 5px; box-sizing: border-box; text-align: center; font: 13px/14px var(--runtime-pixel-font); color: #fff; text-shadow: 1px 1px #384840; background: #686868; border: 2px solid #384840; border-radius: 0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff { display: inline-block; font: 12px/13px var(--runtime-pixel-font); letter-spacing: -0.02em; color: #586858; white-space: nowrap; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="super"] { color: #c83828; font-weight: 700; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="resist"] { color: #3870b8; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="immune"] { color: #787878; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="status"] { color: #685898; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-reason { font: 16px/18px var(--runtime-pixel-font); color: #c85048; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type[data-skill-type="normal"] { background: #a8a878; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type[data-skill-type="fire"] { background: #f08030; }
@@ -344,8 +478,8 @@
    두 문장이 네 줄 — 가운데 정렬로 창 위아래로 넘쳐 몬스터 위에 겹쳤고, 빈 오른쪽엔 「싸운다」 커서 ▶ 만 떠 있었다(2026-10-06 여정 캡처·기하 탐침).
    넘칠 때는 safe 정렬로 첫 줄이 창 위로 나가지 않는다. 명령 창은 visibility 가 아니라 opacity 로 숨긴다 — 커서 ::before 가
    visibility: visible 을 따로 걸어 숨긴 창 위로 ▶ 가 남았다. */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"] .battle-message-window { grid-column: 1 / -1; align-content: safe center; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"]:not(:has(.battle-submenu-header, .battle-target-menu)) .battle-command-host { opacity: 0; pointer-events: none; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"] .battle-message-window { grid-column: 1 / -1; align-content: safe center; visibility: visible; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"] .battle-command-host { opacity: 0; pointer-events: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-result-panel {
   inset: auto 12px 12px;
   width: auto;
@@ -387,10 +521,10 @@
   display: grid;
   grid-template-rows: none;
   align-content: center;
-  padding: 12px 20px;
-  background: #286878;
-  border: 4px solid #c85048;
-  box-shadow: inset 0 0 0 4px #f8f0c8;
+  padding: 12px 18px;
+  background: #285668;
+  border: 4px solid #384e4a;
+  box-shadow: inset 0 0 0 3px #f4ecd0;
   box-sizing: border-box;
   color: #f8f8e8;
 }
@@ -446,6 +580,14 @@
   transform: none;
   text-shadow: none;
   overflow: hidden;
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-menu-scale] {
+  left: var(--emerald-menu-offset-x, 0px);
+  top: var(--emerald-menu-offset-y, 0px);
+  right: auto;
+  bottom: auto;
+  transform: scale(var(--emerald-menu-scale, 1));
+  transform-origin: top left;
 }
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"]::before { inset: 0; border: 0; border-radius: 0; box-shadow: none; background: #83bba3; }
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"]::after { display: none; }
@@ -607,35 +749,113 @@
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="campaign-progress"] .status-menu-detail-row { min-height: 28px; }
 /* 아직 못 받은 배지는 흐리게 — 받은 배지(아이콘 있음)가 한눈에 구분된다. */
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"] .campaign-menu-detail [data-badge-acquired="false"] :is(.status-menu-detail-label, .status-menu-detail-value) { opacity: 0.55; }
-/* 보관함(PC): 머리 줄 [◀ 상자 이름 ▶] + 6×5 칸. 칸은 그림만 보이고 이름·레벨은 아래 설명창이 읽어 준다. */
+/* 보관함(PC): GBA 포켓몬 에메랄드 테마 벽지(초원·하늘 픽셀 배경) + 프레임 박스 헤더 + 6×5 격자 + 우측 개체 카드. */
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"]::before {
+  background:
+    repeating-linear-gradient(135deg, #2a4c48 0 6px, #325852 6px 12px);
+}
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-header { display: none; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail { top: 16px; bottom: 76px; grid-template-columns: 1fr 140px; column-gap: 8px; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-title { grid-column: 1 / -1; font-size: 16px; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase { grid-column: 2; grid-row: 2; align-self: stretch; padding: 6px; display: grid; align-content: start; justify-items: center; text-align: center; overflow: hidden; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-frame { width: 64px; height: 64px; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-frame .status-menu-showcase-art { width: 64px; height: 64px; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-description { font-size: 14px; line-height: 18px; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-footer { height: 60px; padding: 2px 12px; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-message { font: 16px/20px var(--runtime-pixel-font); display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-list { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 30px; gap: 2px; align-content: start; overflow: hidden; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row { min-height: 30px; height: 30px; padding: 0; box-sizing: border-box; display: grid; place-items: center; border: 2px solid transparent; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav] { grid-template-columns: 1fr; text-align: center; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] { grid-column: span 4; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] .status-menu-detail-copy { grid-template-columns: max-content max-content; justify-content: center; column-gap: 12px; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] .status-menu-detail-value { grid-column: 2; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell] { border-color: currentColor; background: transparent; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell].selected { border-style: dashed; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell] .status-menu-detail-copy { display: none; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell] .status-menu-detail-face { width: 24px; height: 24px; background-size: contain; background-position: center; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row::before { display: none; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell].selected { background: color-mix(in srgb, currentColor 16%, transparent); }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-value { white-space: pre-line; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail { top: 8px; bottom: 68px; left: 10px; right: 10px; grid-template-columns: 1fr; grid-template-rows: 20px minmax(0, 1fr); column-gap: 8px; row-gap: 4px; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail:has(.status-menu-detail-showcase) { grid-template-columns: 1fr 144px; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-title {
+  grid-column: 1 / -1;
+  font: 15px/20px var(--runtime-pixel-font);
+  color: #fcfce8;
+  text-shadow: 2px 2px #1c3230;
+  padding: 0 4px;
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: stretch;
+  padding: 8px 6px;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #3c6e64 0 24px, #fcfce8 24px 100%);
+  border: 3px solid #243836;
+  box-shadow: inset 0 0 0 2px #f4ecd0, 3px 3px 0 rgba(16, 26, 26, 0.45);
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-frame {
+  width: 76px;
+  height: 76px;
+  margin-top: 22px;
+  margin-bottom: 6px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse 34px 10px at 50% 84%, #88c868 0 92%, #4a8848 93% 100%, transparent 100%), #e8f4dc;
+  border: 2px solid #587868;
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-frame .status-menu-showcase-art { width: 64px; height: 64px; image-rendering: pixelated; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-name { font: 16px/20px var(--runtime-pixel-font); color: #283834; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-value { white-space: pre-line; font: 13px/17px var(--runtime-pixel-font); color: #486058; }
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-showcase .status-menu-showcase-description { display: none; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-empty="true"] { opacity: 0.45; font-size: 0; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-footer {
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 54px;
+  padding: 4px 12px;
+  background: linear-gradient(180deg, #2b5c6e 0%, #224a5c 100%);
+  border: 3px solid #243638;
+  box-shadow: inset 0 0 0 2px #d8a448, inset 0 0 0 4px #f8f0d8;
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-message { font: 15px/20px var(--runtime-pixel-font); color: #fcfce8; text-shadow: 2px 2px #1a3442; display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; }
+/* GBA 초원·하늘 픽셀 테마 벽지가 깔린 6×5 박스 트레이 (6행=헤더1+슬롯5 전부 클리핑 없이 수용) */
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 29px;
+  gap: 3px;
+  padding: 6px;
+  max-height: none;
+  height: 100%;
+  box-sizing: border-box;
+  align-content: center;
+  overflow: hidden;
+  border: 3px solid #243836;
+  box-shadow: inset 0 0 0 2px #f4ecd0, 3px 3px 0 rgba(16, 26, 26, 0.45);
+  background:
+    linear-gradient(180deg, #74c4f4 0 38px, #b4e4ff 38px 72px, #8cd86c 72px 136px, #68b854 136px 100%);
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row { min-height: 29px; height: 29px; padding: 0; box-sizing: border-box; display: grid; place-items: center; border: 2px solid transparent; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav] {
+  grid-template-columns: 1fr;
+  text-align: center;
+  background: #fcf8e4;
+  border: 2px solid #2c4440;
+  box-shadow: inset 0 2px 0 #ffffff, 0 2px 0 rgba(28, 44, 40, 0.35);
+  color: #283834;
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav].selected {
+  background: #fff2a8;
+  border-color: #d04038;
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] { grid-column: span 4; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] .status-menu-detail-copy { grid-template-columns: max-content max-content; justify-content: center; column-gap: 10px; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] .status-menu-detail-label,
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] .status-menu-detail-value { font: 15px/22px var(--runtime-pixel-font); }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-nav="name"] .status-menu-detail-value { grid-column: 2; color: #3c6e64; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell] {
+  border: 2px solid rgba(36, 56, 54, 0.35);
+  background: rgba(252, 252, 240, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell].selected {
+  border: 3px solid #d84038;
+  background: rgba(255, 246, 176, 0.85);
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell] .status-menu-detail-copy { display: none; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell] .status-menu-detail-face { width: 24px; height: 24px; background-size: contain; background-position: center; image-rendering: pixelated; filter: drop-shadow(0 1px 0 rgba(24, 36, 32, 0.45)); }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row::before { display: none; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-empty="true"] { opacity: 0.78; font-size: 0; }
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-empty="true"] > * { display: none; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-empty="true"]::after { content: "·"; font: 18px/18px var(--runtime-pixel-font); }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-empty="true"]::after { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid rgba(40, 62, 58, 0.35); background: linear-gradient(180deg, rgba(224, 96, 88, 0.35) 0 46%, rgba(40, 62, 58, 0.35) 46% 56%, rgba(255, 255, 255, 0.55) 56% 100%); box-sizing: border-box; }
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-cell][data-party-fainted="true"] .status-menu-detail-face { opacity: 0.55; }
-.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-move-source="true"] { outline: 2px dashed currentColor; outline-offset: -5px; }
+.oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="box"] .status-menu-detail-row[data-box-move-source="true"] { outline: 2px dashed #243836; outline-offset: -5px; }
 /* Dialogue box width/height is measured before pagination; two Korean lines page safely. */
 .dialogue-scrim[data-monster-style="emerald"] { display: none; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] {
@@ -653,6 +873,8 @@
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-bottom { top: auto; bottom: 0; height: 80px; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-top { top: 0; bottom: auto; height: 80px; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-center { top: calc(50% - 40px); bottom: auto; height: 80px; transform: none; }
+/* 1280×720 HD 무대에서는 480×320 기준 에메랄드 대사창을 정수 2×(높이 160px)로 통째 확대해 글자·이름표·흉상·선택지를 함께 맞춘다. */
+[data-hires-ui] .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] { zoom: 2; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box:not(.transparent) {
   background: #f8f8e8;
   border: 4px solid #487068;
@@ -675,7 +897,39 @@
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box .dialogue-text-column { height: 100%; padding: 0; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box .body { font: 18px/24px var(--font-pixel-small); color: #384840; text-align: left; text-shadow: none; height: 48px; min-height: 0; max-height: 48px; overflow: hidden; margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box.has-speaker { padding-top: 12px; }
-.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] :is(.speaker-nameplate, .dialogue-face:not(.dialogue-face-bust), .dialogue-log-button) { display: none; }
+/* GBA 포켓몬 대사창: 회색 흐림 페이드인 대신 선명한 먹색으로 즉각 타닥타닥 출력한다. */
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box .body .dialogue-char { animation: none; transition: none; }
+/* 화자 이름표: 대사 상자 윗선에 찰싹 붙는 GBA 픽셀 리본(상단 대사창일 때는 상자 아래선에 붙여 화면 잘림 방지). */
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .speaker-nameplate {
+  display: inline-flex;
+  align-items: center;
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 12px;
+  top: auto;
+  z-index: 4;
+  height: 24px;
+  padding: 0 10px;
+  background: #385a52;
+  color: #f8f8e8;
+  border: 2px solid #243832;
+  border-bottom: 0;
+  box-shadow: inset 0 2px 0 #588878;
+  border-radius: 0;
+  font: 14px/18px var(--font-pixel-small);
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 #1c2c26;
+  white-space: nowrap;
+}
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-top .speaker-nameplate {
+  top: calc(100% + 2px);
+  bottom: auto;
+  border-top: 0;
+  border-bottom: 2px solid #243832;
+}
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box:has(.dialogue-face-bust) .speaker-nameplate { left: 114px; }
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box:has(.dialogue-face-bust[data-bust-large="1"]) .speaker-nameplate { left: 152px; }
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] :is(.dialogue-face:not(.dialogue-face-bust), .dialogue-log-button) { display: none; }
 /* 흉상(changeFace presentation bust)은 보인다 — 상자 위(위쪽 상자면 아래)에 서고, 글은 상자 전체 폭을 그대로 쓴다.
    작은 얼굴·이름표는 3세대 상자처럼 계속 숨긴다(2026-10-21 아스트라 인물 흉상).
    일러스트는 표시 시점에 44x46 도트 격자로 줄여(색 16개·윤곽 1화소, src/player/bustPixelate.ts) 정수 2배로 키운다 —
@@ -729,6 +983,186 @@
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].choices-active .choice-btn.selected { background: #e0e8d0; box-shadow: none; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].choices-active .choice-btn.selected::before { content: ""; width: 0; height: 0; border: 6px solid transparent; border-left: 8px solid #384840; left: 2px; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].choices-active .choice-prompt-row { font: 18px/22px var(--font-pixel-small); color: #384840; border: 0; padding: 4px 0; text-shadow: none; }
+
+/* 포켓몬 스타일 3캡슐 스타터 선택 UI (emeraldStarterSelect.ts) */
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].has-starter-stage > .dialogue-box.choices { display: none; }
+.emerald-starter-stage {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 84px;
+  z-index: 6;
+  display: grid;
+  gap: 8px;
+  pointer-events: auto;
+}
+.emerald-starter-stage .starter-card {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 10px;
+  background: #f8f8e8;
+  border: 4px solid #487068;
+  box-shadow: inset 0 0 0 3px #a8c0a0, 4px 4px 0 rgba(24, 40, 34, 0.45);
+  padding: 10px 12px;
+  color: #30423a;
+}
+.emerald-starter-stage .starter-art-pane {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #e4f2d8 0%, #c8e4b8 100%);
+  border: 2px solid #587868;
+  height: 132px;
+  overflow: hidden;
+}
+.emerald-starter-stage .starter-art-pad {
+  position: absolute;
+  bottom: 10px;
+  width: 96px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(72, 120, 88, 0.28);
+  border: 2px solid rgba(72, 120, 88, 0.45);
+}
+.emerald-starter-stage .starter-art-img {
+  position: relative;
+  z-index: 1;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  animation: starter-hop 0.9s steps(2, end) infinite;
+}
+@keyframes starter-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.emerald-starter-stage .starter-info-pane {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+.emerald-starter-stage .starter-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 2px solid #c8d8be;
+  padding-bottom: 3px;
+}
+.emerald-starter-stage .starter-info-name {
+  font: 700 18px/20px var(--font-pixel-small);
+  color: #243830;
+}
+.emerald-starter-stage .starter-info-badges {
+  display: flex;
+  gap: 4px;
+}
+.emerald-starter-stage .starter-type-pill {
+  padding: 1px 7px;
+  border: 2px solid #2c3c34;
+  color: #fff;
+  font: 12px/14px var(--font-pixel-small);
+  text-shadow: 1px 1px 0 #24342c;
+}
+.emerald-starter-stage .starter-info-stats {
+  display: grid;
+  gap: 3px;
+}
+.emerald-starter-stage .starter-stat-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 6px;
+  font: 12px/13px var(--font-pixel-small);
+  color: #3c5046;
+}
+.emerald-starter-stage .starter-stat-track {
+  height: 7px;
+  background: #d8e2cc;
+  border: 1px solid #486050;
+  overflow: hidden;
+}
+.emerald-starter-stage .starter-stat-fill {
+  height: 100%;
+  transition: width 160ms steps(8, end);
+}
+.emerald-starter-stage .starter-stat-num {
+  text-align: right;
+  font-weight: 700;
+}
+.emerald-starter-stage .starter-info-note {
+  font: 12px/16px var(--font-pixel-small);
+  color: #485e54;
+  margin-top: 2px;
+  word-break: keep-all;
+}
+.emerald-starter-stage .starter-capsule-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #385850;
+  border: 3px solid #243832;
+  box-shadow: inset 0 2px 0 #588476, 3px 3px 0 rgba(24, 40, 34, 0.4);
+  padding: 6px 10px 7px;
+}
+.emerald-starter-stage .starter-capsule-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px 6px;
+  background: #e8f0dc;
+  border: 2px solid #284038;
+  color: #283c34;
+  font: 14px/16px var(--font-pixel-small);
+  cursor: pointer;
+  position: relative;
+  transition: transform 100ms steps(2, end), background 100ms;
+}
+.emerald-starter-stage .starter-capsule-btn.is-selected {
+  background: #fffce6;
+  border-color: var(--cap-accent, #48a878);
+  box-shadow: 0 0 0 2px var(--cap-ring, #78d058);
+  transform: translateY(-2px);
+}
+.emerald-starter-stage .starter-capsule-pointer {
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-left: 7px solid var(--cap-accent, #384840);
+  border-right: 0;
+  visibility: hidden;
+}
+.emerald-starter-stage .starter-capsule-btn.is-selected .starter-capsule-pointer {
+  visibility: visible;
+}
+.emerald-starter-stage .starter-capsule-orb {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid #24342c;
+  background: linear-gradient(180deg, var(--cap-accent, #d84838) 0 46%, #24342c 46% 56%, #f8f8f0 56% 100%);
+  position: relative;
+}
+.emerald-starter-stage .starter-capsule-orb::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #f8f8f0;
+  border: 1px solid #24342c;
+}
+.emerald-starter-stage .starter-capsule-label {
+  white-space: nowrap;
+  font-weight: 700;
+}
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"] .status-menu-detail.has-showcase:not([data-status-menu-command="items"]) { grid-template-columns: minmax(0, 1fr) 176px; grid-template-areas: "title title" "list showcase"; }
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="item-context"] .status-menu-detail-showcase { overflow-y: auto; display: block; }
 .oprn-status-menu.main-menu[data-menu-skin="field-list"][data-monster-style="emerald"][data-emerald-page="item-context"] .status-menu-stat-delta-row { grid-template-columns: 40px minmax(0, 1fr); font: 18px/20px var(--runtime-pixel-font); padding: 0; }
@@ -764,11 +1198,12 @@
 /* 글자 단위 출력: 아직 안 나온 글자는 자리만 차지한다(줄바꿈이 출력 중에 흔들리지 않는다). */
 .battle-message-untyped { visibility: hidden; }
 
-/* 필드 안내(지역 이름·「Z 조사」·목표): 무대가 480×320 이라 CSS px = 화면 px 다. Galmuri9 18px(정확히 2배), 테두리 2px. 비도트 폴백(system-ui 9px)이 섞이던 결함(시각 QA D08 · 격자 계약). */
+/* 필드 안내(지역 이름·토스트·목표): GBA 포켓몬 스타일에서는 NPC 옆 대형 「Z 대화 · 이름」 흰 막대를 숨겨 순수한 필드를 유지한다. */
 .zone-feedback[data-monster-style="emerald"] { font-family: var(--font-pixel-small); font-size: 18px; text-shadow: none; }
-.zone-feedback[data-monster-style="emerald"] :is(.zone-feedback-banner, .zone-feedback-toast, .zone-feedback-objective, .zone-feedback-prompt) {
+.zone-feedback[data-monster-style="emerald"] :is(.zone-feedback-banner, .zone-feedback-toast, .zone-feedback-objective) {
   font: 18px/24px var(--font-pixel-small); border: 2px solid #384946; border-radius: 0; padding: 2px 8px; background: #f7f5df; color: #334940; box-shadow: none;
 }
+.zone-feedback[data-monster-style="emerald"] .zone-feedback-prompt { display: none; }
 
 /* 불러오기 패널(에메랄드): 어두운 유리창 대신 타이틀 메뉴와 같은 크림색 창·진한 청록 글자·굵은 테두리. 색은 이름 색/color-mix 만 쓴다. */
 .player-layout.system-shell .oprn-load-panel[data-monster-style="emerald"] .oprn-load-window {
@@ -823,3 +1258,39 @@
 /* 목표 안내창은 대사보다 한 단 작은 Galmuri9 원래 격자(10px)로 — 18px 로는 한 문장이 다섯 줄 판이 되어 마을 4분의 1을 덮었다(장부 hud #132·#133·#136). */
 /* 목표 줄은 두 줄까지(zoneFeedback.css) — 480×320 에서 두 줄 26px(화면 높이의 8%). */
 .zone-feedback[data-monster-style="emerald"] .zone-feedback-objective { font: 10px/12px var(--font-pixel-small); padding: 0 6px; border-width: 1px; max-width: 45%; }
+
+/* 에메랄드/파이어레드 규격 좌상단 자동 지역명 표지판(480×320 픽셀 창) */
+.oprn-auto-loc-banner[data-monster-style="emerald"] {
+  top: 6px;
+  left: 6px;
+  border-radius: 0;
+  background: #f8f8e8;
+  border: 3px solid #486050;
+  box-shadow: 3px 3px 0 #384840;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-accent {
+  width: 6px;
+  background: #48a878;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"][data-location-kind="route"] .oprn-auto-loc-accent { background: #68b848; }
+.oprn-auto-loc-banner[data-monster-style="emerald"][data-location-kind="dungeon"] .oprn-auto-loc-accent { background: #c87838; }
+.oprn-auto-loc-banner[data-monster-style="emerald"][data-location-kind="league"] .oprn-auto-loc-accent { background: #d8a020; }
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-body {
+  padding: 3px 10px 4px 8px;
+  gap: 0;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-kicker {
+  font: 10px/12px var(--font-pixel-small);
+  color: #587060;
+  letter-spacing: 0.08em;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-title {
+  font: 16px/20px var(--font-pixel-small);
+  color: #384840;
+  text-shadow: none;
+}
+/* 대사창이 열려 있을 때 좌상단 자동 지역명 표지판이 상단 대사창 글자를 가리지 않도록 숨긴다. */
+.play-viewport:has([data-testid="dialogue-box"]:not([hidden])) .oprn-auto-loc-banner {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -175,7 +175,13 @@ export function syncPlaySceneZoneFeedback(
   });
   feedback.model = update.model;
   // 목표 꼬리의 「<맵> 입구: <자리>」 는 그 맵에 들어선 뒤에는 틀린 말이다 — 지금 맵에서 읽는 글로 보인다(objectiveTextOnMap).
-  const view = objectiveViewOnMap(scene, feedback, update.view);
+  const baseView = objectiveViewOnMap(scene, feedback, update.view);
+  // 자동 지역명 표지판(autoLocationBanner)이 켜져 있으면 같은 자리에 겹치는 구형 지역 배너를 숨긴다.
+  const project = store.getCurrent();
+  const autoBannerOn = project.system.autoLocationBanner ?? (project.system.monsterCollection === true);
+  const hasAutoBanner = Boolean(host?.querySelector('[data-testid="auto-location-banner"]'));
+  const sameMapBanner = Boolean(autoBannerOn && baseView.banner && scene.map?.name && baseView.banner.trim() === scene.map.name.trim());
+  const view = (hasAutoBanner || sameMapBanner) && baseView.banner ? { ...baseView, banner: null } : baseView;
   feedback.dom?.render(view, update.effects);
   // 안내를 먼저 놓는다 — 목표 창은 안내(다른 HUD)를 피해 자리를 고른다.
   if (host && feedback.dom && view.prompt && !view.suppressed) placePrompt(scene, feedback, host, view.prompt);

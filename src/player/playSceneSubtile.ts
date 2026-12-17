@@ -21,6 +21,7 @@ import { hasActivePlayerAutoPose, syncPlayerAutoPose } from "@/player/playerAuto
 import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { qaNoclipForScene } from "@/player/qaRuntimeControls";
 import { subtileStateForScene } from "@/player/subtileState";
+import { isPassable } from "@/project/collision";
 import { firesOnPlayerCollision } from "@/project/eventTouchRules";
 import { recordFollowerPlayerStep } from "@/project/followers";
 import { resolveMapMovementMode } from "@/project/movementMode";
@@ -111,7 +112,9 @@ function collectDynamicObstacles(
       || (view.page?.actionEnemy !== undefined && !view.transparent),
     );
     const blocksPassage = view.priority === "same" && view.overlapForbidden;
-    if (!blocksPassage && !isActionEnemy) continue;
+    // 지나갈 수 없는 문·계단 칸 위의 playerTouch/touch 이벤트(below 포함)도 부딪힘 접촉 대상으로 포함한다.
+    const impassableTouchDoor = firesOnPlayerCollision(view.trigger.kind) && !isPassable(project, scene.map, view.x, view.y);
+    if (!blocksPassage && !isActionEnemy && !impassableTouchDoor) continue;
 
     let exactPos: { readonly x: number; readonly y: number } | undefined;
     const mover = scene.autonomousNPCs?.get(id);
@@ -264,12 +267,32 @@ export function tickPlayerSubtileMovement(
     st.freeWalking = false;
   } else if (!cutsceneInputLocked && (normInput.vx !== 0 || normInput.vy !== 0)) {
     // 문 앞 칸에서 문 방향으로 밀면 문 진입 연출로 인계
-    if (input.dir && (input.x === 0 || input.y === 0) && Math.hypot(st.x - st.anchorX, st.y - st.anchorY) < 0.35) {
-      if (tryEnterDoor(scene, input.dir)) {
+    if (input.dir && (input.x === 0 || input.y === 0)) {
+      if (Math.hypot(st.x - st.anchorX, st.y - st.anchorY) < 0.45 && tryEnterDoor(scene, input.dir)) {
         st.x = st.anchorX;
         st.y = st.anchorY;
         st.freeWalking = false;
         return true;
+      }
+      // 통행 불가 계단·문짝 칸 위의 playerTouch/touch 이벤트(below 포함)는 모서리 활주(cornerSlide)로 옆으로 밀려나기 전에 먼저 발동한다.
+      const dx = input.dir === "left" ? -1 : input.dir === "right" ? 1 : 0;
+      const dy = input.dir === "up" ? -1 : input.dir === "down" ? 1 : 0;
+      const cx = Math.round(st.x);
+      const cy = Math.round(st.y);
+      const tx = cx + dx;
+      const ty = cy + dy;
+      const axisGap = dx !== 0 ? (dx > 0 ? tx - st.x : st.x - tx) : (dy > 0 ? ty - st.y : st.y - ty);
+      if (axisGap <= 1.28 && !isPassable(project, scene.map, tx, ty)) {
+        for (const view of viewById.values()) {
+          if (view.x !== tx || view.y !== ty) continue;
+          if (!st.touchCooldowns.has(view.event.id) && firesOnPlayerCollision(view.trigger.kind)) {
+            st.touchCooldowns.set(view.event.id, TOUCH_EVENT_REFIRE_MS);
+            scene.facing = input.dir;
+            st.freeWalking = false;
+            cb.onTouchBlockingEvent(scene, view);
+            return true;
+          }
+        }
       }
     }
 
@@ -400,6 +423,19 @@ export function tickPlayerSubtileMovement(
       if (!st.touchCooldowns.has(obsId) && firesOnPlayerCollision(view.trigger.kind)) {
         st.touchCooldowns.set(obsId, TOUCH_EVENT_REFIRE_MS);
         cb.onTouchBlockingEvent(scene, view);
+      }
+    }
+    // 통행 불가 타일(계단·벽 문짝 등)의 지형 충돌이 동적 장애물보다 먼저 멈춘 경우에도 정면 밀기 시 접촉 이벤트를 발동한다.
+    if (res.touchedObstacleIds.length === 0 && actualDistTiles < 0.02 && pressedDir && (input.x === 0 || input.y === 0)) {
+      const tx = st.anchorX + (pressedDir === "left" ? -1 : pressedDir === "right" ? 1 : 0);
+      const ty = st.anchorY + (pressedDir === "up" ? -1 : pressedDir === "down" ? 1 : 0);
+      for (const view of viewById.values()) {
+        if (view.x !== tx || view.y !== ty) continue;
+        if (!st.touchCooldowns.has(view.event.id) && firesOnPlayerCollision(view.trigger.kind)) {
+          st.touchCooldowns.set(view.event.id, TOUCH_EVENT_REFIRE_MS);
+          cb.onTouchBlockingEvent(scene, view);
+          break;
+        }
       }
     }
 

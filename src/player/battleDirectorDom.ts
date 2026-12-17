@@ -19,6 +19,8 @@ import { el } from "@/util/dom";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { battleFanfareFor, levelUpBanner, newlyUnlockedCombos, playFanfareCue, skillLearnedCard } from "@/player/battleFanfareDom";
 import { emeraldBattlerName, emeraldMoveLine, emeraldNarrationActive, emeraldOutcomeLine, emeraldResultRows, emeraldShortName, type EmeraldResultRow } from "@/player/emeraldBattleNarration";
+import { monsterLevelUpStatDiffs } from "@/player/battleExpBar";
+import { CAPTURE_ESCAPE_LINES_4TIER, type ExtendedBattleCaptureResult } from "@/battle/trainerAi";
 
 export type BattleDirectorStep = "intro" | "command" | "target" | "acting" | "impact" | "result";
 
@@ -225,7 +227,9 @@ export function actorCommandDirectorState(
   const target = commandEntry && commandEntry.targetId !== commanded?.id
     ? [...after.enemies, ...after.actors, ...(after.departedEnemies ?? [])].find((battler) => battler.id === commandEntry.targetId) ?? commanded
     : commanded;
-  const impact = battlerHpDelta(target?.id, before, after);
+  // 아이템 사용에 타임라인 엔트리가 없으면(만피 회복약·건강한 대상 해독초 등) before→after HP 차분은
+  // 같은 턴에 이어진 적 반격의 피해다. 이를 아이템 피해로 읽으면 「상처약을 썼다! 토리프에게 7 피해!」가 된다.
+  const impact = command.kind === "item" && !commandEntry ? 0 : battlerHpDelta(target?.id, before, after);
   const result = commandEntry
     ? {
       userRecordId: commandEntry.userRecordId ?? actor?.recordId ?? "",
@@ -246,10 +250,17 @@ export function actorCommandDirectorState(
       : after.lastActionResult;
   // 회복 여부와 자원은 타임라인 엔트리가 들고 있다. 부호나 HP 차이로 다시 추론하면
   // 양수 회복량이 "피해" 로, MP 회복이 HP 회복으로 둔갑한다(실측: 마력약 +30 팝업에
-  // "주인공에게 30 피해!").
+  // "주인공에게 30 피해!"). 만피 회복약처럼 엔트리가 비어도 DB 의 회복 프로필로 회복 명령임을 유지한다.
+  const itemRecord = command.kind === "item"
+    ? store.getCurrent().database.items.find((entry) => entry.id === command.itemId)
+    : undefined;
+  const itemHealsHp = Boolean(itemRecord && ((itemRecord.hpRecovery?.flat ?? 0) > 0 || (itemRecord.hpRecovery?.percentMax ?? 0) > 0));
+  const itemHealsMp = Boolean(itemRecord && ((itemRecord.mpRecovery?.flat ?? 0) > 0 || (itemRecord.mpRecovery?.percentMax ?? 0) > 0));
   const effect = commandEntry
     ? { healing: commandEntry.kind === "healing" || (commandEntry.amount ?? 0) < 0, resource: commandEntry.resource ?? "hp" as const }
-    : undefined;
+    : itemHealsHp || itemHealsMp
+      ? { healing: true, resource: itemHealsHp ? "hp" as const : "mp" as const }
+      : undefined;
   const emeraldMove = emeraldNarrationActive() && (command.kind === "attack" || command.kind === "skill") && actor;
   const emeraldOutcome = emeraldMove
     ? emeraldOutcomeLine({
@@ -309,11 +320,14 @@ function impactLine(
     ? disambiguatedBattlerName(target, after.enemies.some((enemy) => enemy.id === target.id) ? after.enemies : after.actors)
     : "적";
   if (effect?.healing) {
-    const healed = rolled > 0 ? rolled : Math.abs(impact);
+    const healed = result && result.hit && result.targetId === target?.id
+      ? Math.max(0, result.amount)
+      : Math.max(0, -impact);
     if (healed > 0) {
       const amountText = effect.resource === "mp" ? `MP를 ${healed}` : `${healed}`;
       return `${withJosa(target?.name ?? "대상", "이(가)")} ${amountText} 회복했다!`;
     }
+    return "효과가 충분하지 않았다.";
   }
   if (effect?.resource === "mp" && !effect.healing && rolled > 0) return `${targetName}의 MP가 ${rolled} 감소했다!`;
   if (result && result.critical && rolled > 0) return withEffectiveness(`급소에 맞았다! ${targetName}에게 ${rolled} 피해!`, true, result.effectiveness);
@@ -381,8 +395,8 @@ export function battleMessageWindow(state: BattleDirectorState): HTMLElement {
   return windowNode;
 }
 
-/** 3세대 문장 출력 속도: 한 글자당 ms(약 2프레임). 문장 하나는 최대 1.2초 비트 안에 끝난다. */
-const MESSAGE_TYPE_MS = 28;
+/** 3세대 문장 출력 속도: 한 글자당 ms(GBA Fast 약 1프레임). 공격 전 문장이 시원하게 끝나도록 14ms 로 유지. */
+const MESSAGE_TYPE_MS = 14;
 const messageTypers = new WeakMap<HTMLElement, { timer: number; finish: () => void }>();
 
 /** 글자 단위로 나오는 중이면 한 번에 끝낸다. 끝낸 게 있으면 true — 호출자는 이 확인키를 여기서 소비한다. */
@@ -687,6 +701,65 @@ export function syncBattleResultPanel(panel: HTMLElement, snapshot: BattleSnapsh
     panel.append(prompt);
   }
   syncPixelResultParty(panel, snapshot, revealStage);
+  syncGbaMonsterLevelUpPopup(panel, snapshot, revealStage);
+}
+
+/**
+ * GBA 스타일 우측 레벨업 능력치 차분 팝업(최대HP +3 → 28, 공격 +2 → 16 …).
+ * 포켓몬 전투 승리에서 몬스터가 레벨업했을 때 결과 패널 우측에 깔끔하게 띄운다.
+ */
+function syncGbaMonsterLevelUpPopup(panel: HTMLElement, snapshot: BattleSnapshot, revealStage: number): void {
+  const existing = panel.querySelector<HTMLElement>(":scope > .battle-gba-levelup-popup");
+  const levelUps = snapshot.result === "victory" ? (snapshot.rewards.monsterLevelUps ?? []) : [];
+  const project = store.getCurrent();
+  if (project.system.battleUiStyle !== "pokemon" || levelUps.length === 0 || revealStage < 1) {
+    existing?.remove();
+    return;
+  }
+  const primary = levelUps[0]!;
+  const diffs = monsterLevelUpStatDiffs(snapshot, primary.instanceId, primary.fromLevel, primary.toLevel);
+  if (diffs.length === 0) {
+    existing?.remove();
+    return;
+  }
+  const key = `${primary.instanceId}:${primary.fromLevel}->${primary.toLevel}`;
+  if (existing && existing.dataset.levelupKey === key) return;
+  existing?.remove();
+  const popup = document.createElement("aside");
+  popup.className = "battle-gba-levelup-popup";
+  popup.dataset.testid = "battle-gba-levelup-popup";
+  popup.dataset.levelupKey = key;
+  popup.setAttribute("aria-label", `${primary.name} 레벨업 능력치 상승`);
+
+  const head = document.createElement("div");
+  head.className = "battle-gba-levelup-head";
+  const nameNode = document.createElement("strong");
+  nameNode.textContent = primary.name;
+  const lvNode = document.createElement("span");
+  lvNode.className = "battle-gba-levelup-lv";
+  lvNode.textContent = `Lv.${primary.fromLevel} → ${primary.toLevel}`;
+  head.append(nameNode, lvNode);
+  popup.append(head);
+
+  const list = document.createElement("div");
+  list.className = "battle-gba-levelup-rows";
+  for (const diff of diffs) {
+    const row = document.createElement("div");
+    row.className = `battle-gba-levelup-row${diff.gain > 0 ? " is-gain" : ""}`;
+    const label = document.createElement("span");
+    label.className = "battle-gba-levelup-label";
+    label.textContent = diff.label;
+    const delta = document.createElement("span");
+    delta.className = "battle-gba-levelup-delta";
+    delta.textContent = `+${diff.gain}`;
+    const after = document.createElement("strong");
+    after.className = "battle-gba-levelup-after";
+    after.textContent = `→ ${diff.after}`;
+    row.append(label, delta, after);
+    list.append(row);
+  }
+  popup.append(list);
+  panel.append(popup);
 }
 
 /**
@@ -1070,7 +1143,13 @@ function commandLine(command: Exclude<ActorCommand, { kind: "pass" }>, actor: Ba
 
 function captureImpactLine(result: BattleSnapshot["lastCaptureResult"], target: BattleBattlerSnapshot | undefined): string {
   if (!result) return "포획을 시도했다.";
-  if (result.success) return `신난다! ${withJosa(emeraldNarrationActive() ? emeraldShortName(target?.name ?? "몬스터") : target?.name ?? "몬스터", "을/를")} 잡았다!`;
+  const ext = result as ExtendedBattleCaptureResult;
+  if (result.success) {
+    const name = emeraldNarrationActive() ? emeraldShortName(target?.name ?? "몬스터") : target?.name ?? "몬스터";
+    return ext.criticalCapture
+      ? `크리티컬 캡처! 신난다! ${withJosa(name, "을/를")} 잡았다!`
+      : `신난다! ${withJosa(name, "을/를")} 잡았다!`;
+  }
   switch (result.blockedReason) {
     case "uncapturable":
       return "이 전투에서는 포획할 수 없다.";
@@ -1087,12 +1166,12 @@ function captureImpactLine(result: BattleSnapshot["lastCaptureResult"], target: 
   }
 }
 
-/** 흔들린 횟수별 실패 문장. 에메랄드는 3세대 문장 그대로, 다른 스킨은 같은 뜻의 변형 둘을 굴림 값으로 번갈아 쓴다(같은 문장만 반복되던 결함). */
+/** 흔들린 횟수별 4단계 탈출 문장(0·1·2·3회). 포켓몬 본가 4티어 탈출 리듬을 따른다. */
 const CAPTURE_FAIL_LINES: readonly (readonly [string, string, string])[] = [
-  ["안 돼! 몬스터가 구슬에서 빠져나왔다!", "구슬이 열리자마자 몬스터가 튀어나왔다!", "으악, 구슬이 소용없다! 몬스터가 뛰쳐나왔다!"],
-  ["아앗! 잡은 줄 알았는데!", "앗, 구슬이 한 번 흔들리더니 열려 버렸다!", "한 번 흔들리다 말았다! 몬스터가 빠져나왔다!"],
-  ["아깝다! 거의 잡을 뻔했는데!", "두 번이나 흔들렸는데… 아깝다!", "조금만 더! 몬스터가 구슬을 박차고 나왔다!"],
-  ["아아, 조금만 더 했으면 잡았는데!", "세 번 흔들렸는데 열려 버렸다! 정말 아깝다!", "다 잡은 줄 알았는데! 몬스터가 구슬에서 빠져나왔다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[0], CAPTURE_ESCAPE_LINES_4TIER[0], "구슬이 열리자마자 몬스터가 튀어나왔다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[1], CAPTURE_ESCAPE_LINES_4TIER[1], "한 번 흔들리다 말았다! 몬스터가 빠져나왔다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[2], CAPTURE_ESCAPE_LINES_4TIER[2], "두 번이나 흔들렸는데… 아깝다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[3], CAPTURE_ESCAPE_LINES_4TIER[3], "세 번 흔들렸는데 열려 버렸다! 정말 아깝다!"],
 ];
 export function captureFailLine(shakes: number, roll: number | undefined, emerald: boolean): string {
   const row = CAPTURE_FAIL_LINES[Math.max(0, Math.min(3, Math.trunc(shakes)))]!;

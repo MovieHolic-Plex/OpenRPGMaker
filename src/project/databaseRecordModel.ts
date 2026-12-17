@@ -428,6 +428,8 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   { const boxNames = normalizeMonsterBoxNames(system.monsterBoxNames); if (boxNames) records.monsterBoxNames = boxNames; }
   if (fonts) records.fonts = fonts;
   if (system.monsterBattleParty !== undefined) records.monsterBattleParty = system.monsterBattleParty === true;
+  if (system.autoLocationBanner !== undefined) records.autoLocationBanner = system.autoLocationBanner === true;
+  if (system.tallGrassRustle !== undefined) records.tallGrassRustle = system.tallGrassRustle === true;
   // 도망 뒤 무적 걸음. 생략은 장르 기본(몬스터 파티 4, 그 밖 0)이고, 0 은 «끔»이라 반드시 남긴다.
   // 화이트리스트라 여기 없으면 저장/로드 1회 왕복에 사라지고 몬스터 게임이 다시 4걸음으로 돌아간다.
   if (typeof system.escapeGraceSteps === "number" && Number.isFinite(system.escapeGraceSteps)) {

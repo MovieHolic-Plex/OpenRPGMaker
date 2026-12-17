@@ -1592,6 +1592,27 @@
     "scene-portrait-mode-mixed",
     "scene-dialogue-position-mixed"
    ]
+  },
+  {
+   "id": "pokemon-like-center-pc-and-adaptive-rival",
+   "label": "포켓몬풍 회복 센터·PC 보관함·블랙아웃·상성 라이벌",
+   "port": 19592,
+   "lessons": [
+    "monster-center-pc-blackout",
+    "adaptive-counter-rival",
+    "overworld-location-banner-grass-vfx"
+   ],
+   "prompt": "몬스터 수집 게임의 시작 마을과 회복 센터 실내, 1번길 맵을 만들어 줘. 연구소에서 풀/불/물 스타터 중 하나를 고르면 라이벌이 주인공 스타터의 약점을 찌르는 상성 스타터로 대결하게 해 줘. 회복 센터에는 place_monster_center 로 볼 줄·섬광 회복과 블랙아웃 귀환 체크포인트를 걸고, 바로 옆에 place_monster_pc 로 몬스터 보관함 PC를 놓아 줘. 맵 전환 자동 지역명 표지판(autoLocationBanner)과 풀숲 걸음 잎사귀 흔들림(tallGrassRustle)도 켜 줘.",
+   "requirements": [
+    "system.monsterCollection is true, system.battleUiStyle is 'pokemon', system.autoLocationBanner is true, and system.tallGrassRustle is true",
+    "system.gameOver has presentation 'blackout' with recoveryFallback pointing to the monster center",
+    "Monster center map has both a place_monster_center nurse (with checkpointLabel) and a place_monster_pc terminal opening monster-box",
+    "Starter selection switches branch the rival battle troop so the rival uses the type-advantaged counter starter"
+   ],
+   "lint0": [
+    "scene-event-name-dev-note",
+    "scene-transfer-pair"
+   ]
   }
  ]
 }

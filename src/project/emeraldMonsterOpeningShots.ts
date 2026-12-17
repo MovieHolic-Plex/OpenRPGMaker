@@ -257,12 +257,14 @@ function capsuleShot(cast: EmeraldOpeningCast): OpeningAnimatic {
   return shot([
     backdrop('lab'),
     standing('professor', cast.professor, 'right', professor),
-    // 구슬: 위 반은 빨갛고 아래 반은 흰 빛 — 빛무리 둘을 겹쳐 그린다(새 그림 없음).
-    { id: 'capsule', kind: 'glow', role: 'effect', space: 'screen', color: '#ff6a5a', x: 0, y: 0, width: 22, height: 22, startMs: throwAt, endMs: hitAt + 40, glow: { inner: 0.7 }, keys: { x: arcX, y: arcY } },
-    { id: 'capsule-core', kind: 'glow', role: 'effect', space: 'screen', color: '#ffffff', x: 0, y: 0, width: 12, height: 12, startMs: throwAt, endMs: hitAt + 40, glow: { inner: 0.9 },
+    // 도트 캡슐: 흐린 빛무리 대신 깔끔한 픽셀 원형 캡슐(외곽 링 + 빨간 윗면 + 흰 중앙 버튼)과 깨끗한 백색 플래시.
+    { id: 'capsule-ring', kind: 'shape', shape: 'ellipse', role: 'effect', space: 'screen', color: '#243038', x: 0, y: 0, width: 16, height: 16, startMs: throwAt, endMs: hitAt + 40, keys: { x: arcX, y: arcY } },
+    { id: 'capsule', kind: 'shape', shape: 'ellipse', role: 'effect', space: 'screen', color: '#e84838', x: 0, y: 0, width: 12, height: 12, startMs: throwAt, endMs: hitAt + 40,
+      keys: { x: arcX.map(k => ({ ...k, value: k.value + 2 })), y: arcY.map(k => ({ ...k, value: k.value + 2 })) } },
+    { id: 'capsule-core', kind: 'shape', shape: 'ellipse', role: 'effect', space: 'screen', color: '#f8f8f0', x: 0, y: 0, width: 6, height: 6, startMs: throwAt, endMs: hitAt + 40,
       keys: { x: arcX.map(k => ({ ...k, value: k.value + 5 })), y: arcY.map(k => ({ ...k, value: k.value + 5 })) } },
-    { id: 'burst', kind: 'glow', role: 'effect', space: 'screen', color: '#ffffff', blend: 'lighter', x: land.x - 110, y: land.y - 130, width: 220, height: 220, startMs: hitAt, endMs: hitAt + 800, glow: { inner: 0.25 },
-      keys: { opacity: [{ atMs: hitAt, value: 1 }, { atMs: hitAt + 800, value: 0, ease: 'ease-out' }], scaleX: [{ atMs: hitAt, value: 0.3 }, { atMs: hitAt + 320, value: 1.2, ease: 'ease-out' }], scaleY: [{ atMs: hitAt, value: 0.3 }, { atMs: hitAt + 320, value: 1.2, ease: 'ease-out' }] } },
+    { id: 'burst', kind: 'shape', shape: 'rect', role: 'effect', space: 'screen', color: '#ffffff', x: 0, y: 0, width: STAGE.width, height: STAGE.height, startMs: hitAt, endMs: hitAt + 280,
+      keys: { opacity: [{ atMs: hitAt, value: 0.72 }, { atMs: hitAt + 280, value: 0, ease: 'ease-out' }] } },
     { id: 'burst-sparks', kind: 'particles', role: 'effect', space: 'screen', color: '#fff3a0', blend: 'lighter', x: land.x - 80, y: land.y - 120, width: 160, height: 140, startMs: hitAt, endMs: hitAt + 1600,
       particles: { preset: 'sparks', count: 26, seed: 33, speed: 24, size: 1.6 }, keys: { opacity: [{ atMs: hitAt, value: 1 }, { atMs: hitAt + 1600, value: 0, ease: 'ease-in' }] } },
     ...(starter ? [

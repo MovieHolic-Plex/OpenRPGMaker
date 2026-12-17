@@ -2551,6 +2551,10 @@ export interface SystemRecords {
   monsterBoxNames?: string[];
   // 전투를 몬스터 파티로 진행(옵션 A). monsterCollection(포획 게이트)과 별개 축이다.
   monsterBattleParty?: boolean;
+  /** 맵 전환 시 좌상단 지역명 표지판을 자동 표시(포켓몬 에메랄드/파이어레드식). 생략 시 몬스터 수집 프로젝트는 자동 켜짐. */
+  autoLocationBanner?: boolean;
+  /** 조우 지형(풀숲)을 밟을 때 발밑 잎사귀 바스락 이펙트를 표시. 생략 시 몬스터 수집 프로젝트는 자동 켜짐. */
+  tallGrassRustle?: boolean;
   giftSystem?: boolean;
   /** 관계·연애 하루 루프(옵트인): 호감 대화가 시간대 칸을 쓰고 사람별 하루 호감 상한이 있다. project/socialLoop.ts. 생략 = 기존 동작 그대로. */
   socialLoop?: import("@/project/socialLoop").SocialLoopConfig;

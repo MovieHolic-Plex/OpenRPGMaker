@@ -166,32 +166,40 @@ describe("adaptive viewport & portrait layout modes", () => {
     expect(layout.dock!.scale).toBe(1);
   });
 
-  it("assigns genre-tiered wide start resolutions and indoor smallMapFill defaults", () => {
+  it("assigns genre-tiered 1280×720 HD wide start resolutions and indoor smallMapFill defaults", () => {
     expect(resolveStartViewProfile("farm-life", "wide")).toEqual({
-      resolution: { width: 640, height: 360 },
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 2,
       smallMapFill: true,
     });
     expect(resolveStartViewProfile("action-rpg", "wide")).toEqual({
-      resolution: { width: 640, height: 360 },
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 2,
       smallMapFill: true,
     });
     expect(resolveStartViewProfile("adventure-jrpg", "wide")).toEqual({
-      resolution: { width: 480, height: 270 },
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 3,
     });
     expect(resolveStartViewProfile("story-cutscene", "wide")).toEqual({
-      resolution: { width: 480, height: 270 },
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 3,
     });
     expect(resolveStartViewProfile("horror-chase", "wide")).toEqual({
-      resolution: { width: 384, height: 216 },
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 4,
     });
-    // 몬스터 수집은 에메랄드 전용 480×320 규격을 덮어쓰지 않는다.
-    expect(resolveStartViewProfile("monster-collect", "wide")).toBeUndefined();
+    expect(resolveStartViewProfile("monster-collect", "wide")).toEqual({
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 3,
+    });
     expect(resolveStartViewProfile(null, "wide")).toEqual({
-      resolution: { width: 480, height: 270 },
+      resolution: { width: 1280, height: 720 },
+      cameraZoom: 3,
     });
     expect(resolveStartViewProfile("farm-life", "classic")).toBeUndefined();
 
-    // 각 장르 기준 해상도에서 FHD(1920×1080)가 정확한 정수배(3x/4x/5x)로 떨어진다.
+    // 레트로 기준 해상도에서 FHD(1920×1080)가 정확한 정수배(3x/4x/5x)로 떨어진다.
     expect(calculateAdaptiveViewport(1920, 1080, 640, 360)).toMatchObject({ scale: 3, logicalWidth: 640, logicalHeight: 360 });
     expect(calculateAdaptiveViewport(1920, 1080, 480, 270)).toMatchObject({ scale: 4, logicalWidth: 480, logicalHeight: 270 });
     expect(calculateAdaptiveViewport(1920, 1080, 384, 216)).toMatchObject({ scale: 5, logicalWidth: 384, logicalHeight: 216 });
@@ -306,6 +314,7 @@ describe("adaptive viewport & portrait layout modes", () => {
     // 480×270 1× 도트 프로젝트에서는 adaptive 를 그대로 허용한다.
     const pixel = freshBlankProject();
     pixel.system.playResolution = { width: 480, height: 270 };
+    delete pixel.system.cameraZoom;
     const okPixel = preCheck("set_play_settings", schema, { playSurfaceScale: "adaptive" }, pixel);
     expect(okPixel.kind).toBe("ok");
     if (okPixel.kind === "ok") {
@@ -316,6 +325,7 @@ describe("adaptive viewport & portrait layout modes", () => {
     // 기본 320×240(playResolution 생략) 1× 프로젝트에서도 명시적 adaptive 설정을 허용한다.
     const default320 = freshBlankProject();
     delete default320.system.playResolution;
+    delete default320.system.cameraZoom;
     const okDefault320 = preCheck("set_play_settings", schema, { playSurfaceScale: "adaptive" }, default320);
     expect(okDefault320.kind).toBe("ok");
     if (okDefault320.kind === "ok") {

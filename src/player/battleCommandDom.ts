@@ -1,7 +1,11 @@
 import { enemyHidesHp } from "@/project/enemyHpVisibility";
 import { statStageEffectText } from "@/battle/statStages";
 import { battleTypeBadges } from "@/player/battleTypeBadges";
-import { captureConditionLabel } from "@/battle/captureBalls";
+import { captureConditionLabel, captureConditionMultiplier } from "@/battle/captureBalls";
+import { gen1CaptureProbability } from "@/battle/gen1/capture";
+import { readGen1MajorStatus } from "@/battle/gen1/status";
+import { evaluateMatchupBadge } from "@/battle/trainerAi";
+import { captureItemMultiplier, captureStatusMultiplier, captureSuccessRate, monsterSpeciesForEnemy } from "@/project/monsterCollection";
 import { isBattleItemUserEligible } from "@/battle/battleItemEligibility";
 import type {
   ActorCommand,
@@ -31,7 +35,8 @@ import { mountBattleCommandCss } from "@/project/battleCommandCss";
 import { withJosa } from "@/util/josa";
 import { teamSwapCommandNodes } from "@/player/battleTeamSwapDom";
 import { elementDisplayName, skillHelp, skillHelpOneLiner, skillHelpTagLine } from "@/battle/skillHelp";
-import { resolveBattleStaging } from "@/project/battleStaging";
+import { battlerTypes, typeChartMultiplierForTypes } from "@/battle/typeChart";
+import { effectivenessFeedbackHidden, resolveBattleStaging } from "@/project/battleStaging";
 
 export type BattleCommandSubmenu =
   | { readonly kind: "skill"; readonly command: RuntimeBattleCommand }
@@ -275,7 +280,8 @@ function attachScrollCue(menu: HTMLElement): void {
 export function enemyListPanel(snapshot: BattleSnapshot): HTMLElement {
   const panel = document.createElement("div");
   panel.className = "battle-enemy-list-panel";
-  panel.append(enemyNameList(snapshot.enemies));
+  panel.append(enemyNameList(snapshot.enemies, snapshot));
+  syncEnemyPartyBalls(panel, snapshot);
   return panel;
 }
 
@@ -598,13 +604,63 @@ function commandTestId(command: RuntimeBattleCommand): string {
   }
 }
 
-function enemyNameList(enemies: readonly BattleBattlerSnapshot[]): HTMLElement {
+function enemyNameList(enemies: readonly BattleBattlerSnapshot[], snapshot?: BattleSnapshot): HTMLElement {
   const list = document.createElement("div");
   list.className = "battle-enemy-list";
   for (const enemy of enemies) {
-    list.append(enemyListRow(enemy, enemies));
+    list.append(enemyListRow(enemy, enemies, snapshot));
   }
   return list;
+}
+
+function isSpeciesCaughtInSnapshot(snapshot: BattleSnapshot | undefined, speciesId: string | undefined): boolean {
+  if (!snapshot || !speciesId) return false;
+  if (snapshot.eventState.switches[`mx_caught_${speciesId}`] === true) return true;
+  const instances = snapshot.eventState.monsterCollection?.instances;
+  if (!instances) return false;
+  return Object.values(instances).some((inst) => inst.speciesId === speciesId);
+}
+
+function syncEnemyPartyBalls(panel: HTMLElement, snapshot: BattleSnapshot | undefined): void {
+  const project = store.getCurrent();
+  const troop = snapshot?.troopId ? project.database.troops.find((record) => record.id === snapshot.troopId) : undefined;
+  const existing = panel.querySelector<HTMLElement>(":scope > .battle-enemy-balls");
+  if (!snapshot || project.system.battleUiStyle !== "pokemon" || !troop?.trainerBattle) {
+    existing?.remove();
+    return;
+  }
+  const totalSlots = Math.min(6, Math.max(snapshot.enemies.length, troop.members?.length ?? troop.enemyIds.length));
+  if (totalSlots <= 0) {
+    existing?.remove();
+    return;
+  }
+  const strip = existing ?? document.createElement("div");
+  if (!existing) {
+    strip.className = "battle-party-balls battle-enemy-balls";
+    strip.dataset.testid = "battle-enemy-balls";
+    strip.setAttribute("aria-label", "상대 트레이너 파티");
+    panel.append(strip);
+  }
+  const defeatedCount = snapshot.enemies.filter((e) => e.defeated).length;
+  const activeStatused = snapshot.enemies.filter((e) => !e.defeated && e.stateIds.length > 0).length;
+  const aliveCount = Math.max(0, totalSlots - defeatedCount);
+  const states: string[] = [];
+  for (let i = 0; i < totalSlots; i++) {
+    if (i < aliveCount - activeStatused) states.push("alive");
+    else if (i < aliveCount) states.push("status");
+    else states.push("fainted");
+  }
+  const sig = states.join(",");
+  if (strip.dataset.ballSig === sig) return;
+  strip.dataset.ballSig = sig;
+  strip.replaceChildren(
+    ...states.map((state) => {
+      const orb = document.createElement("span");
+      orb.className = "battle-party-ball";
+      orb.dataset.ballState = state;
+      return orb;
+    }),
+  );
 }
 
 export function syncEnemyListPanel(
@@ -612,6 +668,7 @@ export function syncEnemyListPanel(
   enemies: readonly BattleBattlerSnapshot[],
   ledger?: BattlePresentationLedger,
   retainDepartedEnemies = false,
+  snapshot?: BattleSnapshot,
 ): void {
   const list = panel.querySelector<HTMLElement>(".battle-enemy-list");
   if (!list) return;
@@ -624,11 +681,11 @@ export function syncEnemyListPanel(
   for (const enemy of enemies) {
     let row = list.querySelector<HTMLElement>(`.battle-enemy-list-row[data-enemy-id="${enemy.id}"]`);
     if (!row) {
-      list.append(enemyListRow(enemy, enemies));
+      list.append(enemyListRow(enemy, enemies, snapshot));
       row = list.querySelector<HTMLElement>(`.battle-enemy-list-row[data-enemy-id="${enemy.id}"]`);
     }
     if (!row) continue;
-    syncEnemyListName(row, enemy, enemies);
+    syncEnemyListName(row, enemy, enemies, snapshot);
     const vitals = ledger?.vitalsFor(enemy.id);
     const shownHp = vitals ? vitals.hp : enemy.hp;
     const shownDefeated = vitals ? vitals.defeated : enemy.defeated;
@@ -639,6 +696,13 @@ export function syncEnemyListPanel(
     if (bar) bar.hidden = hideHp;
     if (bar) {
       const pct = Math.max(0, Math.min(100, Math.round(shownHp / Math.max(1, enemy.maxHp) * 100)));
+      const prevPct = bar.dataset.hpPrevPct !== undefined ? Number(bar.dataset.hpPrevPct) : pct;
+      if (Number.isFinite(prevPct) && prevPct !== pct) {
+        const deltaPct = Math.abs(prevPct - pct) / 100;
+        const drainMs = Math.round(Math.max(260, Math.min(850, deltaPct * 900)));
+        bar.style.setProperty("--battle-hp-drain-ms", `${drainMs}ms`);
+      }
+      bar.dataset.hpPrevPct = String(pct);
       bar.style.setProperty("--battle-stat", `${pct}%`);
       bar.dataset.hpState = hpBarState(pct);
     }
@@ -646,11 +710,13 @@ export function syncEnemyListPanel(
     // 에메랄드 상대 HP 상자에도 상태 배지를 단다(스프라이트 쪽 배지는 CSS 가 숨긴다).
     if (isEmeraldMonsterStyle(store.getCurrent())) syncStatusIcons(row, { ...enemy, defeated: false, stateIds: shownDefeated ? [] : enemy.stateIds, statStages: shownDefeated ? undefined : enemy.statStages });
   }
+  syncEnemyPartyBalls(panel, snapshot);
 }
 
 function enemyListRow(
   enemy: BattleBattlerSnapshot,
   enemies: readonly BattleBattlerSnapshot[],
+  snapshot?: BattleSnapshot,
 ): HTMLElement {
   const row = document.createElement("div");
   row.className = "battle-enemy-list-row";
@@ -658,7 +724,7 @@ function enemyListRow(
   const name = document.createElement("span");
   name.className = "battle-enemy-list-name";
   row.append(name);
-  syncEnemyListName(row, enemy, enemies);
+  syncEnemyListName(row, enemy, enemies, snapshot);
   const hp = document.createElement("span");
   hp.className = "battle-enemy-list-hp";
   hp.dataset.testid = `battle-enemy-list-hp-${enemy.id}`;
@@ -680,17 +746,30 @@ function syncEnemyListName(
   row: HTMLElement,
   enemy: BattleBattlerSnapshot,
   enemies: readonly BattleBattlerSnapshot[],
+  snapshot?: BattleSnapshot,
 ): void {
   const name = row.querySelector<HTMLElement>(".battle-enemy-list-name");
   if (!name) return;
-  name.replaceChildren(battleNameText(disambiguatedBattlerName(enemy, enemies)));
-  if (!enemy.level) return;
-  const level = document.createElement("span");
-  level.className = "battle-enemy-list-level";
-  // 에메랄드 HP 상자는 「Lv9」 — 아군 상자(「레벨 14」)와 띄어쓰기까지 달라 두 상자가 다른 게임처럼 보였다.
-  level.textContent = isEmeraldMonsterStyle(store.getCurrent()) ? `Lv${enemy.level}`
-    : store.getCurrent().system.battleUiStyle === "pokemon" ? `레벨${enemy.level}` : `Lv.${enemy.level}`;
-  name.append(level);
+  const project = store.getCurrent();
+  const troop = snapshot?.troopId ? project.database.troops.find((record) => record.id === snapshot.troopId) : undefined;
+  const children: Node[] = [];
+  if (project.system.monsterCollection === true && !troop?.trainerBattle && isSpeciesCaughtInSnapshot(snapshot, enemy.speciesId)) {
+    const caught = document.createElement("span");
+    caught.className = "battle-caught-orb";
+    caught.dataset.testid = "battle-caught-orb";
+    caught.title = "이미 포획한 종";
+    children.push(caught);
+  }
+  children.push(battleNameText(disambiguatedBattlerName(enemy, enemies)));
+  if (enemy.level) {
+    const level = document.createElement("span");
+    level.className = "battle-enemy-list-level";
+    // 에메랄드 HP 상자는 「Lv9」 — 아군 상자(「레벨 14」)와 띄어쓰기까지 달라 두 상자가 다른 게임처럼 보였다.
+    level.textContent = isEmeraldMonsterStyle(project) ? `Lv${enemy.level}`
+      : project.system.battleUiStyle === "pokemon" ? `레벨${enemy.level}` : `Lv.${enemy.level}`;
+    children.push(level);
+  }
+  name.replaceChildren(...children);
 }
 
 // 동명 구분은 필드 이름표도 써야 해서 battleFieldDom(하위 계층)으로 내렸다.
@@ -877,15 +956,86 @@ function isBattleUsableItem(item: {
   );
 }
 
-function captureItems(snapshot: BattleSnapshot): { itemId: ItemId; name: string; count: number; multiplier: number; condition?: string }[] {
+interface CaptureItemSummary {
+  readonly itemId: ItemId;
+  readonly name: string;
+  readonly count: number;
+  readonly multiplier: number;
+  readonly condition?: string;
+  readonly activeBonusTag?: string;
+  readonly oddsTier?: "low" | "mid" | "high" | "best";
+  readonly oddsLabel?: string;
+}
+
+function activeBallConditionTag(
+  name: string,
+  condition: NonNullable<Project["database"]["items"][number]["captureProfile"]>["condition"],
+  mult: number,
+): string | undefined {
+  if (!condition || mult <= 1) return undefined;
+  switch (condition.kind) {
+    case "firstTurn": return `${name} 첫턴 ×${mult}!`;
+    case "type": return `${name} ×${mult} 활성!`;
+    case "repeat": return `${name} ×${mult} 활성!`;
+    case "turns": return `${name} ×${mult} 활성!`;
+  }
+}
+
+function captureOddsForItem(
+  project: Project,
+  snapshot: BattleSnapshot,
+  item: Project["database"]["items"][number],
+): { readonly oddsTier?: "low" | "mid" | "high" | "best"; readonly oddsLabel?: string; readonly activeBonusTag?: string } {
+  const target = snapshot.enemies.find((e) => !e.defeated && e.hp > 0);
+  if (!target || !item.captureProfile) return {};
+  const enemyRecord = project.database.enemies.find((e) => e.id === target.recordId);
+  const species = monsterSpeciesForEnemy(project, enemyRecord);
+  if (!species) return {};
+  const speciesCaught = isSpeciesCaughtInSnapshot(snapshot, species.id);
+  const condMult = captureConditionMultiplier(item.captureProfile.condition, {
+    turn: snapshot.turn,
+    targetTypes: battlerTypes(project, target),
+    speciesCaught,
+  });
+  const activeBonusTag = activeBallConditionTag(item.name, item.captureProfile.condition, condMult);
+  let rate: number;
+  if (project.system.battleModel === "gen1") {
+    rate = gen1CaptureProbability({
+      ballClass: item.captureProfile.ballClass ?? "poke",
+      maxHp: target.maxHp,
+      currentHp: target.hp,
+      catchRate: Math.min(255, Math.round(species.captureRate * 255 * condMult)),
+      majorStatus: readGen1MajorStatus(target.stateIds, target.stateTurns ?? {}, project.database.states)?.kind,
+    }).value;
+  } else {
+    rate = captureSuccessRate(species.captureRate, target.hp, target.maxHp, captureItemMultiplier(item) * condMult, {
+      model: "rm2k3",
+      statusMultiplier: captureStatusMultiplier(target.stateIds),
+    });
+  }
+  const oddsTier: "low" | "mid" | "high" | "best" = rate >= 0.78 ? "best" : rate >= 0.5 ? "high" : rate >= 0.25 ? "mid" : "low";
+  const oddsLabel = oddsTier === "best" ? "최적" : oddsTier === "high" ? "높음" : oddsTier === "mid" ? "보통" : "낮음";
+  return { oddsTier, oddsLabel, ...(activeBonusTag ? { activeBonusTag } : {}) };
+}
+
+function captureItems(snapshot: BattleSnapshot): CaptureItemSummary[] {
   const project = store.getCurrent();
   const troop = project.database.troops.find((entry) => entry.id === snapshot.troopId);
   if (troop?.trainerBattle === true || troop?.uncapturable === true) return [];
   const inventory = snapshot.eventState.inventory;
   return project.database.items
     .filter((item) => isCaptureTool(item) && (inventory[item.id] ?? 0) > 0)
-    .map((item) => ({ itemId: item.id, name: item.name, count: inventory[item.id] ?? 0, multiplier: item.captureProfile?.multiplier ?? 1,
-      ...(item.captureProfile?.condition ? { condition: captureConditionLabel(item.captureProfile.condition, (id) => project.database.elements?.find((element) => element.id === id)?.name ?? id) } : {}) }));
+    .map((item) => {
+      const odds = captureOddsForItem(project, snapshot, item);
+      return {
+        itemId: item.id,
+        name: item.name,
+        count: inventory[item.id] ?? 0,
+        multiplier: item.captureProfile?.multiplier ?? 1,
+        ...(item.captureProfile?.condition ? { condition: captureConditionLabel(item.captureProfile.condition, (id) => project.database.elements?.find((element) => element.id === id)?.name ?? id) } : {}),
+        ...odds,
+      };
+    });
 }
 
 function skillSubmenu(snapshot: BattleSnapshot, options: BattleCommandPanelOptions, terms: ResolvedTerms): HTMLElement[] {
@@ -918,13 +1068,30 @@ function skillSubmenu(snapshot: BattleSnapshot, options: BattleCommandPanelOptio
   return nodes;
 }
 
+function moveCategoryMeta(skill: SkillRecord): { readonly kind: "physical" | "special" | "status"; readonly glyph: string; readonly label: string } {
+  if (skill.effect?.kind !== "damage") return { kind: "status", glyph: "◈", label: "변화" };
+  if (skill.effect.statistic === "mind") return { kind: "special", glyph: "✦", label: "특수" };
+  return { kind: "physical", glyph: "⚔", label: "물리" };
+}
+
+function exactEffectivenessBadge(mult: number): { readonly code: string; readonly text: string } {
+  if (mult <= 0) return { code: "immune", text: "0× 무효" };
+  if (mult >= 4) return { code: "super4", text: "4× 초효과" };
+  if (mult >= 2) return { code: "super", text: "2× 효과 굉장" };
+  if (mult <= 0.25) return { code: "resist4", text: "0.25× 극반감" };
+  if (mult < 1) return { code: "resist", text: "0.5× 반감" };
+  return { code: "neutral", text: "1× 보통" };
+}
+
 function moveInfoBox(
   slot: string,
   project: ReturnType<typeof store.getCurrent>,
-  elementId: string | undefined,
+  skill: SkillRecord | undefined,
   pp: number | undefined,
   maxPp: number | undefined,
   reason: string | undefined,
+  foe: BattleBattlerSnapshot | undefined,
+  actor: BattleBattlerSnapshot | undefined,
 ): HTMLElement {
   const box = document.createElement("div");
   box.className = "battle-move-info";
@@ -935,13 +1102,64 @@ function moveInfoBox(
   ppNode.dataset.ppState = pp === undefined || maxPp === undefined ? "none" : pp === 0 ? "empty" : pp * 4 <= maxPp ? "low" : "ok";
   ppNode.textContent = pp === undefined || maxPp === undefined ? "PP --" : `PP ${pp}/${maxPp}`;
   box.append(ppNode);
+
+  const metaRow = document.createElement("span");
+  metaRow.className = "battle-move-meta";
+  const elementId = skill?.elementId;
   if (elementId) {
     const label = (project.database.elements ?? []).find((record) => record.id === elementId)?.name ?? elementId;
     const type = document.createElement("span");
     type.className = "battle-move-type";
     type.dataset.skillType = elementId;
     type.textContent = label;
-    box.append(type);
+    metaRow.append(type);
+  }
+  if (skill) {
+    const cat = moveCategoryMeta(skill);
+    const catNode = document.createElement("span");
+    catNode.className = "battle-move-category";
+    catNode.dataset.category = cat.kind;
+    catNode.textContent = `${cat.glyph} ${cat.label}`;
+    metaRow.append(catNode);
+    // Golden STAB ×1.5 badge when damaging move matches user's type
+    if (skill.effect?.kind === "damage" && elementId && actor && battlerTypes(project, actor).includes(elementId)) {
+      const stab = document.createElement("span");
+      stab.className = "battle-move-stab";
+      stab.dataset.testid = `battle-move-stab-${slot}`;
+      stab.textContent = "STAB ×1.5";
+      metaRow.append(stab);
+    }
+  }
+  if (metaRow.childElementCount > 0) box.append(metaRow);
+
+  if (skill) {
+    const statsParts: string[] = [];
+    if (skill.effect?.kind === "damage" && skill.power > 0) statsParts.push(`위력 ${skill.power}`);
+    const acc = skill.hitRate ?? 100;
+    statsParts.push(`명중 ${acc >= 100 ? "100" : String(Math.round(acc))}`);
+    const statsNode = document.createElement("span");
+    statsNode.className = "battle-move-stats";
+    statsNode.textContent = statsParts.join(" · ");
+    box.append(statsNode);
+  }
+
+  if (!reason && skill) {
+    const eff = document.createElement("span");
+    eff.className = "battle-move-eff";
+    const showEff = !effectivenessFeedbackHidden(project.system.battleStaging)
+      && resolveBattleStaging(project.system.battleStaging).revealWeakness !== "never";
+    if (skill.effect?.kind !== "damage") {
+      eff.dataset.eff = "status";
+      eff.textContent = "변화";
+      box.append(eff);
+    } else if (showEff && foe && elementId) {
+      const mult = typeChartMultiplierForTypes(project, elementId, [], battlerTypes(project, foe));
+      const exact = exactEffectivenessBadge(mult);
+      eff.dataset.eff = exact.code;
+      eff.dataset.effMultiplier = String(mult);
+      eff.textContent = exact.text;
+      box.append(eff);
+    }
   }
   if (reason) {
     const why = document.createElement("span");
@@ -993,7 +1211,15 @@ function pokemonFightSubmenu(snapshot: BattleSnapshot, options: BattleCommandPan
     button.dataset.moveSlot = slot;
     nodes.push(button);
     // PP 0 은 우측 상자의 붉은 「PP 0/N」 이 이미 말한다 — 같은 뜻의 긴 문장을 또 쓰면 「뒤로」 와 겹쳤다(2026-10-21 PP-empty overlap). 버튼의 reason(title/aria)은 그대로.
-    infoNodes.push(moveInfoBox(slot, project, skill?.elementId, pp, skill?.maxPp, ppFailure ? undefined : reason));
+    infoNodes.push(moveInfoBox(slot, project, skill, pp, skill?.maxPp, ppFailure ? undefined : reason, foe, actor));
+  }
+  // GBA 4칸 기술 상자에서 빈 칸은 「-」로 채워 좌우 대칭을 지킨다(커서 탐색 대상에서 제외).
+  for (let emptySlot = moves.length; emptySlot < 4; emptySlot += 1) {
+    const empty = document.createElement("div");
+    empty.className = "battle-move-empty";
+    empty.setAttribute("aria-hidden", "true");
+    empty.textContent = "-";
+    nodes.push(empty);
   }
   // 3세대 화면의 우측 정보 상자: 커서가 선 기술의 PP·타입. 커서 연동은 CSS(형제 선택자)가 한다.
   nodes.push(...infoNodes);
@@ -1105,6 +1331,36 @@ function scopeLabel(scope: "self" | "ally" | "allAllies" | "enemy" | "allEnemies
   }
 }
 
+function buildCaptureBallButton(
+  item: CaptureItemSummary,
+  options: BattleCommandPanelOptions,
+  terms: ResolvedTerms,
+): HTMLButtonElement {
+  const detailParts: string[] = [];
+  if (item.oddsLabel) detailParts.push(`포획 ${item.oddsLabel}`);
+  if (item.activeBonusTag) detailParts.push(item.activeBonusTag);
+  else if (item.condition) detailParts.push(item.condition);
+  else if (item.multiplier !== 1) detailParts.push(`×${item.multiplier}`);
+  const detail = detailParts.join(" · ") || terms.capture;
+  const button = commandButton(`${item.name} x${item.count}`, `actor-capture-${item.itemId}`, "target", detail, () => {
+    options.beginTargetCommand({ kind: "capture", captureItemId: item.itemId });
+  });
+  if (item.oddsTier && item.oddsLabel) {
+    const oddsBadge = document.createElement("em");
+    oddsBadge.className = "battle-ball-odds";
+    oddsBadge.dataset.oddsTier = item.oddsTier;
+    oddsBadge.textContent = item.oddsLabel;
+    button.querySelector(".battle-command-text")?.querySelector("strong")?.after(oddsBadge);
+  }
+  if (item.activeBonusTag) {
+    const bonusBadge = document.createElement("em");
+    bonusBadge.className = "battle-ball-bonus";
+    bonusBadge.textContent = item.activeBonusTag;
+    button.querySelector(".battle-command-text")?.append(bonusBadge);
+  }
+  return button;
+}
+
 function itemSubmenu(snapshot: BattleSnapshot, options: BattleCommandPanelOptions, terms: ResolvedTerms): HTMLElement[] {
   const header = document.createElement("div");
   header.className = "battle-submenu-header";
@@ -1130,10 +1386,7 @@ function itemSubmenu(snapshot: BattleSnapshot, options: BattleCommandPanelOption
   }
   if (isPokemonMonsterActor(project, activeActor(snapshot))) {
     for (const item of captureItems(snapshot)) {
-      const detail = item.condition ?? (item.multiplier === 1 ? terms.capture : `x${item.multiplier}`);
-      nodes.push(commandButton(`${item.name} x${item.count}`, `actor-capture-${item.itemId}`, "target", detail, () => {
-        options.beginTargetCommand({ kind: "capture", captureItemId: item.itemId });
-      }));
+      nodes.push(buildCaptureBallButton(item, options, terms));
     }
   }
   return nodes;
@@ -1145,24 +1398,36 @@ function captureSubmenu(snapshot: BattleSnapshot, options: BattleCommandPanelOpt
   header.textContent = terms.capture;
   const nodes: HTMLElement[] = [header];
   for (const item of captureItems(snapshot)) {
-    const detail = item.condition ?? (item.multiplier === 1 ? terms.capture : `x${item.multiplier}`);
-    nodes.push(commandButton(`${item.name} x${item.count}`, `actor-capture-${item.itemId}`, "target", detail, () => {
-      options.beginTargetCommand({ kind: "capture", captureItemId: item.itemId });
-    }));
+    nodes.push(buildCaptureBallButton(item, options, terms));
   }
   return nodes;
 }
 
 function switchSubmenu(snapshot: BattleSnapshot, options: BattleCommandPanelOptions, terms: ResolvedTerms): HTMLElement[] {
+  const project = store.getCurrent();
   const header = document.createElement("div");
   header.className = "battle-submenu-header";
   header.textContent = snapshot.forcedSwitchActorId
-    ? (store.getCurrent().system.battleUiStyle === "pokemon" ? "다음은 누구를 내보낼까?" : "교체 필요") : "교체";
+    ? (project.system.battleUiStyle === "pokemon" ? "다음은 누구를 내보낼까?" : "교체 필요") : "교체";
   const nodes: HTMLElement[] = [header];
+  const foe = snapshot.enemies.find((enemy) => !enemy.defeated && enemy.hp > 0);
+  const showMatchup = !effectivenessFeedbackHidden(project.system.battleStaging)
+    && resolveBattleStaging(project.system.battleStaging).revealWeakness !== "never";
   for (const actor of switchCandidates(snapshot)) {
-    nodes.push(commandButton(actor.name, `actor-switch-${actor.recordId}`, "switch", `${store.getCurrent().system.battleUiStyle === "pokemon" ? "체력" : terms.hp} ${actor.hp}/${actor.maxHp}`, () => {
+    const button = commandButton(actor.name, `actor-switch-${actor.recordId}`, "switch", `${project.system.battleUiStyle === "pokemon" ? "체력" : terms.hp} ${actor.hp}/${actor.maxHp}`, () => {
       options.runActorCommand({ kind: "switch", targetActorId: actor.recordId });
-    }));
+    });
+    if (showMatchup && foe) {
+      const matchup = evaluateMatchupBadge(project, actor, foe);
+      if (matchup !== "neutral") {
+        const badge = document.createElement("em");
+        badge.className = "battle-switch-matchup";
+        badge.dataset.matchup = matchup;
+        badge.textContent = matchup === "advantage" ? "유리 ▲" : "불리 ▼";
+        button.querySelector(".battle-command-text")?.querySelector("strong")?.after(badge);
+      }
+    }
+    nodes.push(button);
   }
   return nodes;
 }

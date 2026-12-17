@@ -121,6 +121,7 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → `object-gen-v2` (비공개 서브레포 `MovieHolic-Plex/object-gen-v2` ↔ 모노레포 사본 `harness/object-gen-v2/`, 동기화 `npm run object-gen-v2:sync -- status|export|import`, 버전 고정 `tiledata/gen-kits.lock.json`)
   → 시드 `harness-data/object-gen-v2/seed.json` · `npm run harness -- object-gen-v2 status|init-batch|verify|sheet|pack|test|sync` · 문서 `openwiki/harnesses/object-gen-v2.md` · 스킬 `assistant-skills/object-gen-v2/SKILL.md`
   → 권장 LLM은 `gemini-4-carbon` (`thought_level: medium`) 전용이며, 모든 출력은 잠금 팔레트(`fable-city.json` `pv=0`)·이진 알파(`av=0`)·순흑 금지(`#000000` 0px) 기계 검증(`verify`)과 4배율 시트(`sheet`)를 통과해야 한다. 번들 시트·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
+  → **GBA/DS 포켓몬 라이크(Scarloxy 등) 고명도 파스텔 3/4 칩셋·타운 건물·자연물·실내 가구**를 그릴 때는 `oprn-beodeul` 중세 화풍 대신 **`--craft-spine gba-pokemon`** + `harness/object-gen-v2/references/guides/pokemon-craft-sheet.png` + `harness/object-gen-v2/palettes/gba-pokemon.json` (`hk>=0.58`, `dc<=0.10`, `dk<=0.85`, `fl<=0.55`, 권장 `gpt-6.3-astra medium`)와 전용 스킬 **`assistant-skills/pokemon-tile-gen/SKILL.md`** 를 사용한다.
 
 - **다양한 스타일·월드의 중·대형(`M`·`L`·`XL`) 고품질 건물을 조립형 건축 부품 타일셋과 다중 시공 토폴로지(중정·구름다리·비대칭탑·돌출포치·축대계단·캐노피·아케이드·회랑)로 제작·검증·번들 굽기 및 구형 건물 퇴역을 수행할 때**
   → `building-gen` (서브레포 사본 `harness/building-gen/`, 동기화 `npm run building-gen:sync -- status|export|import`)

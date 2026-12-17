@@ -64,31 +64,31 @@
     "count": 7180
   },
   "emerald_monster_climate": {
-    "digest": "c8ad3067e336155edf1903dddab7e0fb24e134d9f60e0abae596ba5b8db50cc4",
+    "digest": "2c3f7263c270b08b975248c0f1b8b4bb8e05d4483b654ed8964c1ca5dcbd48da",
     "count": 2576
   },
   "emerald_monster_coast": {
-    "digest": "70ecebd8c1c3b21178fe2a05b914dd0f58269945614b12b766c1694fd0a7f4f6",
+    "digest": "4298567866e77c410ae55dc12fa81c1e12f17de10258b791fc3ea54f3fa4d447",
     "count": 2816
   },
   "emerald_monster_dungeon": {
-    "digest": "1b045c495c27aaa77f16765107cdada0b11e482b5348783b3c86e73af0ee24c3",
+    "digest": "1cc88c2b49f1434a3c3fbff18542dd877ac22ba66b598a592ec6359254008453",
     "count": 2096
   },
   "emerald_monster_gyms": {
-    "digest": "a1dd6ef53f5795f74295998169869a5bec7a5c9318680b5df58d2e94e0bd1300",
+    "digest": "38c423fc6b4c9684e202be0861c99c59f823304a1cf9a8e673aef3cc6d215fde",
     "count": 2304
   },
   "emerald_monster_overworld": {
-    "digest": "8f3b99ecf28074a03f4c4b0f863276287f2cb8060284c1bfb873ea1f8ff54c89",
+    "digest": "625b11c514d4a4599fe5489af27a1b7afcb488c95acbde089fecea3f14639492",
     "count": 2400
   },
   "emerald_monster_rooms": {
-    "digest": "e7452f52432615b631b842facaad32a5274f771e8e6c4f8188fcddcdeb40a56e",
+    "digest": "29a60acf76bfd49d26a03c9da915061bfe7a464dc7fc6bd8483813995e87cc4c",
     "count": 1648
   },
   "emerald_monster_wild": {
-    "digest": "927f5e517c75ab3feb2a4f548e38fe146293d73db4d5831f9761eb07a84f5b81",
+    "digest": "ef3fdfccc2c4439c5f742b3d60ebd92f34eb4c981b9211df30bb0222b2e09674",
     "count": 2096
   },
   "farm_valley": {
@@ -167,12 +167,40 @@
     "digest": "46e898f035c434d798ab3735b43ce59ab821d3b68ea60f712f135d38d2362b58",
     "count": 7314
   },
+  "scarloxy_chipset_city": {
+    "digest": "e2763ed24997c56295a8d2fd062cb9a73621a27351a107890b240425aca0c754",
+    "count": 480
+  },
+  "scarloxy_chipset_dungeon_gym": {
+    "digest": "8272ebd8a29e298cbf5d2d98799e90acd440d93e32c382e8bf2e7ad4bbc74a5a",
+    "count": 480
+  },
   "scarloxy_chipset_grassland": {
     "digest": "ae3a7e39f6a37be7ee8985995924f5e924a5e67432285f7466d4a008cd7c4616",
     "count": 480
   },
+  "scarloxy_chipset_harbor": {
+    "digest": "6354bed5f4050376a655a4c36a7befc2e1f0a6e8e7fa0648e4c4b5b8d3e71087",
+    "count": 480
+  },
   "scarloxy_chipset_indoor": {
     "digest": "dfbf7a5c4ce0f67e9131f459c64676be952032b26e7b5ff45293f94241929800",
+    "count": 480
+  },
+  "scarloxy_chipset_interior_props": {
+    "digest": "8c61291442da6e9cacfce60648f40c36d690919f3aadf70362a10898bbc52605",
+    "count": 480
+  },
+  "scarloxy_chipset_marsh_factory": {
+    "digest": "34259d6dbddb546e5b66b40b915a3a12574b7d39173e64dc8e0b615daf214982",
+    "count": 480
+  },
+  "scarloxy_chipset_traditional": {
+    "digest": "7a6a8c80bff657ded1c7d34c411892b756e54a39d1557bb8790bb9a109785d10",
+    "count": 480
+  },
+  "scarloxy_chipset_volcano": {
+    "digest": "f2d2c529057b28e440194349b49fd4023eaa2b47ade3c829c950281fa2c7e173",
     "count": 480
   },
   "scarloxy_chipset_wilds": {

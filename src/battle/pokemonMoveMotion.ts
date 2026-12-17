@@ -30,8 +30,53 @@ const STRIKE_ANIMATION = /thunder|lightning|bolt|holy_beam|judg|meteor|earth_spi
 /** 물리 기술이어도 몸이 아니라 무언가를 던지는 이펙트 */
 const THROWN_ANIMATION = /projectile|shot|throw|needle|knife|dagger|kunai|shuriken|volley|arrow|bomb/;
 
+export type ScarloxyBattleAnimKey = "fire" | "green" | "ice" | "splash" | "scratch" | "explosion";
+
+let latestImpactAnimKey: ScarloxyBattleAnimKey = "scratch";
+
+/** 최근 `pokemonMoveMotion` 호출에서 해석된 타입별 픽셀 타격 이펙트 키. */
+export function getLatestPokemonImpactAnimKey(): ScarloxyBattleAnimKey {
+  return latestImpactAnimKey;
+}
+
+/** 기술 속성·애니메이션·움직임 종류 → Scarloxy 4프레임(384×96) 픽셀 타격 이펙트 키. */
+export function pokemonImpactAnimKey(
+  skill: Pick<SkillRecord, "elementId" | "animationId" | "effect" | "moveMotion" | "scope"> | undefined,
+): ScarloxyBattleAnimKey {
+  const elem = (skill?.elementId ?? "").toLowerCase();
+  const anim = (skill?.animationId ?? "").toLowerCase();
+  const combined = `${elem} ${anim}`;
+  if (/fire|flame|ember|burn|heat|magma|불/.test(combined)) return "fire";
+  if (/ice|frost|blizz|snow|hail|freeze|얼음|냉기/.test(combined)) return "ice";
+  if (/water|aqua|hydro|surf|splash|bubble|rain|물/.test(combined)) return "splash";
+  if (/grass|leaf|vine|razor|seed|petal|bug|poison|venom|sludge|wind|aero|풀|벌레|독|바람/.test(combined)) return "green";
+  if (/thunder|volt|electric|bolt|spark|earth|quake|rock|stone|meteor|dark|shadow|psychic|dragon|holy|blast|explod|boom|전기|번개|땅|바위|악|에스퍼|드래곤/.test(combined)) return "explosion";
+  if (skill?.scope === "allEnemies") return "explosion";
+  return "scratch";
+}
+
+/** Scarloxy 전투 이펙트 리소스 ID (`scarloxy-battle-anim-{fire,green,ice,splash,scratch,explosion}`). */
+export function pokemonImpactAnimResourceId(
+  skill: Pick<SkillRecord, "elementId" | "animationId" | "effect" | "moveMotion" | "scope"> | undefined,
+): string {
+  return `scarloxy-battle-anim-${pokemonImpactAnimKey(skill)}`;
+}
+
+/** 색상·움직임 종류에서 픽셀 이펙트 키를 추론하는 폴백(스킬 레코드 없이 색만 넘어온 경우). */
+export function pokemonImpactAnimKeyForColor(color: string, motion: PokemonMoveMotion): ScarloxyBattleAnimKey {
+  const hex = color.toLowerCase();
+  if (hex === "#ff7a26") return "fire";
+  if (hex === "#9be8ff") return "ice";
+  if (hex === "#3d9dff") return "splash";
+  if (hex === "#5fd04a" || hex === "#9dffc8" || hex === "#b456e0") return "green";
+  if (hex === "#ffe23d" || hex === "#c08a4a" || hex === "#8a4ad0" || hex === "#fff3a8" || hex === "#ff8ad8") return "explosion";
+  if (motion === "area" || motion === "strike") return "explosion";
+  return "scratch";
+}
+
 /** 기술 레코드 → 움직임 종류. 기술이 없으면(일반 공격·적 기본 공격) 접촉이다. */
-export function pokemonMoveMotion(skill: Pick<SkillRecord, "effect" | "scope" | "animationId" | "moveMotion"> | undefined): PokemonMoveMotion {
+export function pokemonMoveMotion(skill: Pick<SkillRecord, "effect" | "scope" | "animationId" | "moveMotion"> & { readonly elementId?: string } | undefined): PokemonMoveMotion {
+  latestImpactAnimKey = pokemonImpactAnimKey(skill);
   if (!skill) return "contact";
   if (isPokemonMoveMotion(skill.moveMotion)) return skill.moveMotion;
   const effect = skill.effect;

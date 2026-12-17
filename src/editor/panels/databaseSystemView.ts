@@ -131,6 +131,7 @@ import {
   keepsExplicitDefaultResolution,
   normalizePlayResolution,
   PLAY_RESOLUTION_LIMITS,
+  PLAY_RESOLUTION_REFERENCE_TILE_SIZE,
   resolvePlayResolution,
 } from "@/project/playResolution";
 import { setDatabaseSubLocation } from "@/editor/panels/databaseWayfinding";
@@ -167,7 +168,7 @@ const TITLE_PRESENTATION_MODES = ["text", "graphic", "both"] as const satisfies 
 const TITLE_PARTICLE_PRESET_OPTIONS = ["none", "snow", "rain", "fireflies", "stars"] as const satisfies readonly ("none" | TitleParticlePreset)[];
 const TITLE_INTRO_LOGO_OPTIONS = ["none", "fadeIn", "riseIn"] as const satisfies readonly TitleIntroLogoAnimation[];
 const TITLE_INTRO_MENU_OPTIONS = ["none", "fadeIn", "slideUp"] as const satisfies readonly TitleIntroMenuAnimation[];
-const PLAY_RESOLUTION_PRESETS = ["320x240", "384x216", "480x270", "426x240", "640x360", "640x480", "custom"] as const;
+const PLAY_RESOLUTION_PRESETS = ["1280x720", "1920x1080", "640x360", "480x270", "384x216", "640x480", "320x240", "426x240", "custom"] as const;
 type PlayResolutionPreset = (typeof PLAY_RESOLUTION_PRESETS)[number];
 
 /** 시스템 탭 좌측 섹션 내비 슬러그 — SYSTEM_SECTION_ORDER 순서가 곧 내비 순서. */
@@ -536,6 +537,26 @@ function systemSectionNodes(
             else delete draft.system.monsterBattleParty;
           });
         }),
+        checkboxField(
+          "맵 전환 시 자동 지역명 표지판",
+          "db-field-system-auto-location-banner",
+          project.system.autoLocationBanner ?? (project.system.monsterCollection === true),
+          (checked) => {
+            updateSystem((draft) => {
+              draft.system.autoLocationBanner = checked;
+            });
+          },
+        ),
+        checkboxField(
+          "풀숲 걸음 잎사귀 흔들림",
+          "db-field-system-tall-grass-rustle",
+          project.system.tallGrassRustle ?? (project.system.monsterCollection === true),
+          (checked) => {
+            updateSystem((draft) => {
+              draft.system.tallGrassRustle = checked;
+            });
+          },
+        ),
         ...obedienceCapFields(project, rerender),
         checkboxField("클릭(탭)으로 걷기", "db-field-system-pointer-movement", project.system.pointerMovement === true, (checked) => {
           updateSystem((draft) => {
@@ -998,12 +1019,14 @@ function playResolutionFieldset(project: Project, rerender: SystemRefresh): HTML
   const preset = playResolutionPreset(resolution);
   const presetSelect = el("select", { dataset: { testid: "db-field-system-resolution-preset" } }) as HTMLSelectElement;
   const labels: Record<PlayResolutionPreset, string> = {
-    "320x240": "320 × 240 · 클래식 4:3",
-    "384x216": "384 × 216 · 밀착 와이드 16:9 (공포·클로즈업, FHD 5배)",
-    "480x270": "480 × 270 · 표준 와이드 16:9 (JRPG·스토리 기본, FHD 4배)",
-    "426x240": "426 × 240 · 와이드 (정수 배율 안 맞음)",
-    "640x360": "640 × 360 · 넓은 와이드 16:9 (농장·액션 기본, FHD 3배)",
+    "1280x720": "1280 × 720 · HD 와이드 16:9 (기본 추천)",
+    "1920x1080": "1920 × 1080 · Full HD 16:9",
+    "640x360": "640 × 360 · 레트로 넓은 와이드 16:9 (FHD 3배)",
+    "480x270": "480 × 270 · 레트로 표준 와이드 16:9 (FHD 4배)",
+    "384x216": "384 × 216 · 레트로 밀착 와이드 16:9 (FHD 5배)",
     "640x480": "640 × 480 · 확장 4:3",
+    "320x240": "320 × 240 · 클래식 4:3",
+    "426x240": "426 × 240 · 와이드 (정수 배율 안 맞음)",
     custom: "직접 입력",
   };
   for (const value of PLAY_RESOLUTION_PRESETS) {
@@ -1059,13 +1082,15 @@ function playResolutionFieldset(project: Project, rerender: SystemRefresh): HTML
 
 /**
  * 「보기 범위」 — 해상도와 카메라 배율을 한 번에 고른다(둘이 함께 시야를 정한다). 16px 칸 기준 칸 수를 보여 준다.
- * 2026-10-20 사용자 결정: 기본 480×270·배율 1(30×17칸)을 추천, 넓게·가깝게는 640×360 의 배율 1·2.
+ * 2026-12-17 사용자 결정: 논리 해상도 기본값을 1280×720 HD(배율 3 = 26.7×15칸)로 상향.
  */
 const VIEW_PRESETS = [
-  { id: "wide", label: "넓게 · 640 × 360 · 배율 1 (16px 칸 40 × 22.5, 농장·액션)", width: 640, height: 360, zoom: 1 },
-  { id: "default", label: "표준 · 480 × 270 · 배율 1 (16px 칸 30 × 17, JRPG·스토리 추천)", width: 480, height: 270, zoom: 1 },
-  { id: "closeup", label: "밀착 · 384 × 216 · 배율 1 (16px 칸 24 × 13.5, 공포·클로즈업)", width: 384, height: 216, zoom: 1 },
-  { id: "close", label: "가깝게 · 640 × 360 · 배율 2 (16px 칸 20 × 11)", width: 640, height: 360, zoom: 2 },
+  { id: "default", label: "표준 HD · 1280 × 720 · 배율 3 (16px 칸 26.7 × 15, JRPG·포켓몬·스토리·연애 기본 추천)", width: 1280, height: 720, zoom: 3 },
+  { id: "closeup", label: "밀착 HD · 1280 × 720 · 배율 4 (16px 칸 20 × 11.25, 공포·클로즈업 추천)", width: 1280, height: 720, zoom: 4 },
+  { id: "wide", label: "넓게 HD · 1280 × 720 · 배율 2 (16px 칸 40 × 22.5, 농장·액션)", width: 1280, height: 720, zoom: 2 },
+  { id: "retro-default", label: "레트로 표준 · 480 × 270 · 배율 1 (16px 칸 30 × 17)", width: 480, height: 270, zoom: 1 },
+  { id: "retro-wide", label: "레트로 넓게 · 640 × 360 · 배율 1 (16px 칸 40 × 22.5)", width: 640, height: 360, zoom: 1 },
+  { id: "retro-closeup", label: "레트로 밀착 · 384 × 216 · 배율 1 (16px 칸 24 × 13.5)", width: 384, height: 216, zoom: 1 },
 ] as const;
 
 /** 지금 해상도·배율이 맞는 「보기 범위」 id. 없으면 custom. 빠른 선택·가로·세로·배율을 바꾼 뒤에도 같은 함수로 다시 맞춘다. */
@@ -1249,7 +1274,7 @@ function cameraZoomField(rerender: SystemRefresh): HTMLElement {
 }
 
 function playResolutionDiagnostics(project: Project, resolution: Readonly<PlayResolution>): HTMLElement {
-  const analysis = analyzePlayResolution(resolution, project.maps);
+  const analysis = analyzePlayResolution(resolution, project.maps, PLAY_RESOLUTION_REFERENCE_TILE_SIZE, resolveCameraZoom(project.system));
   const viewport = estimatedTestPlayViewport();
   const fitScale = calculatePlaySurfaceScale(viewport.width, viewport.height, resolution.width, resolution.height, resolvePlaySurfaceScaleMode(project));
   const incompatible = analysis.incompatibleMaps;
