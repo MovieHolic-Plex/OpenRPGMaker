@@ -188,6 +188,8 @@ export function validateSystem(value: unknown): void {
     if (touchControls.stick !== undefined) requireString("system.touchControls.stick", touchControls.stick);
   }
   if (system.monsterBattleParty !== undefined) requireBoolean("system.monsterBattleParty", system.monsterBattleParty);
+  if (system.autoLocationBanner !== undefined) requireBoolean("system.autoLocationBanner", system.autoLocationBanner);
+  if (system.tallGrassRustle !== undefined) requireBoolean("system.tallGrassRustle", system.tallGrassRustle);
   if (system.giftSystem !== undefined) requireBoolean("system.giftSystem", system.giftSystem);
   if (system.socialLoop !== undefined) {
     const socialLoop = requireRecord("system.socialLoop", system.socialLoop);

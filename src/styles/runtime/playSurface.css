@@ -665,9 +665,9 @@
 /* 고해상도 무대(높이/240 ≥ 1.5, playSurface.ts hiresUiZoom): 320×240 기준으로 그린 글자 UI 를 무대 배율만큼 키운다.
    zoom 은 퍼센트 위치(left:10% 등)는 그대로 두고 글자·px 여백만 키운다. 말풍선(.dialogue-balloon)은 무대 논리 px 좌표(left/top)에
    직접 꽂으므로 zoom 을 걸면 위치까지 배율만큼 밀려나 캐릭터에서 이탈한다 — 반드시 제외한다. 양쪽 전신 대화창(data-dialogue-stage)은
-   자기 --dialogue-ui-scale 로 이미 키우므로 빼고, 에메랄드 타이틀은 자기 격자 규칙이 있어 뺀다. */
-[data-hires-ui] .dialogue-overlay:not([data-dialogue-stage]):not(.balloon-active) > .dialogue-box:not(.dialogue-balloon),
-[data-hires-ui] .rm-title-screen:not([data-monster-style]) > :is(.rm-title-screen-title, .rm-title-screen-logo, .rm-title-logo-subtitle, .rm-title-menu, .rm-title-kicker, .rm-title-subtitle, .rm-title-press-start, .rm-title-editorial-copy),
+   자기 --dialogue-ui-scale 로 이미 키우므로 빼고, 에메랄드 휴대기 대사창(data-monster-style="emerald")은 2× 고정 스케일을 따로 쓴다. */
+[data-hires-ui] .dialogue-overlay:not([data-dialogue-stage]):not([data-monster-style="emerald"]):not(.balloon-active) > .dialogue-box:not(.dialogue-balloon),
+[data-hires-ui] .rm-title-screen > :is(.rm-title-screen-title, .rm-title-screen-logo, .rm-title-logo-subtitle, .rm-title-menu, .rm-title-kicker, .rm-title-subtitle, .rm-title-press-start, .rm-title-editorial-copy),
 [data-hires-ui] .cinematic-narration,
 [data-hires-ui] .cinematic-skip-hint,
 [data-hires-ui] .play-stage > .runtime-overlay[data-testid="cutscene-skip-hint"] {

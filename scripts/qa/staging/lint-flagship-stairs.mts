@@ -3,7 +3,7 @@
 const { createFlagshipDemoProject } = await import("../../../src/project/flagship");
 const { lintStairEntrances } = await import("../../../src/project/lint/stairEntranceLint");
 const { findPlacedStairs } = await import("../../../src/project/stairs/detect");
-const demos = [["first-love", "첫사랑"], ["chrono-bell", "Fallen Star"], ["emerald-crown", "Astra Horizon"]] as const;
+const demos = [["chrono-bell", "Fallen Star"], ["emerald-crown", "Astra Horizon"]] as const;
 const out: Record<string, unknown> = {};
 for (const [id, label] of demos) {
   let project;

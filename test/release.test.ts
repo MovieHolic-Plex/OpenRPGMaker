@@ -1350,7 +1350,7 @@ describe("releaseTooling", () => {
     });
 
     it("sortDemosByWeight 는 가장 무거운 chrono-bell 을 맨 앞에 둔다", () => {
-      expect(sortDemosByWeight(["maou-konbini", "chrono-bell", "first-love"])).toEqual(["chrono-bell", "first-love", "maou-konbini"]);
+      expect(sortDemosByWeight(["emerald-crown", "chrono-bell", "first-love"])).toEqual(["chrono-bell", "first-love", "emerald-crown"]);
     });
 
     it("isDemoCacheInputRelevant 는 에디터·Electron·타입 전용 경로를 제외하고 flagship 스코프에서는 데모 핵심 경로만 추적한다", () => {

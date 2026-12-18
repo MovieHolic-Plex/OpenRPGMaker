@@ -105,7 +105,7 @@ for (const [index, entry] of cases.entries()) {
       const editorProject = store.getCurrent();
       let project: Project;
       if (fixture === "maou") {
-        const { createMaouKonbiniFlagshipDemo } = await import("/src/project/flagship/maouKonbini.ts");
+        const { createMaouKonbiniFlagshipDemo } = await import("/test/fixtures/maouKonbini/maouKonbini.ts");
         project = createMaouKonbiniFlagshipDemo().project;
       } else if (fixture === "built") {
         const { createBlankProject } = await import("/src/project/defaults/blankProject.ts");

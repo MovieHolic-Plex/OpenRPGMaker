@@ -117,6 +117,50 @@ function isBottomCut(image: HTMLImageElement): boolean {
   }
 }
 
+const VS_CUTIN_CAST: Readonly<Record<string, { readonly theme: string; readonly role: string; readonly name: string; readonly bustPath: string }>> = {
+  astra_naru: { theme: "naru", role: "RIVAL", name: "나루", bustPath: "/assets/emerald-monster/cast-pixel64/naru/bust-angry.png" },
+  astra_yurim: { theme: "yurim", role: "GYM LEADER", name: "유림", bustPath: "/assets/emerald-monster/cast-pixel64/yurim/bust-angry.png" },
+  astra_muyeong: { theme: "muyeong", role: "SHRINE KEEPER", name: "무영", bustPath: "/assets/emerald-monster/cast-pixel64/muyeong/bust-serious.png" },
+  astra_agent: { theme: "agent", role: "TEAM SCOUT", name: "요원", bustPath: "/assets/emerald-monster/cast-pixel64/agent/bust-angry.png" },
+};
+
+function mountVsCutInBanner(root: HTMLElement, project: Project, troopId: string): HTMLElement | undefined {
+  const troop = project.database.troops.find((entry) => entry.id === troopId);
+  const frontId = troop?.trainerSprite?.front;
+  if (!frontId) return undefined;
+  const spec = VS_CUTIN_CAST[frontId];
+  if (!spec) return undefined;
+  const banner = document.createElement("div");
+  banner.className = "emerald-vs-cutin";
+  banner.dataset.testid = "emerald-vs-cutin";
+  banner.dataset.vsTheme = spec.theme;
+  banner.setAttribute("aria-hidden", "true");
+
+  const vs = document.createElement("span");
+  vs.className = "emerald-vs-cutin-badge";
+  vs.textContent = "VS";
+
+  const title = document.createElement("div");
+  title.className = "emerald-vs-cutin-title";
+  const role = document.createElement("span");
+  role.className = "emerald-vs-cutin-role";
+  role.textContent = spec.role;
+  const name = document.createElement("span");
+  name.className = "emerald-vs-cutin-name";
+  name.textContent = troop?.name ? troop.name.replace(/^(?:라이벌|관장|단장)\s*/u, "") : spec.name;
+  title.append(role, name);
+
+  const bust = document.createElement("img");
+  bust.className = "emerald-vs-cutin-bust";
+  bust.alt = "";
+  bust.src = withInlineAsset(spec.bustPath);
+
+  banner.append(vs, title, bust);
+  root.append(banner);
+  banner.addEventListener("animationend", () => banner.remove(), { once: true });
+  return banner;
+}
+
 /** One pair per battle, outside field roster reconciliation. Loading/error never hides the real battlers.
  *  단계(BattleDirectorState): intro(둘이 양쪽에서 미끄러져 들어온다) → foe(상대가 볼을 던지고 나간다, 상대 몬스터 등장)
  *  → hero(내가 볼을 던지고 나간다, 내 몬스터 등장). 그림이 계약대로 없으면 마운트하지 않아 연출 없이 지금처럼 시작한다. */
@@ -134,6 +178,8 @@ export function mountEmeraldTrainerIntro(root: HTMLElement, project: Project, se
   let destroyed = false;
   let failed = false;
   let ready = 0;
+  let vsShown = false;
+  let vsBanner: HTMLElement | undefined;
   // 던지기 시트가 없으면 인물이 걸어 나간 뒤(지연 200ms + 퇴장 380ms)에 몬스터가 나온다 — 250ms 에 내보내면 나가는 인물과 막 나온 몬스터가
   // 330ms 동안 한 받침 위에 겹쳐 섰다(r5b 설치 정지 화면, 2026-10-22).
   // 구슬 그림이 있으면(layer.dataset.sendoutOrb) 몬스터는 구슬이 받침에 떨어져 번쩍인 뒤에 나온다:
@@ -152,6 +198,10 @@ export function mountEmeraldTrainerIntro(root: HTMLElement, project: Project, se
       layer.dataset.phase = phase;
       root.dataset.emeraldTrainerIntro = phase;
       root.style.setProperty('--emerald-reveal-ms', `${revealMs(phase === 'foe' ? pair.opponentThrow : pair.heroThrow)}ms`);
+      if (phase === 'intro' && !vsShown) {
+        vsShown = true;
+        vsBanner = mountVsCutInBanner(root, project, snapshot.troopId);
+      }
       // 내 구슬은 마지막 던지기 칸(빈손 마무리)이 뜨는 때 출발한다. 시트는 steps(N-1, end) 로 --throw-ms(N×80ms) 동안 밀리므로
       // 마지막 칸은 정확히 --throw-ms 에 뜬다 — (N-1)×80ms 에 출발시키면 3칸 그림 속 구슬과 날아가는 구슬이 두 개 보였다.
       if (pair.heroThrow?.frames) layer.style.setProperty('--orb-hero-start', `${pair.heroThrow.frames * THROW_FRAME_MS}ms`);
@@ -248,6 +298,7 @@ export function mountEmeraldTrainerIntro(root: HTMLElement, project: Project, se
     },
     destroy() {
       destroyed = true;
+      vsBanner?.remove();
       for (const image of layer.querySelectorAll('img')) { image.onload = null; image.onerror = null; image.removeAttribute('src'); }
       layer.remove();
       delete root.dataset.emeraldTrainerIntro;

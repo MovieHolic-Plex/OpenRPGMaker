@@ -21,10 +21,7 @@ type Apply = (project: Project, exec?: LoreExec) => void;
 const LORE: Record<string, () => Promise<Apply>> = {
   "chrono-bell": async () => (await import("@/project/flagship/fallen/lore")).applyFallenStarLore,
   "emerald-crown": async () => (await import("@/project/flagship/emeraldCrownLore")).applyEmeraldCrownLore,
-  "shitamachi-fourth-season": async () => (await import("@/project/flagship/shitamachiLore")).applyShitamachiLore,
-  "first-love": async () => (await import("@/project/flagship/firstLoveLore")).applyFirstLoveLore,
-  "maou-konbini": async () => (await import("@/project/flagship/maouKonbiniLore")).applyMaouKonbiniLore,
-  "storm-bastion": async () => (await import("@/project/flagship/stormBastion")).applyStormBastionLore,
+  "festival-heart": async () => (await import("@/project/flagship/festivalHeartLore")).applyFestivalHeartLore,
 };
 
 const demo = argOf("demo");

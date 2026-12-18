@@ -88,6 +88,9 @@ def pixel_sha256(path: str | Path) -> str:
     return h.hexdigest()
 
 
+CRAFT_SPINES = ("oprn-beodeul", "gba-pokemon")
+
+
 @dataclass(frozen=True)
 class SpriteReport:
     path: Path
@@ -104,6 +107,8 @@ class SpriteReport:
     errors: tuple[str, ...]
     dark_outline_ratio: float = 0.0
     flat_rect_ratio: float = 0.0
+    high_key_ratio: float = 0.0
+    dark_crevice_ratio: float = 0.0
 
     @property
     def ok(self) -> bool:
@@ -176,6 +181,7 @@ def verify_sprite(
     urban_class: str | None = None,
     check_craft: bool = False,
     forbid_building_footprint: bool = False,
+    craft_spine: str = "oprn-beodeul",
 ) -> SpriteReport:
     p = Path(path)
     im = Image.open(p).convert("RGBA")
@@ -221,12 +227,17 @@ def verify_sprite(
     adj_cnt = 0
     perim_total = 0
     perim_dark = 0
+    interior_total = 0
+    interior_dark = 0
+    high_key_cnt = 0
     for y in range(h):
         row_off = y * w
         for x in range(w):
             lv = l_grid[row_off + x]
             if lv is None:
                 continue
+            if lv >= 54.0:
+                high_key_cnt += 1
             if x + 1 < w:
                 rv = l_grid[row_off + x + 1]
                 if rv is not None:
@@ -251,8 +262,14 @@ def verify_sprite(
                 perim_total += 1
                 if lv < 15.0:
                     perim_dark += 1
+            else:
+                interior_total += 1
+                if lv < 38.0:
+                    interior_dark += 1
     adj_dl = (adj_sum / adj_cnt) if adj_cnt > 0 else 0.0
     dark_outline_ratio = (perim_dark / perim_total) if perim_total > 0 else 0.0
+    high_key_ratio = (high_key_cnt / opaque) if opaque > 0 else 0.0
+    dark_crevice_ratio = (interior_dark / interior_total) if interior_total > 0 else 0.0
     max_flat_area = _largest_solid_rect_area(rgb_grid, w, h) if opaque > 0 else 0
     flat_rect_ratio = (max_flat_area / opaque) if opaque > 0 else 0.0
 
@@ -276,10 +293,20 @@ def verify_sprite(
             errors.append(
                 f"craft_dark_outline_ratio={dark_outline_ratio:.2f} (>0.85; use material-tinted sel-out, not uniform pitch-dark border)"
             )
-        if opaque >= 64 and flat_rect_ratio > 0.45:
+        max_flat = 0.55 if craft_spine == "gba-pokemon" else 0.45
+        if opaque >= 64 and flat_rect_ratio > max_flat:
             errors.append(
-                f"craft_flat_rect_ratio={flat_rect_ratio:.2f} (>0.45; break up flat fillRect surfaces with 2-4px clusters)"
+                f"craft_flat_rect_ratio={flat_rect_ratio:.2f} (>{max_flat:.2f}; break up flat fillRect surfaces with 2-4px clusters)"
             )
+        if craft_spine == "gba-pokemon":
+            if interior_total >= 48 and dark_crevice_ratio > 0.10:
+                errors.append(
+                    f"pokemon_dark_crevice_ratio={dark_crevice_ratio:.2f} (>0.10; avoid heavy dark medieval grout/crevices — use clean high-key 3-tone cel shading)"
+                )
+            if opaque >= 64 and high_key_ratio < 0.58:
+                errors.append(
+                    f"pokemon_high_key_ratio={high_key_ratio:.2f} (<0.58; keep >=58% of opaque pixels in bright sunny OKLab L>=54 GBA mid/highlight tones)"
+                )
     if forbid_building_footprint and urban_class is None and w >= 64 and h >= 80:
         errors.append(
             f"building_footprint_guard={w}x{h} (>=4x5 tiles; buildings/shops/kiosks must use building-gen, or pass --allow-large-prop)"
@@ -309,4 +336,6 @@ def verify_sprite(
         errors=tuple(errors),
         dark_outline_ratio=dark_outline_ratio,
         flat_rect_ratio=flat_rect_ratio,
+        high_key_ratio=high_key_ratio,
+        dark_crevice_ratio=dark_crevice_ratio,
     )

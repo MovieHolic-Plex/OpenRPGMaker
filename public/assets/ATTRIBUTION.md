@@ -249,6 +249,12 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - Paired 5-expression 64×64 pixel-art dialogue busts (`shared/portraits/sc-*/bust-{base,happy,sad,angry,surprised}.png`, 160 PNGs; 16-color indexed quantize, binary alpha, Astra cast-portrait Stage-1 + blind canary VQA locked) and zero-resize 1:1 48×48 close-up faces (`generated/faceset/missing-scarloxy-people1.png` and `missing-scarloxy-people2.png`, `#82b9e4` backdrop, sliced via `node scripts/slice-faceset-sheets.mjs`).
 - Pairing: `src/assets/scarloxyPeopleCharsets.json`, `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_scarloxy_people15..18`), and `src/assets/sharedPortraitAssets.ts` (`CAST_PORTRAIT_SETS`).
 
+### ScarloxyPeople 19 & Astra Horizon Cast-v3 5-Expression Pixel-HD Portraits (2026-12-15)
+
+- 8 bespoke empty-handed 24×32 12-frame walking sprites (`generated/charsets/ScarloxyPeople19.png`, slots 0–7: Hero 하늘, Rival 나루, Prof. 오르비스, Gym Leader 유림, Nocturne Boss 무영, Nocturne Agent, Center Nurse, Mom) authored via `char-gen-v3` (`gpt-6.3-astra` `medium`, `doll12` on Scarloxy MPWSP01 CC-BY-4.0 proportions, mechanical `strict_ok` 8/8 + canary-backed blind QA 8/8 PASS with 2/2 decoys rejected).
+- Paired 5-expression `pixel-hd` (~132×144) dialogue busts and full-body portraits (`emerald-monster/cast-v3/{hero,naru,professor,yurim,muyeong,agent,nurse,mom}/bust-{base,happy,sad,angry,surprised}.png` and `full-base.png`; provenance in `public/assets/emerald-monster/cast-v3/provenance.json`).
+- Registered in `src/assets/scarloxyPeopleCharsets.json` (`sheets: 19`) and `src/assets/astraCast.ts`.
+
 ### Undead 1–2 EasyRPG RTP Zombie & Undead Charsets (2026-11-30)
 
 - 16 walking zombie & undead sprites (`generated/charsets/Undead1.png`–`Undead2.png`, 288×256 RGBA, 8 slots per sheet × 12 frames) authored via `char-gen-v2` (`gemini-4-carbon`, `full12` mode, 2-stage mechanical + blind visual QA locked) on 16 official EasyRPG RTP 24×32 walking bases (`People1:0,1,3,4`, `People3:4,6,7`, `People4:4`, `People5:3`, `Actor1:2,6`, `Actor2:3`, `Actor3:0,2`, `Actor4:5,6`).

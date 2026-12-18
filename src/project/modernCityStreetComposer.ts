@@ -10,6 +10,7 @@
 //   소품·나무의 ★(통행 가능 윗줄) 칸도 건물·다른 소품 칸과 겹치지 않는다. 같은 건물 종류는 한 맵에 둘까지, 이웃끼리 같은 종류 금지.
 // 순수 함수다(프로젝트를 모른다). 칸 번호는 호출자가 준 사전(palette)에서 — 도구는 번들 정의에서 만든다(modernCityPaletteFromTileset).
 
+import retiredObjects from "@/assets/retiredObjects.json" with { type: "json" };
 import type { MapTransit } from "./mapTransit";
 import type { StructurePlacement } from "./types";
 import { composeKoreanDistrict } from "./modernCityKoreanDistrict";
@@ -961,6 +962,23 @@ export function modernCityPaletteFromTileset(def: {
       : undefined;
     kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, ...(k.ai?.access ? { access: k.ai.access } : derivedAccess ? { access: derivedAccess } : {}), ...(k.name ? { name: k.name } : {}), ...(k.ai?.tags ? { tags: k.ai.tags } : {}), ...(cells ? { cells } : {}), ...(k.ai?.roofFace ? { roof: k.ai.roofFace } : {}) });
   }
+  const retiredMc = (retiredObjects.objects as Record<string, Record<string, { readonly replacedBy?: string }>>).modern_city ?? {};
+  const upgrades = new Map<string, string>();
+  for (const [oldId, info] of Object.entries(retiredMc)) {
+    const targetId = info?.replacedBy;
+    if (!targetId || retiredMc[targetId]) continue;
+    const oldKit = kits.get(oldId);
+    const nextKit = kits.get(targetId);
+    if (oldKit && nextKit && oldKit.width === nextKit.width && oldKit.height === nextKit.height) {
+      upgrades.set(oldId, targetId);
+    }
+  }
   const bld = [...kits.keys()].filter((id) => id.startsWith("mc-bgen-") || id.startsWith("mc-bld-"));
-  return { group: (id) => groups.get(id) ?? [], kit: (id) => kits.get(id), buildingKits: () => bld, kitIds: () => [...kits.keys()], autotile: (id) => autotiles.get(id) };
+  return {
+    group: (id) => groups.get(id) ?? [],
+    kit: (id) => kits.get(upgrades.get(id) ?? id) ?? kits.get(id),
+    buildingKits: () => bld,
+    kitIds: () => [...kits.keys()],
+    autotile: (id) => autotiles.get(id),
+  };
 }

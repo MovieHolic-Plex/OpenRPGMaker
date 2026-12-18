@@ -21,10 +21,12 @@ export function configureEmeraldMonsterStyle(project: Project): void {
   project.system.menuUiStyle = 'field-list';
   project.system.battleUiStyle = 'pokemon';
   project.system.battleFlow = 'strict';
-  // Existing viewport minimum is 320x240: author the GBA 240x160 view at exact 2x.
-  project.system.playResolution = { width: 480, height: 320 };
-  project.system.cameraZoom = 2;
+  // 1280×720 HD 표준 시야(3× = 26.7×15칸): 지붕·등대·해변까지 시원하게 잡히면서 정수 3× 도트와 HD UI를 유지한다(2026-12-17 오너 결정).
+  project.system.playResolution = { width: 1280, height: 720 };
+  project.system.cameraZoom = 3;
   project.system.dialogueStyle = 'handheld';
+  project.system.autoLocationBanner ??= true;
+  project.system.tallGrassRustle ??= true;
   project.system.fieldHud = {
     ...project.system.fieldHud, theme: 'collector', font: 'pixel', menuStyle: 'project',
     vitals: false, clock: false, tools: false, objective: false, hideEmpty: true,
@@ -40,7 +42,7 @@ export function configureEmeraldMonsterStyle(project: Project): void {
 
 export const EMERALD_MONSTER_AUTHORING_GUIDE = [
   '포켓몬 같은 게임의 기본 제작 기준은 에메랄드 참고 프로필이다. 명시적으로 다른 참고작을 지정하면 그 요청을 따른다.',
-  'configure_monster_style(reference:emerald)로 실제 저작 설정을 적용하고 read_game_systems에서 다시 읽는다.',
+  'configure_monster_style(reference:emerald)로 실제 저작 설정을 적용하고 read_game_systems에서 다시 읽는다. 화면은 1280×720 HD를 기본으로 쓰며, 표준 시야(cameraZoom:3, 26.7×15칸 기본) 또는 밀착 시야(cameraZoom:4, 20×11.25칸) 중에서 선택한다.',
   '시작 메뉴·대화·가방·동료·상점·전투는 한 GBA 창/입력 규칙을 공유한다. 앱 화면 같은 카드·탭·둥근 액션 버튼을 섞지 않는다.',
   '오프닝은 교수와 몬스터 소개, 플레이어의 출발 동기, 실제 시작 지점으로 이어지는 Enter 확인 대화다. 반복 페이드·타이머 진행을 기본값으로 쓰지 않는다.',
   '타일은 16px 몬스터 수집 공용 칩셋(monster_*)의 현재 참고문서 MD와 실제 그림을 먼저 읽고 조립한다. 타일을 다른 일반 RPG 팩으로 바꾸지 않는다. emerald_monster_*는 이미 그 시트를 쓰는 프로젝트 전용이며 새 맵에 섞지 않는다.',

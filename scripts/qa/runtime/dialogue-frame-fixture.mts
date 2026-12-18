@@ -1,7 +1,6 @@
 // 대사창 고정 틀 QA 픽스처 — 출하 데모 프로젝트에 그 데모의 **실제 대사 명령**을 이어 붙인 시험 이벤트 하나를 더한다.
 //   DFRAME_WHICH=fallen     『폴른 스타』(chrono-bell)
 //   DFRAME_WHICH=astra      『아스트라 호라이즌』(emerald-crown)
-//   DFRAME_WHICH=firstlove  「첫사랑」(first-love)
 // 순서: 화자+초상 → 내레이션 → 선택지 → 초상 없는 화자 → 화자+초상 → 내레이션 → (저자가 명시한 position:"top" 한 줄).
 // 데모 자신의 displayTextSettings 를 맨 앞에 그대로 싣는다(없으면 싣지 않는다). 오프닝은 QA 사본에서만 끈다.
 // 실행: npx --no-install tsx --import ./tiledata/jp-city/refs/css-stub.mjs scripts/qa/runtime/dialogue-frame-fixture.mts > .omo/runtime-qa/dframe/<which>.json
@@ -9,7 +8,7 @@ import { serialize } from "../../../src/project/io";
 import type { Command, GameEvent } from "../../../src/project/types";
 
 const which = process.env.DFRAME_WHICH ?? "fallen";
-const ids = { fallen: "chrono-bell", astra: "emerald-crown", firstlove: "first-love" } as const;
+const ids = { fallen: "chrono-bell", astra: "emerald-crown" } as const;
 const demoId = ids[which as keyof typeof ids];
 if (!demoId) throw new Error(`DFRAME_WHICH=${which} 를 모른다`);
 // DFRAME_BASE=<이미 구운 데모 JSON> — 데모 빌더가 이 체크아웃에서 실패할 때(2026-10-22 main: 첫사랑 승강장 「아래 출입구 틈이 없다」) 그 사본을 쓴다.

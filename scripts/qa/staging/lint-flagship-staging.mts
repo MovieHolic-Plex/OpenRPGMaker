@@ -2,7 +2,7 @@
 // 실행: npx --no-install tsx --import ./tiledata/jp-city/refs/css-stub.mjs scripts/qa/staging/lint-flagship-staging.mts [--json]
 const { createFlagshipDemoProject } = await import("../../../src/project/flagship");
 const { lintSceneStaging, stagingLintStats } = await import("../../../src/project/lint/sceneStagingLint");
-const demos = [["first-love", "첫사랑"], ["chrono-bell", "Fallen Star"], ["emerald-crown", "Astra Horizon"]] as const;
+const demos = [["chrono-bell", "Fallen Star"], ["emerald-crown", "Astra Horizon"]] as const;
 const out: Record<string, unknown[]> = {};
 for (const [id, label] of demos) {
   const project = createFlagshipDemoProject(id as never).project;

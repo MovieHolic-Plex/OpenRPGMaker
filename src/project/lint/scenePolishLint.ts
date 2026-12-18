@@ -1742,7 +1742,7 @@ function checkMapSmallerThanScreen(project: Project, issues: LintIssue[]): void 
     if (voidShare <= MAX_VOID_SHARE) continue;
     issues.push({
       severity: "warning", code: "scene-map-smaller-than-screen", mapId: map.id,
-      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / ts)}×${Math.ceil(sh / ts)}칸) 보다 지나치게 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — zoom을 억지로 키우지 말고 바깥 풍경·벽·방 공간을 16×12 이상으로 넓힌다.`,
+      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / (ts * zoom))}×${Math.ceil(sh / (ts * zoom))}칸) 보다 지나치게 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — zoom을 억지로 키우지 말고 바깥 풍경·벽·방 공간을 16×12 이상으로 넓힌다.`,
     });
   }
 }

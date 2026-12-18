@@ -34,6 +34,7 @@ import { CHASE_ENTRY_GRACE_MS, extendChaseSpawnGrace, startArrivalShield } from 
 import { holdForMapAssets, prefetchMapAssets } from "@/player/scenePreload";
 import { clearFurniturePush, furniturePushPosition } from "@/player/furniturePushAnimation";
 import { resetSceneSubtileState } from "@/player/subtileState";
+import { showAutoLocationBanner } from "@/player/playSceneMonsterPolish";
 
 type FlashScreenStep = Extract<StepResult, { kind: "flashScreen" }>;
 type ShakeScreenStep = Extract<StepResult, { kind: "shakeScreen" }>;
@@ -225,6 +226,7 @@ export async function transferTo(scene: PlaySceneContext, request: TransferReque
   // 먼지 돌아 running 을 썼으면 구역 진입 이벤트가 조용하 생략된다. 모두 자기 지점에서
   // 한 번만 돌는 사건이고, «어떤 구역에 들어왔는가» 가 맵 전역 연출보다 국지적이다.
   fireLocationTransitionTriggersAfterTransfer(scene, departureMapId);
+  showAutoLocationBanner(scene, departureMapId);
   void fireAutoTriggers(scene);
 }
 

@@ -33,6 +33,7 @@ export const LIQUID_HOTSPRING = 3;
 export const LIQUID_LAVA = 4;
 export const LIQUID_TOXIC = 5;
 export const LIQUID_CRIMSON = 6;
+export const LIQUID_WATERFALL = 7;
 
 export type LiquidKind =
   | typeof LIQUID_NONE
@@ -41,7 +42,8 @@ export type LiquidKind =
   | typeof LIQUID_HOTSPRING
   | typeof LIQUID_LAVA
   | typeof LIQUID_TOXIC
-  | typeof LIQUID_CRIMSON;
+  | typeof LIQUID_CRIMSON
+  | typeof LIQUID_WATERFALL;
 
 type WaterFxState = {
   mapId: string;
@@ -286,6 +288,7 @@ const LAVA_RE = /(?:용암|마그마|불바다|(?<![a-z])(?:lava|magma)(?![a-z])
 const CRIMSON_RE = /(?:일식|심연수|핏빛|(?<![a-z])(?:crimson|eclipse)(?![a-z]))/iu;
 const TOXIC_RE = /(?:독늪|독성|독물|맹독|산성|점액|(?<![a-z])(?:poison|acid|toxic|slime)(?![a-z]))/iu;
 const HOTSPRING_RE = /(?:온천|노천온천|(?<![a-z])(?:hotspring|hot[\s_-]?spring|onsen)(?![a-z]))/iu;
+const WATERFALL_RE = /(?:폭포|낙수|(?<![a-z])(?:waterfall|cascade|water[\s_-]?fall)(?![a-z]))/iu;
 const RAPID_RE = /(?:급류|폭류|파도|포말|(?<![a-z])(?:rapid|rapids|torrent|surf|waves)(?![a-z]))/iu;
 
 export function classifyLiquidText(text: string): LiquidKind {
@@ -294,6 +297,7 @@ export function classifyLiquidText(text: string): LiquidKind {
   if (CRIMSON_RE.test(text)) return LIQUID_CRIMSON;
   if (TOXIC_RE.test(text)) return LIQUID_TOXIC;
   if (HOTSPRING_RE.test(text)) return LIQUID_HOTSPRING;
+  if (WATERFALL_RE.test(text)) return LIQUID_WATERFALL;
   if (RAPID_RE.test(text)) return LIQUID_RAPID;
   return LIQUID_NONE;
 }
@@ -396,11 +400,17 @@ function buildWaterMask(
       const loOvTile = map.lowerOverlayTiles?.[idx] ?? -1;
       const upTile = upperOv && idx in upperOv ? (upperOv[idx] ?? -1) : (map.upperTiles?.[idx] ?? -1);
 
-      if (isSurfaceCoverTile(tileset, loOvTile) || isSurfaceCoverTile(tileset, upTile)) {
+      const upperLiquid: LiquidKind = upTile >= 0 ? (byTile.get(upTile) ?? LIQUID_NONE) : LIQUID_NONE;
+      if (upperLiquid !== LIQUID_WATERFALL && (isSurfaceCoverTile(tileset, loOvTile) || isSurfaceCoverTile(tileset, upTile))) {
         coveredMask[idx] = 1;
       }
 
-      let kind: LiquidKind = lowerTile >= 0 ? (byTile.get(lowerTile) ?? LIQUID_NONE) : LIQUID_NONE;
+      let kind: LiquidKind =
+        upperLiquid === LIQUID_WATERFALL
+          ? LIQUID_WATERFALL
+          : lowerTile >= 0
+            ? (byTile.get(lowerTile) ?? LIQUID_NONE)
+            : LIQUID_NONE;
       if (kind === LIQUID_NONE) {
         let isWater = !hasLowerOverride && ((depths?.[idx] ?? 0) > 0 || isWaterTagged(project, map, x, y));
         if (!isWater && tileset && lowerTile > 0) {
@@ -538,6 +548,113 @@ function drawTinyRipple3(
     g.fillRect(bx + 2, by, 1, 1);
     g.fillRect(bx - 1, by - 1, 3, 1);
     g.fillRect(bx - 1, by + 1, 3, 1);
+  }
+}
+
+function drawWaterfallScrollPulse(
+  g: Phaser.GameObjects.Graphics,
+  mask: Uint8Array,
+  w: number,
+  h: number,
+  tx: number,
+  ty: number,
+  size: number,
+  tick: number,
+): void {
+  const idx = ty * w + tx;
+  const x0 = tx * size;
+  const y0 = ty * size;
+  const isCrest = ty === 0 || mask[idx - w] !== LIQUID_WATERFALL;
+  const isBase = ty === h - 1 || mask[idx + w] !== LIQUID_WATERFALL;
+
+  // Vertical scrolling white/cyan stream streaks flowing continuously downward
+  const cols = [
+    Math.max(2, Math.floor(size * 0.22)),
+    Math.floor(size * 0.5),
+    Math.min(size - 3, Math.floor(size * 0.78)),
+  ];
+  for (let c = 0; c < cols.length; c += 1) {
+    const cx = x0 + cols[c]!;
+    const speed = c === 1 ? 3 : 2;
+    const offset = (tick * speed + tx * 5 + c * 7) % size;
+    const streakLen = Math.max(3, Math.floor(size * 0.34));
+    const sy = y0 + offset;
+    const drawH = Math.min(streakLen, y0 + size - sy);
+    if (drawH > 0) {
+      g.fillStyle(c === 1 ? 0xf2fdff : 0xbceeff, c === 1 ? 0.76 : 0.6);
+      g.fillRect(cx, sy, 1, drawH);
+    }
+    const wrapH = streakLen - drawH;
+    if (wrapH > 0) {
+      g.fillStyle(c === 1 ? 0xf2fdff : 0xbceeff, c === 1 ? 0.72 : 0.54);
+      g.fillRect(cx, y0, 1, wrapH);
+    }
+  }
+
+  // Crest shimmer at the top lip of the waterfall
+  if (isCrest) {
+    const shift = (tick + tx) & 1;
+    g.fillStyle(0xf5feff, 0.86);
+    g.fillRect(x0 + 2 + shift, y0 + 1, Math.max(3, Math.floor(size * 0.32)), 1);
+    g.fillRect(x0 + Math.floor(size * 0.56) - shift, y0 + 1, Math.max(2, Math.floor(size * 0.24)), 1);
+  }
+
+  // Lively plunge-pool foam puffs & rising mist specks at the base
+  if (isBase) {
+    const bob = (tick + tx) % 3;
+    const foamY = y0 + size - 3;
+    g.fillStyle(0xf5feff, 0.9);
+    g.fillRect(x0 + 2 + (bob === 1 ? 1 : 0), foamY, 4, 2);
+    g.fillRect(x0 + Math.floor(size * 0.5) - (bob === 2 ? 1 : 0), foamY + 1, 5, 2);
+    g.fillStyle(0xa8e4fa, 0.78);
+    g.fillRect(x0 + Math.max(2, size - 5), foamY, 3, 1);
+    // Subtle rising mist dot above plunge foam
+    const mistRise = (tick + tx * 3) % 4;
+    g.fillStyle(0xecfbff, mistRise < 2 ? 0.72 : 0.36);
+    g.fillRect(x0 + Math.floor(size * 0.35) + (mistRise & 1), foamY - 1 - mistRise, 1, 1);
+    g.fillRect(x0 + Math.floor(size * 0.72) - (mistRise & 1), foamY - 2 - (mistRise >> 1), 1, 1);
+  }
+}
+
+function drawShorelineFoamPulse(
+  g: Phaser.GameObjects.Graphics,
+  mask: Uint8Array,
+  w: number,
+  h: number,
+  tx: number,
+  ty: number,
+  size: number,
+  tick: number,
+  kind: LiquidKind,
+): void {
+  const idx = ty * w + tx;
+  const x0 = tx * size;
+  const y0 = ty * size;
+  const wave = (tick + tx + ty) % 6;
+  const inset = wave < 3 ? 0 : 1;
+  const foamAlpha = kind === LIQUID_RAPID ? 0.78 : wave === 1 || wave === 2 ? 0.62 : 0.42;
+
+  const northLand = ty > 0 && mask[idx - w] === LIQUID_NONE;
+  const southLand = ty < h - 1 && mask[idx + w] === LIQUID_NONE;
+  const westLand = tx > 0 && mask[idx - 1] === LIQUID_NONE;
+  const eastLand = tx < w - 1 && mask[idx + 1] === LIQUID_NONE;
+
+  if (northLand) {
+    g.fillStyle(0xebfaff, foamAlpha);
+    g.fillRect(x0 + 2 + inset, y0 + 1 + inset, Math.max(2, Math.floor(size * 0.25)), 1);
+    g.fillRect(x0 + Math.floor(size * 0.58) - inset, y0 + 1 + inset, Math.max(2, Math.floor(size * 0.22)), 1);
+  }
+  if (southLand) {
+    g.fillStyle(0xdcf6ff, foamAlpha * 0.9);
+    g.fillRect(x0 + 3 - inset, y0 + size - 2 - inset, Math.max(2, Math.floor(size * 0.28)), 1);
+  }
+  if (westLand) {
+    g.fillStyle(0xe6f8ff, foamAlpha * 0.85);
+    g.fillRect(x0 + 1 + inset, y0 + 3 + (wave & 1), 1, Math.max(2, Math.floor(size * 0.28)));
+  }
+  if (eastLand) {
+    g.fillStyle(0xe6f8ff, foamAlpha * 0.85);
+    g.fillRect(x0 + size - 2 - inset, y0 + Math.floor(size * 0.45) - (wave & 1), 1, Math.max(2, Math.floor(size * 0.28)));
   }
 }
 
@@ -721,6 +838,11 @@ export function updateWaterFx(scene: PlaySceneContext): void {
             continue;
           }
 
+          if (kind === LIQUID_WATERFALL) {
+            drawWaterfallScrollPulse(g, state.liquidMask, map.width, map.height, tx, ty, size, tick);
+            continue;
+          }
+
           // 일반 물 / 급류·파도:
           // ① 다리·교각 바로 남쪽 물칸(ty-1이 수면을 덮은 물칸) 아랫변에 1px 하얀 물거품 도트
           if (ty > 0 && state.liquidMask[idx - map.width] !== 0 && state.coveredMask[idx - map.width] === 1) {
@@ -734,6 +856,9 @@ export function updateWaterFx(scene: PlaySceneContext): void {
             g.fillStyle(0x9adcf2, 0.72);
             g.fillRect(xMid, ty * size + 1 + foamShift, 1, 1);
           }
+
+          // ①-b 해안·호안 경계 미세 물거품 파동 (shoreline foam polish)
+          drawShorelineFoamPulse(g, state.liquidMask, map.width, map.height, tx, ty, size, tick, kind);
 
           // ② 기존 미세 수면 윤슬 (1px 가로 빛결)
           const phase = Math.sin(t + tx * 1.73 + ty * 2.91);

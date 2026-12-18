@@ -11,6 +11,13 @@ export interface EmeraldEvolutionEntry {
   readonly name: string;
   readonly fromSpeciesId: string;
   readonly toSpeciesId: string;
+  /** Optional callback invoked when the player cancels evolution mid-flash (B / X / Escape). */
+  readonly onCancel?: () => void;
+}
+
+export interface EmeraldEvolutionOptions {
+  /** Optional callback invoked whenever an evolution entry is cancelled mid-flash. */
+  readonly onCancel?: (entry: EmeraldEvolutionEntry) => void;
 }
 
 const TYPE_MS = 28;
@@ -35,20 +42,65 @@ function preload(url: string): Promise<void> {
   return new Promise((resolve) => { const image = new Image(); image.onload = () => resolve(); image.onerror = () => resolve(); image.src = url; });
 }
 
-/** 3세대 진화 장면(전투 승리 뒤, 필드로 돌아가기 전). 그림이 없는 종이면 장면 없이 지나간다. 취소(B)는 지원하지 않는다.
- *  ① 「어라? ○○의 모습이…!」 ② 흰 실루엣이 옛 모습과 새 모습을 점점 빠르게 번갈아 ③ 「축하합니다! ○○는 △△로 진화했다!」. 확인키로 문장을 넘긴다. */
-export async function playEmeraldEvolutions(host: HTMLElement, project: Project, entries: readonly EmeraldEvolutionEntry[], signal?: AbortSignal): Promise<void> {
+function spawnStarburst(stage: HTMLElement): HTMLElement {
+  const burst = document.createElement('div');
+  burst.className = 'emerald-evolution-starburst';
+  burst.dataset.testid = 'emerald-evolution-starburst';
+  burst.setAttribute('aria-hidden', 'true');
+  burst.style.cssText = 'position:absolute;left:240px;top:120px;width:0;height:0;pointer-events:none;z-index:1;';
+  const rayCount = 12;
+  for (let i = 0; i < rayCount; i += 1) {
+    const angle = (360 / rayCount) * i;
+    const ray = document.createElement('span');
+    ray.className = 'emerald-evolution-starburst-ray';
+    const thick = i % 2 === 0 ? 16 : 10;
+    const len = i % 2 === 0 ? 170 : 135;
+    ray.style.cssText = `position:absolute;left:0;top:${-thick / 2}px;width:${len}px;height:${thick}px;`
+      + `transform-origin:0 50%;transform:rotate(${angle}deg);`
+      + `background:linear-gradient(90deg, rgba(255,252,216,0.95) 0%, rgba(255,224,96,0.75) 45%, transparent 100%);`
+      + `clip-path:polygon(0 35%, 100% 0, 100% 100%, 0 65%);`;
+    burst.append(ray);
+  }
+  stage.prepend(burst);
+  if (typeof burst.animate === 'function') {
+    burst.animate([
+      { transform: 'scale(0.15) rotate(0deg)', opacity: 0 },
+      { transform: 'scale(1.1) rotate(32deg)', opacity: 1, offset: 0.25 },
+      { transform: 'scale(1.25) rotate(90deg)', opacity: 0.85, offset: 0.72 },
+      { transform: 'scale(1.4) rotate(135deg)', opacity: 0 },
+    ], { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+  }
+  return burst;
+}
+
+/** 3세대 진화 장면(전투 승리 뒤, 필드로 돌아가기 전). 그림이 없는 종이면 장면 없이 지나간다.
+ *  ① 「어라? ○○의 모습이…!」 ② 흰 실루엣 점멸(중간에 B / X / Escape 로 취소 가능) ③ 방사형 빛줄기 + 「축하합니다! ○○는 △△로 진화했다!」. */
+export async function playEmeraldEvolutions(
+  host: HTMLElement,
+  project: Project,
+  entries: readonly EmeraldEvolutionEntry[],
+  signal?: AbortSignal,
+  options?: EmeraldEvolutionOptions,
+): Promise<void> {
   for (const entry of entries) {
     if (signal?.aborted) return;
     const fromUrl = frontUrl(project, entry.fromSpeciesId);
     const toUrl = frontUrl(project, entry.toSpeciesId);
     if (!fromUrl || !toUrl) continue;
     await Promise.all([preload(fromUrl), preload(toUrl)]);
-    await playOne(host, project, entry, fromUrl, toUrl, signal);
+    await playOne(host, project, entry, fromUrl, toUrl, signal, options);
   }
 }
 
-async function playOne(host: HTMLElement, project: Project, entry: EmeraldEvolutionEntry, fromUrl: string, toUrl: string, signal?: AbortSignal): Promise<void> {
+async function playOne(
+  host: HTMLElement,
+  project: Project,
+  entry: EmeraldEvolutionEntry,
+  fromUrl: string,
+  toUrl: string,
+  signal?: AbortSignal,
+  options?: EmeraldEvolutionOptions,
+): Promise<void> {
   const root = document.createElement('div');
   root.className = 'battle-scene emerald-evolution';
   root.dataset.battleUiStyle = 'pokemon';
@@ -59,9 +111,15 @@ async function playOne(host: HTMLElement, project: Project, entry: EmeraldEvolut
   stage.className = 'emerald-evolution-stage';
   const sprite = document.createElement('img');
   sprite.className = 'emerald-evolution-sprite';
+  sprite.style.zIndex = '2';
   sprite.alt = '';
   sprite.src = fromUrl;
-  stage.append(sprite);
+  const cancelHint = document.createElement('span');
+  cancelHint.className = 'emerald-evolution-cancel-hint';
+  cancelHint.dataset.testid = 'emerald-evolution-cancel-hint';
+  cancelHint.textContent = 'B / X / Esc 취소';
+  cancelHint.hidden = true;
+  stage.append(sprite, cancelHint);
   const box = document.createElement('div');
   box.className = 'emerald-evolution-message';
   const line = document.createElement('div');
@@ -74,7 +132,15 @@ async function playOne(host: HTMLElement, project: Project, entry: EmeraldEvolut
   const stop = (): void => controller.abort();
   signal?.addEventListener('abort', stop, { once: true });
   let skip = false;
+  let canCancel = false;
+  let cancelled = false;
   const onKey = (event: KeyboardEvent): void => {
+    if (canCancel && /^(b|B|x|X|Escape|Backspace)$/u.test(event.key)) {
+      event.preventDefault();
+      event.stopPropagation();
+      cancelled = true;
+      return;
+    }
     if (!/^(z|Z|Enter| |e|E)$/u.test(event.key)) return;
     event.preventDefault();
     event.stopPropagation();
@@ -108,23 +174,40 @@ async function playOne(host: HTMLElement, project: Project, entry: EmeraldEvolut
     // 몬스터 장르 소리 세트(원본 칩튠 합성): 시작 → 변신 중 → 완료. 세트가 없는 프로젝트는 예전 승리음 그대로.
     const monsterSet = playMonsterSfx(project, 'evolve-before');
     await say(`어라? ${entry.name}의 모습이…!`, 900);
-    // 실루엣 점멸: 간격이 점점 줄어든다(400ms → 60ms). 흰 실루엣일 때 모양이 바뀐다.
+    // 실루엣 점멸: 간격이 점점 줄어든다(420ms → 60ms). 이 구간 동안 B / X / Escape 로 진화 취소 가능.
     if (!(monsterSet && playMonsterSfx(project, 'evolve-during'))) playBattleCue('victory');
+    canCancel = true;
+    cancelHint.hidden = false;
     const swaps = [420, 360, 300, 250, 200, 160, 130, 100, 80, 70, 60, 60, 60, 60];
     let showNew = false;
     for (const gap of swaps) {
-      if (controller.signal.aborted) break;
+      if (controller.signal.aborted || cancelled) break;
       sprite.dataset.silhouette = 'true';
       await sleep(gap, controller.signal);
+      if (controller.signal.aborted || cancelled) break;
       showNew = !showNew;
       sprite.src = showNew ? toUrl : fromUrl;
       sprite.dataset.silhouette = 'false';
       await sleep(gap, controller.signal);
     }
+    canCancel = false;
+    cancelHint.hidden = true;
+    if (cancelled && !controller.signal.aborted) {
+      root.dataset.evolutionCancelled = 'true';
+      sprite.src = fromUrl;
+      sprite.dataset.silhouette = 'false';
+      if (!(monsterSet && playMonsterSfx(project, 'ui-cancel'))) playBattleCue('command-cancel');
+      entry.onCancel?.();
+      options?.onCancel?.(entry);
+      await say(`어라? ${entry.name}의 진화가 멈췄다!`, 1400);
+      return;
+    }
     sprite.src = toUrl;
     sprite.dataset.silhouette = 'true';
     await sleep(180, controller.signal);
     sprite.dataset.silhouette = 'false';
+    // 완료 시 방사형 빛줄기 버스트
+    spawnStarburst(stage);
     const toName = monsterSpeciesById(project, entry.toSpeciesId)?.name ?? '새로운 모습';
     if (!(monsterSet && playMonsterSfx(project, 'evolve-after'))) emitBattleJuice('victory', root);
     await say(`축하합니다! ${withJosa(entry.name, '은/는')} ${toName}${roJosa(toName)} 진화했다!`, 1800);
